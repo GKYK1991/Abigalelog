@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+  <title>Little Days</title>
+
+  <link rel="stylesheet" href="Style.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <header class="top-bar">
+      <div>
+        <p class="eyebrow">BABY LOG</p>
+        <h1>little days ✦</h1>
+      </div>
+
+      <button class="icon-button" id="backupButton" title="Backup">
+        💾
+      </button>
+    </header>
+
+    <main class="main-content">
+
+      <section class="hero-card">
+        <p class="hero-label">Today</p>
+        <h2>Every little moment,<br />kept in its own place.</h2>
+        <p class="hero-text">
+          Milk, pee, poo, sleep and weight — quickly recorded.
+        </p>
+      </section>
+
+      <section>
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">QUICK LOG</p>
+            <h2>What would you like to log?</h2>
+          </div>
+        </div>
+
+        <div class="log-grid">
+          <button class="log-card poo-card" data-type="poo">
+            <span class="log-icon">🍃</span>
+            <span class="log-title">Poo</span>
+            <span class="log-subtitle">Colour & volume</span>
+          </button>
+
+          <button class="log-card pee-card" data-type="pee">
+            <span class="log-icon">💧</span>
+            <span class="log-title">Pee</span>
+            <span class="log-subtitle">Colour & volume</span>
+          </button>
+
+          <button class="log-card milk-card" data-type="milk">
+            <span class="log-icon">🍼</span>
+            <span class="log-title">Milk</span>
+            <span class="log-subtitle">Feed details</span>
+          </button>
+
+          <button class="log-card sleep-card" data-type="sleep">
+            <span class="log-icon">🌙</span>
+            <span class="log-title">Sleep</span>
+            <span class="log-subtitle">Rest & waking</span>
+          </button>
+
+          <button class="log-card weight-card" data-type="weight">
+            <span class="log-icon">⚖️</span>
+            <span class="log-title">Weight</span>
+            <span class="log-subtitle">Growth</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="summary-card">
+        <div class="section-heading compact">
+          <div>
+            <p class="section-kicker">TODAY</p>
+            <h2>Summary</h2>
+          </div>
+        </div>
+
+        <div class="summary-grid">
+          <div class="summary-item">
+            <span class="summary-label">Milk feeds</span>
+            <strong id="summaryMilkFeeds">0</strong>
+          </div>
+
+          <div class="summary-item">
+            <span class="summary-label">Milk drank</span>
+            <strong id="summaryMilkAmount">0 ml</strong>
+          </div>
+
+          <div class="summary-item">
+            <span class="summary-label">Pee</span>
+            <strong id="summaryPee">0</strong>
+          </div>
+
+          <div class="summary-item">
+            <span class="summary-label">Poo</span>
+            <strong id="summaryPoo">0</strong>
+          </div>
+
+          <div class="summary-item">
+            <span class="summary-label">Sleep</span>
+            <strong id="summarySleep">0h 0m</strong>
+          </div>
+
+          <div class="summary-item">
+            <span class="summary-label">Latest weight</span>
+            <strong id="summaryWeight">—</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="history-section">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">HISTORY</p>
+            <h2>Recent logs</h2>
+          </div>
+
+          <button class="text-button danger-text" id="clearAllButton">
+            Clear all
+          </button>
+        </div>
+
+        <div id="historyList" class="history-list">
+        </div>
+      </section>
+
+      <section class="settings-card">
+        <div class="section-heading compact">
+          <div>
+            <p class="section-kicker">BACKUP</p>
+            <h2>Keep your records safe</h2>
+          </div>
+        </div>
+
+        <div class="settings-actions">
+          <button class="secondary-button" id="exportButton">
+            Export backup
+          </button>
+
+          <label class="secondary-button file-button">
+            Import backup
+            <input id="importInput" type="file" accept=".json,application/json" hidden />
+          </label>
+        </div>
+
+        <p class="settings-note">
+          Your logs are stored locally in this browser. Export a backup regularly.
+        </p>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <p class="section-kicker">NEW LOG</p>
+          <h2 id="modalTitle">Add Log</h2>
+        </div>
+
+        <button class="close-button" id="closeModalButton">✕</button>
+      </div>
+
+      <form id="logForm">
+
+        <div class="form-section">
+          <label>
+            Date & time
+            <input type="datetime-local" id="logDateTime" required />
+          </label>
+        </div>
+
+        <div id="dynamicFields"></div>
+
+        <div class="form-section">
+          <label>
+            Remarks
+            <textarea id="remarks" rows="3" placeholder="Anything to remember?"></textarea>
+          </label>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="secondary-button" id="cancelButton">
+            Cancel
+          </button>
+
+          <button type="submit" class="primary-button">
+            Save
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+
+  <script src="Main.js"></script>
+</body>
+</html>
