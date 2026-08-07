@@ -1,4 +1,4 @@
-const STORAGE_KEY = "abigalelog_logs_v2";
+const STORAGE_KEY = "abigalelog_logs_v3";
 
 let logs = loadLogs();
 let currentType = null;
@@ -50,6 +50,10 @@ document
   .addEventListener("click", exportBackup);
 
 document
+  .getElementById("exportCsvButton")
+  .addEventListener("click", exportCSV);
+
+document
   .getElementById("importInput")
   .addEventListener("change", importBackup);
 
@@ -61,9 +65,36 @@ logForm.addEventListener("submit", event => {
 
 function loadLogs() {
   try {
-    return JSON.parse(
-      localStorage.getItem(STORAGE_KEY)
-    ) || [];
+    const newer =
+      localStorage.getItem(STORAGE_KEY);
+
+    if (newer) {
+      return JSON.parse(newer) || [];
+    }
+
+    const oldKeys = [
+      "abigalelog_logs_v2",
+      "abigalelog_logs_v1"
+    ];
+
+    for (const key of oldKeys) {
+      const data =
+        localStorage.getItem(key);
+
+      if (data) {
+        const parsed =
+          JSON.parse(data) || [];
+
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify(parsed)
+        );
+
+        return parsed;
+      }
+    }
+
+    return [];
   } catch {
     return [];
   }
@@ -135,7 +166,6 @@ function buildFields(type) {
       </div>
 
       <div class="form-section">
-
         <div class="input-row">
 
           <label>
@@ -164,11 +194,9 @@ function buildFields(type) {
           </label>
 
         </div>
-
       </div>
 
       <div class="form-section">
-
         <label>
           Baby drank (ml)
 
@@ -181,7 +209,6 @@ function buildFields(type) {
             placeholder="60"
           />
         </label>
-
       </div>
     `;
   }
@@ -394,8 +421,7 @@ function photoField() {
       </div>
 
       <p class="photo-note">
-        Photo is optional. You can use the camera
-        or choose an existing photo from your phone.
+        Photo is optional. Use the camera or choose an existing photo from your phone.
       </p>
 
     </div>
@@ -969,8 +995,13 @@ function deleteLog(id) {
 }
 
 function exportBackup() {
+  if (!logs.length) {
+    alert("No logs to export.");
+    return;
+  }
+
   const backup = {
-    version: 2,
+    version: 3,
 
     exportedAt:
       new Date().toISOString(),
@@ -1011,6 +1042,126 @@ function exportBackup() {
   link.remove();
 
   URL.revokeObjectURL(url);
+}
+
+function exportCSV() {
+  if (!logs.length) {
+    alert("No logs to export.");
+    return;
+  }
+
+  const headers = [
+    "ID",
+    "Type",
+    "Date",
+    "Time",
+    "Date Time ISO",
+    "Formula Brand",
+    "Water ml",
+    "Total Made ml",
+    "Baby Drank ml",
+    "Leftover ml",
+    "Colour",
+    "Volume",
+    "Sleep Type",
+    "Sleep End",
+    "Sleep Minutes",
+    "Sleep Location",
+    "Weight kg",
+    "Remarks",
+    "Has Photo"
+  ];
+
+  const rows =
+    logs.map(log => {
+      const date =
+        new Date(log.date);
+
+      return [
+        log.id || "",
+        log.type || "",
+        date.toLocaleDateString(),
+        date.toLocaleTimeString(),
+        log.date || "",
+        log.formulaBrand || "",
+        log.water ?? "",
+        log.totalMade ?? "",
+        log.babyDrank ?? "",
+        log.leftover ?? "",
+        log.color || "",
+        log.volume || "",
+        log.sleepType || "",
+        log.sleepEnd
+          ? new Date(log.sleepEnd).toLocaleString()
+          : "",
+        log.sleepMinutes ?? "",
+        log.sleepLocation || "",
+        log.weight ?? "",
+        log.remarks || "",
+        log.photo ? "Yes" : "No"
+      ];
+    });
+
+  const csvContent =
+    [
+      headers,
+      ...rows
+    ]
+      .map(row =>
+        row
+          .map(value =>
+            csvEscape(value)
+          )
+          .join(",")
+      )
+      .join("\r\n");
+
+  const blob =
+    new Blob(
+      [
+        "\uFEFF" +
+        csvContent
+      ],
+      {
+        type: "text/csv;charset=utf-8;"
+      }
+    );
+
+  const url =
+    URL.createObjectURL(blob);
+
+  const link =
+    document.createElement("a");
+
+  link.href =
+    url;
+
+  link.download =
+    `AbigaleLog-${dateFileName()}.csv`;
+
+  document.body.appendChild(link);
+
+  link.click();
+
+  link.remove();
+
+  URL.revokeObjectURL(url);
+}
+
+function csvEscape(value) {
+  const text =
+    String(value ?? "");
+
+  if (
+    text.includes(",") ||
+    text.includes('"') ||
+    text.includes("\n") ||
+    text.includes("\r")
+  ) {
+    return `"${text.replaceAll('"', '""')}"`;
+  }
+
+  return text;
 }
 
 function importBackup(event) {
