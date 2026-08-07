@@ -1,3 +1,7 @@
+document
+  .getElementById("exportCsvButton")
+  .addEventListener("click", exportCSV);
+
 async function exportCSV() {
   if (!logs.length) {
     alert("No logs to export.");
@@ -9,7 +13,6 @@ async function exportCSV() {
     "Type",
     "Date",
     "Time",
-    "Date Time ISO",
     "Formula Brand",
     "Water ml",
     "Total Made ml",
@@ -34,7 +37,6 @@ async function exportCSV() {
       log.type || "",
       date.toLocaleDateString(),
       date.toLocaleTimeString(),
-      log.date || "",
       log.formulaBrand || "",
       log.water ?? "",
       log.totalMade ?? "",
@@ -54,55 +56,45 @@ async function exportCSV() {
     ];
   });
 
-  const csvContent = [
-    headers,
-    ...rows
-  ]
+  const csvContent = [headers, ...rows]
     .map(row =>
-      row
-        .map(value => csvEscape(value))
-        .join(",")
+      row.map(value => csvEscape(value)).join(",")
     )
     .join("\r\n");
 
   const fileName = `AbigaleLog-${dateFileName()}.csv`;
 
-  const file = new File(
-    ["\uFEFF" + csvContent],
-    fileName,
-    {
-      type: "text/csv;charset=utf-8"
-    }
-  );
+  try {
+    const file = new File(
+      ["\uFEFF" + csvContent],
+      fileName,
+      { type: "text/csv" }
+    );
 
-  // iPhone / Android share sheet
-  if (
-    navigator.canShare &&
-    navigator.canShare({ files: [file] })
-  ) {
-    try {
+    if (
+      navigator.share &&
+      navigator.canShare &&
+      navigator.canShare({ files: [file] })
+    ) {
       await navigator.share({
         title: "AbigaleLog CSV",
-        text: "Baby log CSV export",
         files: [file]
       });
 
       return;
-    } catch (error) {
-      if (error.name === "AbortError") {
-        return;
-      }
-
-      console.error("Share failed:", error);
     }
+  } catch (error) {
+    if (error.name === "AbortError") {
+      return;
+    }
+
+    console.error("Share failed:", error);
   }
 
-  // Fallback for desktop browsers
+  // Fallback for Mac / PC / browsers without file sharing
   const blob = new Blob(
     ["\uFEFF" + csvContent],
-    {
-      type: "text/csv;charset=utf-8"
-    }
+    { type: "text/csv;charset=utf-8" }
   );
 
   const url = URL.createObjectURL(blob);
@@ -118,5 +110,20 @@ async function exportCSV() {
 
   setTimeout(() => {
     URL.revokeObjectURL(url);
-  }, 1000);
+  }, 2000);
+}
+
+function csvEscape(value) {
+  const text = String(value ?? "");
+
+  if (
+    text.includes(",") ||
+    text.includes('"') ||
+    text.includes("\n") ||
+    text.includes("\r")
+  ) {
+    return `"${text.replaceAll('"', '""')}"`;
+  }
+
+  return text;
 }
