@@ -1,7 +1,8 @@
-const STORAGE_KEY = "abigalelog_logs_v1";
+const STORAGE_KEY = "abigalelog_logs_v2";
 
 let logs = loadLogs();
 let currentType = null;
+let selectedPhoto = null;
 
 const modalBackdrop = document.getElementById("modalBackdrop");
 const modalTitle = document.getElementById("modalTitle");
@@ -16,26 +17,41 @@ document.querySelectorAll(".log-card").forEach(button => {
   });
 });
 
-document.getElementById("closeModalButton").addEventListener("click", closeModal);
-document.getElementById("cancelButton").addEventListener("click", closeModal);
+document
+  .getElementById("closeModalButton")
+  .addEventListener("click", closeModal);
 
-document.getElementById("clearAllButton").addEventListener("click", () => {
-  if (!logs.length) return;
+document
+  .getElementById("cancelButton")
+  .addEventListener("click", closeModal);
 
-  const confirmed = confirm("Delete all baby logs?");
+document
+  .getElementById("clearAllButton")
+  .addEventListener("click", () => {
+    if (!logs.length) return;
 
-  if (!confirmed) return;
+    const confirmed =
+      confirm("Delete all baby logs?");
 
-  logs = [];
-  saveLogs();
+    if (!confirmed) return;
 
-  renderAll();
-});
+    logs = [];
 
-document.getElementById("exportButton").addEventListener("click", exportBackup);
-document.getElementById("backupButton").addEventListener("click", exportBackup);
+    saveLogs();
+    renderAll();
+  });
 
-document.getElementById("importInput").addEventListener("change", importBackup);
+document
+  .getElementById("exportButton")
+  .addEventListener("click", exportBackup);
+
+document
+  .getElementById("backupButton")
+  .addEventListener("click", exportBackup);
+
+document
+  .getElementById("importInput")
+  .addEventListener("change", importBackup);
 
 logForm.addEventListener("submit", event => {
   event.preventDefault();
@@ -45,18 +61,32 @@ logForm.addEventListener("submit", event => {
 
 function loadLogs() {
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    return JSON.parse(
+      localStorage.getItem(STORAGE_KEY)
+    ) || [];
   } catch {
     return [];
   }
 }
 
 function saveLogs() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+  try {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(logs)
+    );
+  } catch (error) {
+    console.error(error);
+
+    alert(
+      "Unable to save. Your browser storage may be full. Photos can use a lot of storage."
+    );
+  }
 }
 
 function openLogModal(type) {
   currentType = type;
+  selectedPhoto = null;
 
   modalBackdrop.classList.remove("hidden");
 
@@ -70,13 +100,18 @@ function openLogModal(type) {
 
   dynamicFields.innerHTML =
     buildFields(type);
+
+  setupPhotoControls();
 }
 
 function closeModal() {
   modalBackdrop.classList.add("hidden");
 
   currentType = null;
+  selectedPhoto = null;
+
   dynamicFields.innerHTML = "";
+
   remarks.value = "";
 }
 
@@ -86,6 +121,7 @@ function buildFields(type) {
       <div class="form-section">
         <label>
           Formula brand
+
           <select id="formulaBrand">
             <option>Nestlé NAN</option>
             <option>Similac</option>
@@ -99,10 +135,12 @@ function buildFields(type) {
       </div>
 
       <div class="form-section">
+
         <div class="input-row">
 
           <label>
             Water (ml)
+
             <input
               type="number"
               id="waterAmount"
@@ -114,6 +152,7 @@ function buildFields(type) {
 
           <label>
             Total made (ml)
+
             <input
               type="number"
               id="madeAmount"
@@ -125,11 +164,14 @@ function buildFields(type) {
           </label>
 
         </div>
+
       </div>
 
       <div class="form-section">
+
         <label>
           Baby drank (ml)
+
           <input
             type="number"
             id="drankAmount"
@@ -139,6 +181,7 @@ function buildFields(type) {
             placeholder="60"
           />
         </label>
+
       </div>
     `;
   }
@@ -165,6 +208,8 @@ function buildFields(type) {
       </div>
 
       ${volumeField()}
+
+      ${photoField()}
     `;
   }
 
@@ -191,12 +236,15 @@ function buildFields(type) {
       </div>
 
       ${volumeField()}
+
+      ${photoField()}
     `;
   }
 
   if (type === "sleep") {
     return `
       <div class="form-section">
+
         <label>
           Sleep type
 
@@ -205,9 +253,11 @@ function buildFields(type) {
             <option selected>Nap</option>
           </select>
         </label>
+
       </div>
 
       <div class="form-section">
+
         <label>
           Wake-up date & time
 
@@ -217,9 +267,11 @@ function buildFields(type) {
             required
           />
         </label>
+
       </div>
 
       <div class="form-section">
+
         <label>
           Sleep location
 
@@ -230,6 +282,7 @@ function buildFields(type) {
             <option>Carried</option>
           </select>
         </label>
+
       </div>
     `;
   }
@@ -237,6 +290,7 @@ function buildFields(type) {
   if (type === "weight") {
     return `
       <div class="form-section">
+
         <label>
           Baby weight (kg)
 
@@ -249,6 +303,7 @@ function buildFields(type) {
             placeholder="4.50"
           />
         </label>
+
       </div>
     `;
   }
@@ -259,6 +314,7 @@ function buildFields(type) {
 function volumeField() {
   return `
     <div class="form-section">
+
       <label>
         Volume
 
@@ -268,23 +324,288 @@ function volumeField() {
           <option>Big</option>
         </select>
       </label>
+
     </div>
   `;
+}
+
+function photoField() {
+  return `
+    <div class="form-section">
+
+      <label>
+        Photo
+      </label>
+
+      <div class="photo-actions">
+
+        <button
+          type="button"
+          class="photo-action-button"
+          id="takePhotoButton"
+        >
+          📷 Take Photo
+        </button>
+
+        <button
+          type="button"
+          class="photo-action-button"
+          id="choosePhotoButton"
+        >
+          🖼 Choose Photo
+        </button>
+
+      </div>
+
+      <input
+        type="file"
+        id="cameraInput"
+        accept="image/*"
+        capture="environment"
+        hidden
+      />
+
+      <input
+        type="file"
+        id="libraryInput"
+        accept="image/*"
+        hidden
+      />
+
+      <div
+        id="photoPreviewWrap"
+        class="photo-preview-wrap hidden"
+      >
+
+        <img
+          id="photoPreview"
+          class="photo-preview"
+          alt="Diaper photo preview"
+        />
+
+        <button
+          type="button"
+          id="removePhotoButton"
+          class="remove-photo-button"
+        >
+          Remove Photo
+        </button>
+
+      </div>
+
+      <p class="photo-note">
+        Photo is optional. You can use the camera
+        or choose an existing photo from your phone.
+      </p>
+
+    </div>
+  `;
+}
+
+function setupPhotoControls() {
+  if (
+    currentType !== "poo" &&
+    currentType !== "pee"
+  ) {
+    return;
+  }
+
+  const takeButton =
+    document.getElementById("takePhotoButton");
+
+  const chooseButton =
+    document.getElementById("choosePhotoButton");
+
+  const cameraInput =
+    document.getElementById("cameraInput");
+
+  const libraryInput =
+    document.getElementById("libraryInput");
+
+  const removeButton =
+    document.getElementById("removePhotoButton");
+
+  takeButton.addEventListener("click", () => {
+    cameraInput.click();
+  });
+
+  chooseButton.addEventListener("click", () => {
+    libraryInput.click();
+  });
+
+  cameraInput.addEventListener("change", event => {
+    const file =
+      event.target.files?.[0];
+
+    handlePhoto(file);
+  });
+
+  libraryInput.addEventListener("change", event => {
+    const file =
+      event.target.files?.[0];
+
+    handlePhoto(file);
+  });
+
+  removeButton.addEventListener("click", () => {
+    selectedPhoto = null;
+
+    const wrap =
+      document.getElementById("photoPreviewWrap");
+
+    const preview =
+      document.getElementById("photoPreview");
+
+    preview.src = "";
+
+    wrap.classList.add("hidden");
+
+    cameraInput.value = "";
+    libraryInput.value = "";
+  });
+}
+
+async function handlePhoto(file) {
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("Please select an image.");
+    return;
+  }
+
+  try {
+    selectedPhoto =
+      await compressImage(file);
+
+    const preview =
+      document.getElementById("photoPreview");
+
+    const wrap =
+      document.getElementById("photoPreviewWrap");
+
+    preview.src =
+      selectedPhoto;
+
+    wrap.classList.remove("hidden");
+  } catch (error) {
+    console.error(error);
+
+    alert(
+      "Unable to load this photo. Please try another photo."
+    );
+  }
+}
+
+function compressImage(file) {
+  return new Promise((resolve, reject) => {
+    const reader =
+      new FileReader();
+
+    reader.onerror = reject;
+
+    reader.onload = () => {
+      const image =
+        new Image();
+
+      image.onerror = reject;
+
+      image.onload = () => {
+        const maxDimension = 1200;
+
+        let width =
+          image.width;
+
+        let height =
+          image.height;
+
+        if (
+          width > maxDimension ||
+          height > maxDimension
+        ) {
+          const scale =
+            Math.min(
+              maxDimension / width,
+              maxDimension / height
+            );
+
+          width =
+            Math.round(width * scale);
+
+          height =
+            Math.round(height * scale);
+        }
+
+        const canvas =
+          document.createElement("canvas");
+
+        canvas.width =
+          width;
+
+        canvas.height =
+          height;
+
+        const context =
+          canvas.getContext("2d");
+
+        context.drawImage(
+          image,
+          0,
+          0,
+          width,
+          height
+        );
+
+        const compressed =
+          canvas.toDataURL(
+            "image/jpeg",
+            0.72
+          );
+
+        resolve(compressed);
+      };
+
+      image.src =
+        reader.result;
+    };
+
+    reader.readAsDataURL(file);
+  });
 }
 
 function saveCurrentLog() {
   if (!currentType) return;
 
+  const chosenDate =
+    new Date(logDateTime.value);
+
+  if (
+    Number.isNaN(chosenDate.getTime())
+  ) {
+    alert("Please enter a valid date and time.");
+    return;
+  }
+
   const log = {
-    id: crypto.randomUUID(),
-    type: currentType,
-    date: new Date(logDateTime.value).toISOString(),
-    remarks: remarks.value.trim()
+    id:
+      crypto.randomUUID
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random()}`,
+
+    type:
+      currentType,
+
+    date:
+      chosenDate.toISOString(),
+
+    remarks:
+      remarks.value.trim()
   };
 
   if (currentType === "milk") {
     log.formulaBrand =
-      document.getElementById("formulaBrand").value;
+      document
+        .getElementById("formulaBrand")
+        .value;
 
     log.water =
       numberValue("waterAmount");
@@ -305,23 +626,39 @@ function saveCurrentLog() {
 
   if (currentType === "poo") {
     log.color =
-      document.getElementById("pooColor").value;
+      document
+        .getElementById("pooColor")
+        .value;
 
     log.volume =
-      document.getElementById("diaperVolume").value;
+      document
+        .getElementById("diaperVolume")
+        .value;
+
+    log.photo =
+      selectedPhoto;
   }
 
   if (currentType === "pee") {
     log.color =
-      document.getElementById("urineColor").value;
+      document
+        .getElementById("urineColor")
+        .value;
 
     log.volume =
-      document.getElementById("diaperVolume").value;
+      document
+        .getElementById("diaperVolume")
+        .value;
+
+    log.photo =
+      selectedPhoto;
   }
 
   if (currentType === "sleep") {
     const sleepEndValue =
-      document.getElementById("sleepEnd").value;
+      document
+        .getElementById("sleepEnd")
+        .value;
 
     if (!sleepEndValue) {
       alert("Please enter wake-up time.");
@@ -335,18 +672,25 @@ function saveCurrentLog() {
       new Date(log.date);
 
     if (endDate <= startDate) {
-      alert("Wake-up must be after sleep start.");
+      alert(
+        "Wake-up must be after sleep start."
+      );
+
       return;
     }
 
     log.sleepType =
-      document.getElementById("sleepType").value;
+      document
+        .getElementById("sleepType")
+        .value;
 
     log.sleepEnd =
       endDate.toISOString();
 
     log.sleepLocation =
-      document.getElementById("sleepLocation").value;
+      document
+        .getElementById("sleepLocation")
+        .value;
 
     log.sleepMinutes =
       Math.round(
@@ -368,9 +712,13 @@ function saveCurrentLog() {
 }
 
 function numberValue(id) {
-  const element = document.getElementById(id);
+  const element =
+    document.getElementById(id);
 
-  if (!element || element.value === "") {
+  if (
+    !element ||
+    element.value === ""
+  ) {
     return null;
   }
 
@@ -391,14 +739,20 @@ function renderHistory() {
   if (!logs.length) {
     container.innerHTML = `
       <div class="empty-state">
-        <div style="font-size:34px;">🗓️</div>
 
-        <p><strong>No logs yet</strong></p>
+        <div style="font-size:34px;">
+          🗓️
+        </div>
+
+        <p>
+          <strong>No logs yet</strong>
+        </p>
 
         <p>
           Your milk, diaper, sleep and weight logs
           will appear here.
         </p>
+
       </div>
     `;
 
@@ -409,7 +763,8 @@ function renderHistory() {
     const row =
       document.createElement("div");
 
-    row.className = "history-row";
+    row.className =
+      "history-row";
 
     row.innerHTML = `
       <div class="history-icon">
@@ -417,6 +772,7 @@ function renderHistory() {
       </div>
 
       <div>
+
         <div class="history-title-row">
 
           <span class="history-title">
@@ -434,12 +790,27 @@ function renderHistory() {
         </div>
 
         ${
-          log.remarks
-          ? `<div class="history-remark">
-               ${escapeHTML(log.remarks)}
-             </div>`
-          : ""
+          log.photo
+            ? `
+              <img
+                src="${log.photo}"
+                class="history-photo"
+                alt="${escapeHTML(log.type)} photo"
+              />
+            `
+            : ""
         }
+
+        ${
+          log.remarks
+            ? `
+              <div class="history-remark">
+                ${escapeHTML(log.remarks)}
+              </div>
+            `
+            : ""
+        }
+
       </div>
 
       <button
@@ -454,7 +825,8 @@ function renderHistory() {
     container.appendChild(row);
   });
 
-  document.querySelectorAll(".delete-log")
+  document
+    .querySelectorAll(".delete-log")
     .forEach(button => {
       button.addEventListener("click", () => {
         deleteLog(button.dataset.id);
@@ -505,19 +877,29 @@ function historyDetail(log) {
 
 function renderSummary() {
   const todayLogs =
-    logs.filter(log => isToday(log.date));
+    logs.filter(log =>
+      isToday(log.date)
+    );
 
   const milkLogs =
-    todayLogs.filter(log => log.type === "milk");
+    todayLogs.filter(log =>
+      log.type === "milk"
+    );
 
   const peeLogs =
-    todayLogs.filter(log => log.type === "pee");
+    todayLogs.filter(log =>
+      log.type === "pee"
+    );
 
   const pooLogs =
-    todayLogs.filter(log => log.type === "poo");
+    todayLogs.filter(log =>
+      log.type === "poo"
+    );
 
   const sleepLogs =
-    todayLogs.filter(log => log.type === "sleep");
+    todayLogs.filter(log =>
+      log.type === "sleep"
+    );
 
   const totalMilk =
     milkLogs.reduce(
@@ -538,25 +920,35 @@ function renderSummary() {
       log.type === "weight"
     );
 
-  document.getElementById("summaryMilkFeeds")
-    .textContent = milkLogs.length;
-
-  document.getElementById("summaryMilkAmount")
+  document
+    .getElementById("summaryMilkFeeds")
     .textContent =
-      `${displayNumber(totalMilk)} ml`;
+    milkLogs.length;
 
-  document.getElementById("summaryPee")
-    .textContent = peeLogs.length;
-
-  document.getElementById("summaryPoo")
-    .textContent = pooLogs.length;
-
-  document.getElementById("summarySleep")
-    .textContent = durationText(totalSleep);
-
-  document.getElementById("summaryWeight")
+  document
+    .getElementById("summaryMilkAmount")
     .textContent =
-      latestWeight
+    `${displayNumber(totalMilk)} ml`;
+
+  document
+    .getElementById("summaryPee")
+    .textContent =
+    peeLogs.length;
+
+  document
+    .getElementById("summaryPoo")
+    .textContent =
+    pooLogs.length;
+
+  document
+    .getElementById("summarySleep")
+    .textContent =
+    durationText(totalSleep);
+
+  document
+    .getElementById("summaryWeight")
+    .textContent =
+    latestWeight
       ? `${displayNumber(latestWeight.weight)} kg`
       : "—";
 }
@@ -568,7 +960,9 @@ function deleteLog(id) {
   if (!confirmed) return;
 
   logs =
-    logs.filter(log => log.id !== id);
+    logs.filter(
+      log => log.id !== id
+    );
 
   saveLogs();
   renderAll();
@@ -576,7 +970,8 @@ function deleteLog(id) {
 
 function exportBackup() {
   const backup = {
-    version: 1,
+    version: 2,
+
     exportedAt:
       new Date().toISOString(),
 
@@ -603,12 +998,17 @@ function exportBackup() {
   const link =
     document.createElement("a");
 
-  link.href = url;
+  link.href =
+    url;
 
   link.download =
     `AbigaleLog-Backup-${dateFileName()}.json`;
 
+  document.body.appendChild(link);
+
   link.click();
+
+  link.remove();
 
   URL.revokeObjectURL(url);
 }
@@ -632,7 +1032,9 @@ function importBackup(event) {
           ? data
           : data.logs;
 
-      if (!Array.isArray(importedLogs)) {
+      if (
+        !Array.isArray(importedLogs)
+      ) {
         throw new Error();
       }
 
@@ -641,16 +1043,24 @@ function importBackup(event) {
           `Import ${importedLogs.length} logs? This will replace the current data.`
         );
 
-      if (!confirmed) return;
+      if (!confirmed) {
+        event.target.value = "";
+        return;
+      }
 
-      logs = importedLogs;
+      logs =
+        importedLogs;
 
       saveLogs();
       renderAll();
 
-      alert("Backup imported successfully.");
+      alert(
+        "Backup imported successfully."
+      );
     } catch {
-      alert("This backup file is not valid.");
+      alert(
+        "This backup file is not valid."
+      );
     }
 
     event.target.value = "";
@@ -667,18 +1077,26 @@ function isToday(dateString) {
     new Date();
 
   return (
-    date.getFullYear() === today.getFullYear() &&
-    date.getMonth() === today.getMonth() &&
-    date.getDate() === today.getDate()
+    date.getFullYear() ===
+      today.getFullYear() &&
+    date.getMonth() ===
+      today.getMonth() &&
+    date.getDate() ===
+      today.getDate()
   );
 }
 
 function durationText(minutes) {
   const safeMinutes =
-    Math.max(0, Number(minutes || 0));
+    Math.max(
+      0,
+      Number(minutes || 0)
+    );
 
   const hours =
-    Math.floor(safeMinutes / 60);
+    Math.floor(
+      safeMinutes / 60
+    );
 
   const remainder =
     safeMinutes % 60;
@@ -707,7 +1125,7 @@ function displayNumber(value) {
 function iconForType(type) {
   const icons = {
     milk: "🍼",
-    poo: "🍃",
+    poo: "💩",
     pee: "💧",
     sleep: "🌙",
     weight: "⚖️"
