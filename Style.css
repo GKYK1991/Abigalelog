@@ -709,4 +709,8 @@ button {
     min-height: 132px;
     padding: 15px;
   }
+
+  .settings-actions {
+    grid-template-columns: 1fr;
+  }
 }
