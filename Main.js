@@ -1,0 +1,773 @@
+const STORAGE_KEY = "abigalelog_logs_v1";
+
+let logs = loadLogs();
+let currentType = null;
+
+const modalBackdrop = document.getElementById("modalBackdrop");
+const modalTitle = document.getElementById("modalTitle");
+const dynamicFields = document.getElementById("dynamicFields");
+const logForm = document.getElementById("logForm");
+const logDateTime = document.getElementById("logDateTime");
+const remarks = document.getElementById("remarks");
+
+document.querySelectorAll(".log-card").forEach(button => {
+  button.addEventListener("click", () => {
+    openLogModal(button.dataset.type);
+  });
+});
+
+document.getElementById("closeModalButton").addEventListener("click", closeModal);
+document.getElementById("cancelButton").addEventListener("click", closeModal);
+
+document.getElementById("clearAllButton").addEventListener("click", () => {
+  if (!logs.length) return;
+
+  const confirmed = confirm("Delete all baby logs?");
+
+  if (!confirmed) return;
+
+  logs = [];
+  saveLogs();
+
+  renderAll();
+});
+
+document.getElementById("exportButton").addEventListener("click", exportBackup);
+document.getElementById("backupButton").addEventListener("click", exportBackup);
+
+document.getElementById("importInput").addEventListener("change", importBackup);
+
+logForm.addEventListener("submit", event => {
+  event.preventDefault();
+
+  saveCurrentLog();
+});
+
+function loadLogs() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function saveLogs() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+}
+
+function openLogModal(type) {
+  currentType = type;
+
+  modalBackdrop.classList.remove("hidden");
+
+  modalTitle.textContent =
+    `Add ${capitalize(type)}`;
+
+  logDateTime.value =
+    toLocalDateTimeInput(new Date());
+
+  remarks.value = "";
+
+  dynamicFields.innerHTML =
+    buildFields(type);
+}
+
+function closeModal() {
+  modalBackdrop.classList.add("hidden");
+
+  currentType = null;
+  dynamicFields.innerHTML = "";
+  remarks.value = "";
+}
+
+function buildFields(type) {
+  if (type === "milk") {
+    return `
+      <div class="form-section">
+        <label>
+          Formula brand
+          <select id="formulaBrand">
+            <option>Nestlé NAN</option>
+            <option>Similac</option>
+            <option>Frisolac</option>
+            <option>Enfamil</option>
+            <option>Aptamil</option>
+            <option>S-26</option>
+            <option>Others</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="form-section">
+        <div class="input-row">
+
+          <label>
+            Water (ml)
+            <input
+              type="number"
+              id="waterAmount"
+              min="0"
+              step="1"
+              placeholder="60"
+            />
+          </label>
+
+          <label>
+            Total made (ml)
+            <input
+              type="number"
+              id="madeAmount"
+              min="0"
+              step="1"
+              required
+              placeholder="60"
+            />
+          </label>
+
+        </div>
+      </div>
+
+      <div class="form-section">
+        <label>
+          Baby drank (ml)
+          <input
+            type="number"
+            id="drankAmount"
+            min="0"
+            step="1"
+            required
+            placeholder="60"
+          />
+        </label>
+      </div>
+    `;
+  }
+
+  if (type === "poo") {
+    return `
+      <div class="form-section">
+        <label>
+          Poo colour
+
+          <select id="pooColor">
+            <option>Dark Green</option>
+            <option>Green</option>
+            <option>Tan</option>
+            <option selected>Yellow</option>
+            <option>Orange</option>
+            <option>Red</option>
+            <option>Black</option>
+            <option>Brown</option>
+            <option>White</option>
+            <option>Grey</option>
+          </select>
+        </label>
+      </div>
+
+      ${volumeField()}
+    `;
+  }
+
+  if (type === "pee") {
+    return `
+      <div class="form-section">
+        <label>
+          Urine colour
+
+          <select id="urineColor">
+            <option>Clear</option>
+            <option selected>Pale Yellow</option>
+            <option>Dark Yellow</option>
+            <option>Honey</option>
+            <option>Orange</option>
+            <option>Red</option>
+            <option>Pink</option>
+            <option>Green</option>
+            <option>Blue</option>
+            <option>Cloudy</option>
+            <option>Foamy</option>
+          </select>
+        </label>
+      </div>
+
+      ${volumeField()}
+    `;
+  }
+
+  if (type === "sleep") {
+    return `
+      <div class="form-section">
+        <label>
+          Sleep type
+
+          <select id="sleepType">
+            <option>Night Sleep</option>
+            <option selected>Nap</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="form-section">
+        <label>
+          Wake-up date & time
+
+          <input
+            type="datetime-local"
+            id="sleepEnd"
+            required
+          />
+        </label>
+      </div>
+
+      <div class="form-section">
+        <label>
+          Sleep location
+
+          <select id="sleepLocation">
+            <option>Cot</option>
+            <option>Bed</option>
+            <option>Stroller</option>
+            <option>Carried</option>
+          </select>
+        </label>
+      </div>
+    `;
+  }
+
+  if (type === "weight") {
+    return `
+      <div class="form-section">
+        <label>
+          Baby weight (kg)
+
+          <input
+            type="number"
+            id="babyWeight"
+            min="0"
+            step="0.01"
+            required
+            placeholder="4.50"
+          />
+        </label>
+      </div>
+    `;
+  }
+
+  return "";
+}
+
+function volumeField() {
+  return `
+    <div class="form-section">
+      <label>
+        Volume
+
+        <select id="diaperVolume">
+          <option>Small</option>
+          <option selected>Medium</option>
+          <option>Big</option>
+        </select>
+      </label>
+    </div>
+  `;
+}
+
+function saveCurrentLog() {
+  if (!currentType) return;
+
+  const log = {
+    id: crypto.randomUUID(),
+    type: currentType,
+    date: new Date(logDateTime.value).toISOString(),
+    remarks: remarks.value.trim()
+  };
+
+  if (currentType === "milk") {
+    log.formulaBrand =
+      document.getElementById("formulaBrand").value;
+
+    log.water =
+      numberValue("waterAmount");
+
+    log.totalMade =
+      numberValue("madeAmount");
+
+    log.babyDrank =
+      numberValue("drankAmount");
+
+    log.leftover =
+      Math.max(
+        0,
+        (log.totalMade || 0) -
+        (log.babyDrank || 0)
+      );
+  }
+
+  if (currentType === "poo") {
+    log.color =
+      document.getElementById("pooColor").value;
+
+    log.volume =
+      document.getElementById("diaperVolume").value;
+  }
+
+  if (currentType === "pee") {
+    log.color =
+      document.getElementById("urineColor").value;
+
+    log.volume =
+      document.getElementById("diaperVolume").value;
+  }
+
+  if (currentType === "sleep") {
+    const sleepEndValue =
+      document.getElementById("sleepEnd").value;
+
+    if (!sleepEndValue) {
+      alert("Please enter wake-up time.");
+      return;
+    }
+
+    const endDate =
+      new Date(sleepEndValue);
+
+    const startDate =
+      new Date(log.date);
+
+    if (endDate <= startDate) {
+      alert("Wake-up must be after sleep start.");
+      return;
+    }
+
+    log.sleepType =
+      document.getElementById("sleepType").value;
+
+    log.sleepEnd =
+      endDate.toISOString();
+
+    log.sleepLocation =
+      document.getElementById("sleepLocation").value;
+
+    log.sleepMinutes =
+      Math.round(
+        (endDate - startDate) /
+        60000
+      );
+  }
+
+  if (currentType === "weight") {
+    log.weight =
+      numberValue("babyWeight");
+  }
+
+  logs.unshift(log);
+
+  saveLogs();
+  closeModal();
+  renderAll();
+}
+
+function numberValue(id) {
+  const element = document.getElementById(id);
+
+  if (!element || element.value === "") {
+    return null;
+  }
+
+  return Number(element.value);
+}
+
+function renderAll() {
+  renderHistory();
+  renderSummary();
+}
+
+function renderHistory() {
+  const container =
+    document.getElementById("historyList");
+
+  container.innerHTML = "";
+
+  if (!logs.length) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <div style="font-size:34px;">🗓️</div>
+
+        <p><strong>No logs yet</strong></p>
+
+        <p>
+          Your milk, diaper, sleep and weight logs
+          will appear here.
+        </p>
+      </div>
+    `;
+
+    return;
+  }
+
+  logs.forEach(log => {
+    const row =
+      document.createElement("div");
+
+    row.className = "history-row";
+
+    row.innerHTML = `
+      <div class="history-icon">
+        ${iconForType(log.type)}
+      </div>
+
+      <div>
+        <div class="history-title-row">
+
+          <span class="history-title">
+            ${capitalize(log.type)}
+          </span>
+
+          <span class="history-time">
+            ${formatDateTime(log.date)}
+          </span>
+
+        </div>
+
+        <div class="history-detail">
+          ${historyDetail(log)}
+        </div>
+
+        ${
+          log.remarks
+          ? `<div class="history-remark">
+               ${escapeHTML(log.remarks)}
+             </div>`
+          : ""
+        }
+      </div>
+
+      <button
+        class="delete-log"
+        data-id="${log.id}"
+        aria-label="Delete log"
+      >
+        🗑️
+      </button>
+    `;
+
+    container.appendChild(row);
+  });
+
+  document.querySelectorAll(".delete-log")
+    .forEach(button => {
+      button.addEventListener("click", () => {
+        deleteLog(button.dataset.id);
+      });
+    });
+}
+
+function historyDetail(log) {
+  if (log.type === "milk") {
+    return `
+      ${escapeHTML(log.formulaBrand || "Formula")}
+      · Made ${displayNumber(log.totalMade)} ml
+      · Drank ${displayNumber(log.babyDrank)} ml
+      · Left ${displayNumber(log.leftover)} ml
+    `;
+  }
+
+  if (log.type === "poo") {
+    return `
+      Colour: ${escapeHTML(log.color || "—")}
+      · Volume: ${escapeHTML(log.volume || "—")}
+    `;
+  }
+
+  if (log.type === "pee") {
+    return `
+      Colour: ${escapeHTML(log.color || "—")}
+      · Volume: ${escapeHTML(log.volume || "—")}
+    `;
+  }
+
+  if (log.type === "sleep") {
+    return `
+      ${escapeHTML(log.sleepType || "Sleep")}
+      · ${durationText(log.sleepMinutes || 0)}
+      · ${escapeHTML(log.sleepLocation || "—")}
+    `;
+  }
+
+  if (log.type === "weight") {
+    return `
+      ${displayNumber(log.weight)} kg
+    `;
+  }
+
+  return "";
+}
+
+function renderSummary() {
+  const todayLogs =
+    logs.filter(log => isToday(log.date));
+
+  const milkLogs =
+    todayLogs.filter(log => log.type === "milk");
+
+  const peeLogs =
+    todayLogs.filter(log => log.type === "pee");
+
+  const pooLogs =
+    todayLogs.filter(log => log.type === "poo");
+
+  const sleepLogs =
+    todayLogs.filter(log => log.type === "sleep");
+
+  const totalMilk =
+    milkLogs.reduce(
+      (sum, log) =>
+        sum + Number(log.babyDrank || 0),
+      0
+    );
+
+  const totalSleep =
+    sleepLogs.reduce(
+      (sum, log) =>
+        sum + Number(log.sleepMinutes || 0),
+      0
+    );
+
+  const latestWeight =
+    logs.find(log =>
+      log.type === "weight"
+    );
+
+  document.getElementById("summaryMilkFeeds")
+    .textContent = milkLogs.length;
+
+  document.getElementById("summaryMilkAmount")
+    .textContent =
+      `${displayNumber(totalMilk)} ml`;
+
+  document.getElementById("summaryPee")
+    .textContent = peeLogs.length;
+
+  document.getElementById("summaryPoo")
+    .textContent = pooLogs.length;
+
+  document.getElementById("summarySleep")
+    .textContent = durationText(totalSleep);
+
+  document.getElementById("summaryWeight")
+    .textContent =
+      latestWeight
+      ? `${displayNumber(latestWeight.weight)} kg`
+      : "—";
+}
+
+function deleteLog(id) {
+  const confirmed =
+    confirm("Delete this log?");
+
+  if (!confirmed) return;
+
+  logs =
+    logs.filter(log => log.id !== id);
+
+  saveLogs();
+  renderAll();
+}
+
+function exportBackup() {
+  const backup = {
+    version: 1,
+    exportedAt:
+      new Date().toISOString(),
+
+    logs
+  };
+
+  const blob =
+    new Blob(
+      [
+        JSON.stringify(
+          backup,
+          null,
+          2
+        )
+      ],
+      {
+        type: "application/json"
+      }
+    );
+
+  const url =
+    URL.createObjectURL(blob);
+
+  const link =
+    document.createElement("a");
+
+  link.href = url;
+
+  link.download =
+    `AbigaleLog-Backup-${dateFileName()}.json`;
+
+  link.click();
+
+  URL.revokeObjectURL(url);
+}
+
+function importBackup(event) {
+  const file =
+    event.target.files[0];
+
+  if (!file) return;
+
+  const reader =
+    new FileReader();
+
+  reader.onload = () => {
+    try {
+      const data =
+        JSON.parse(reader.result);
+
+      const importedLogs =
+        Array.isArray(data)
+          ? data
+          : data.logs;
+
+      if (!Array.isArray(importedLogs)) {
+        throw new Error();
+      }
+
+      const confirmed =
+        confirm(
+          `Import ${importedLogs.length} logs? This will replace the current data.`
+        );
+
+      if (!confirmed) return;
+
+      logs = importedLogs;
+
+      saveLogs();
+      renderAll();
+
+      alert("Backup imported successfully.");
+    } catch {
+      alert("This backup file is not valid.");
+    }
+
+    event.target.value = "";
+  };
+
+  reader.readAsText(file);
+}
+
+function isToday(dateString) {
+  const date =
+    new Date(dateString);
+
+  const today =
+    new Date();
+
+  return (
+    date.getFullYear() === today.getFullYear() &&
+    date.getMonth() === today.getMonth() &&
+    date.getDate() === today.getDate()
+  );
+}
+
+function durationText(minutes) {
+  const safeMinutes =
+    Math.max(0, Number(minutes || 0));
+
+  const hours =
+    Math.floor(safeMinutes / 60);
+
+  const remainder =
+    safeMinutes % 60;
+
+  return `${hours}h ${remainder}m`;
+}
+
+function displayNumber(value) {
+  if (
+    value === null ||
+    value === undefined ||
+    Number.isNaN(Number(value))
+  ) {
+    return "0";
+  }
+
+  return Number(value)
+    .toLocaleString(
+      undefined,
+      {
+        maximumFractionDigits: 2
+      }
+    );
+}
+
+function iconForType(type) {
+  const icons = {
+    milk: "🍼",
+    poo: "🍃",
+    pee: "💧",
+    sleep: "🌙",
+    weight: "⚖️"
+  };
+
+  return icons[type] || "•";
+}
+
+function capitalize(value) {
+  if (!value) return "";
+
+  return (
+    value.charAt(0).toUpperCase() +
+    value.slice(1)
+  );
+}
+
+function formatDateTime(value) {
+  const date =
+    new Date(value);
+
+  return date.toLocaleString(
+    undefined,
+    {
+      day: "numeric",
+      month: "short",
+      hour: "2-digit",
+      minute: "2-digit"
+    }
+  );
+}
+
+function toLocalDateTimeInput(date) {
+  const offset =
+    date.getTimezoneOffset();
+
+  const local =
+    new Date(
+      date.getTime() -
+      offset * 60 * 1000
+    );
+
+  return local
+    .toISOString()
+    .slice(0, 16);
+}
+
+function dateFileName() {
+  return new Date()
+    .toISOString()
+    .slice(0, 10);
+}
+
+function escapeHTML(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+renderAll();
