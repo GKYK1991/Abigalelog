@@ -714,3 +714,39 @@ button {
     grid-template-columns: 1fr;
   }
 }
+.history-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+
+.edit-log,
+.delete-log {
+  width: 38px;
+  height: 38px;
+
+  display: grid;
+  place-items: center;
+
+  border: none;
+  border-radius: 12px;
+
+  font-size: 18px;
+
+  cursor: pointer;
+}
+
+.edit-log {
+  background: #eef3f0;
+}
+
+.delete-log {
+  background: #fff0f0;
+}
+
+.edit-log:active,
+.delete-log:active {
+  transform: scale(0.94);
+}
