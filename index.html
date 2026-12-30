@@ -11,10 +11,7 @@
     content="width=device-width, initial-scale=1.0, viewport-fit=cover"
   />
 
-  <meta
-    name="theme-color"
-    content="#f7f3eb"
-  />
+  <meta name="theme-color" content="#f7f3eb" />
 
   <meta
     name="apple-mobile-web-app-capable"
@@ -38,18 +35,13 @@
 
   <title>Little Days</title>
 
-  <link
-    rel="stylesheet"
-    href="Style.css"
-  />
+  <link rel="stylesheet" href="Style.css" />
 
 </head>
-
 
 <body>
 
   <div class="app-shell">
-
 
     <!-- ==========================================
          TOP BAR
@@ -81,13 +73,11 @@
 
     </header>
 
-
     <!-- ==========================================
          MAIN CONTENT
          ========================================== -->
 
     <main class="main-content">
-
 
       <!-- ========================================
            HERO CARD
@@ -111,6 +101,116 @@
 
       </section>
 
+      <!-- ========================================
+           IMPORT AND EXPORT
+           ======================================== -->
+
+      <section class="settings-card">
+
+        <div class="section-heading compact">
+
+          <div>
+
+            <p class="section-kicker">
+              DATA MANAGEMENT
+            </p>
+
+            <h2>
+              Import &amp; Export
+            </h2>
+
+          </div>
+
+        </div>
+
+        <div class="settings-actions">
+
+          <!-- IMPORT JSON -->
+
+          <label class="secondary-button file-button">
+
+            📥 Import JSON
+
+            <input
+              id="importInput"
+              type="file"
+              accept=".json,application/json"
+              hidden
+            />
+
+          </label>
+
+          <!-- EXPORT JSON -->
+
+          <button
+            type="button"
+            class="secondary-button"
+            id="exportButton"
+          >
+            💾 Export JSON
+          </button>
+
+          <!-- EXPORT CSV -->
+
+          <button
+            type="button"
+            class="secondary-button"
+            id="exportCsvButton"
+          >
+            📊 Export CSV
+          </button>
+
+        </div>
+
+        <!-- BACKUP INFORMATION -->
+
+        <details style="margin-top: 12px;">
+
+          <summary
+            style="cursor: pointer; font-size: 13px;"
+          >
+            Backup &amp; storage information
+          </summary>
+
+          <p class="settings-note">
+
+            JSON backups preserve your app records,
+            including supported diaper photos.
+
+          </p>
+
+          <p class="settings-note">
+
+            CSV files can be opened using Excel,
+            Numbers or Google Sheets.
+
+          </p>
+
+          <p class="settings-note">
+
+            <strong>Safe Import:</strong>
+
+            With the safe merge version of Main.js,
+            imported records are merged with existing
+            records and matching records are skipped.
+
+          </p>
+
+          <p class="settings-note">
+
+            <strong>Storage:</strong>
+
+            Records are stored locally on this
+            device and browser.
+
+            Export regular backups to avoid losing
+            your records.
+
+          </p>
+
+        </details>
+
+      </section>
 
       <!-- ========================================
            QUICK LOG
@@ -134,9 +234,7 @@
 
         </div>
 
-
         <div class="log-grid">
-
 
           <!-- POO -->
 
@@ -160,7 +258,6 @@
 
           </button>
 
-
           <!-- PEE -->
 
           <button
@@ -182,7 +279,6 @@
             </span>
 
           </button>
-
 
           <!-- MILK -->
 
@@ -206,7 +302,6 @@
 
           </button>
 
-
           <!-- SLEEP -->
 
           <button
@@ -228,7 +323,6 @@
             </span>
 
           </button>
-
 
           <!-- WEIGHT -->
 
@@ -252,8 +346,7 @@
 
           </button>
 
-
-          <!-- AI PAPER SCAN -->
+          <!-- MANUAL AI IMPORT -->
 
           <button
             type="button"
@@ -264,15 +357,15 @@
           >
 
             <span class="log-icon">
-              📷
+              ✨
             </span>
 
             <span class="log-title">
-              Scan Paper
+              AI Import
             </span>
 
             <span class="log-subtitle">
-              AI handwriting recognition
+              Paper logs via ChatGPT
             </span>
 
           </button>
@@ -280,7 +373,6 @@
         </div>
 
       </section>
-
 
       <!-- ========================================
            TODAY SUMMARY
@@ -304,9 +396,9 @@
 
         </div>
 
-
         <div class="summary-grid">
 
+          <!-- MILK FEEDS -->
 
           <div class="summary-item">
 
@@ -320,6 +412,7 @@
 
           </div>
 
+          <!-- MILK AMOUNT -->
 
           <div class="summary-item">
 
@@ -333,6 +426,7 @@
 
           </div>
 
+          <!-- PEE -->
 
           <div class="summary-item">
 
@@ -346,6 +440,7 @@
 
           </div>
 
+          <!-- POO -->
 
           <div class="summary-item">
 
@@ -359,6 +454,7 @@
 
           </div>
 
+          <!-- SLEEP -->
 
           <div class="summary-item">
 
@@ -372,6 +468,7 @@
 
           </div>
 
+          <!-- WEIGHT -->
 
           <div class="summary-item">
 
@@ -389,9 +486,8 @@
 
       </section>
 
-
       <!-- ========================================
-           HISTORY
+           ACTIVITY HISTORY
            ======================================== -->
 
       <section class="history-section">
@@ -410,14 +506,6 @@
 
           </div>
 
-          <button
-            type="button"
-            class="text-button danger-text"
-            id="clearAllButton"
-          >
-            Clear all
-          </button>
-
         </div>
 
         <div
@@ -427,9 +515,8 @@
 
       </section>
 
-
       <!-- ========================================
-           BACKUP AND EXPORT
+           DANGER ZONE
            ======================================== -->
 
       <section class="settings-card">
@@ -439,107 +526,37 @@
           <div>
 
             <p class="section-kicker">
-              BACKUP &amp; EXPORT
+              DATA SETTINGS
             </p>
 
             <h2>
-              Keep your records safe
+              Manage records
             </h2>
 
           </div>
 
         </div>
 
-
-        <div class="settings-actions">
-
-
-          <!-- EXPORT JSON -->
-
-          <button
-            type="button"
-            class="secondary-button"
-            id="exportButton"
-          >
-            💾 Export JSON
-          </button>
-
-
-          <!-- EXPORT CSV -->
-
-          <button
-            type="button"
-            class="secondary-button"
-            id="exportCsvButton"
-          >
-            📊 Export CSV
-          </button>
-
-
-          <!-- IMPORT JSON -->
-
-          <label class="secondary-button file-button">
-
-            📥 Import JSON
-
-            <input
-              id="importInput"
-              type="file"
-              accept=".json,application/json"
-              hidden
-            />
-
-          </label>
-
-        </div>
-
-
         <p class="settings-note">
 
-          JSON backups preserve your app records,
-          including supported diaper photos.
-
-          CSV files can be opened using Excel,
-          Numbers or Google Sheets.
+          Export a JSON backup before deleting
+          any records.
 
         </p>
 
-
-        <p class="settings-note">
-
-          <strong>
-            Safe Import:
-          </strong>
-
-          Imported records are merged with existing
-          records. Matching records are skipped.
-
-          Existing records will not be deleted
-          during import.
-
-        </p>
-
-
-        <p class="settings-note">
-
-          <strong>
-            Storage:
-          </strong>
-
-          Records are currently stored locally
-          on this device and browser.
-
-          Export regular backups to avoid losing
-          your records.
-
-        </p>
+        <button
+          type="button"
+          class="text-button danger-text"
+          id="clearAllButton"
+        >
+          Clear all records
+        </button>
 
       </section>
 
     </main>
 
   </div>
-
 
   <!-- ============================================
        STANDARD LOG MODAL
@@ -556,7 +573,6 @@
       aria-modal="true"
       aria-labelledby="modalTitle"
     >
-
 
       <!-- MODAL HEADER -->
 
@@ -585,11 +601,9 @@
 
       </div>
 
-
       <!-- LOG FORM -->
 
       <form id="logForm">
-
 
         <!-- DATE AND TIME -->
 
@@ -609,11 +623,9 @@
 
         </div>
 
-
         <!-- DYNAMIC FIELDS -->
 
         <div id="dynamicFields"></div>
-
 
         <!-- REMARKS -->
 
@@ -632,7 +644,6 @@
           </label>
 
         </div>
-
 
         <!-- FORM ACTIONS -->
 
@@ -661,9 +672,8 @@
 
   </div>
 
-
   <!-- ============================================
-       AI PAPER SCAN MODAL
+       MANUAL AI IMPORT MODAL
        ============================================ -->
 
   <div
@@ -678,8 +688,7 @@
       aria-labelledby="scanModalTitle"
     >
 
-
-      <!-- SCAN HEADER -->
+      <!-- MODAL HEADER -->
 
       <div class="modal-header">
 
@@ -690,7 +699,7 @@
           </p>
 
           <h2 id="scanModalTitle">
-            Scan Paper Log
+            AI Import
           </h2>
 
         </div>
@@ -699,15 +708,14 @@
           type="button"
           class="close-button"
           id="closeScanButton"
-          aria-label="Close paper scan"
+          aria-label="Close AI import"
         >
           ✕
         </button>
 
       </div>
 
-
-      <!-- SCAN INTRODUCTION -->
+      <!-- INTRODUCTION -->
 
       <div class="scan-header">
 
@@ -722,439 +730,213 @@
           </h2>
 
           <p>
-            Turn handwritten baby records
-            into digital activity logs.
+            Convert handwritten baby records
+            into digital activity logs using
+            ChatGPT.
           </p>
 
         </div>
 
       </div>
 
+      <!-- STEP 1 -->
 
-      <!-- DEFAULT RECORD DATE -->
+      <div class="form-section">
+
+        <h3>
+          1. Photograph your paper logs
+        </h3>
+
+        <p class="settings-note">
+
+          Take clear photos of the handwritten
+          feeding and diaper records.
+
+          You can process several days together.
+
+        </p>
+
+      </div>
+
+      <!-- STEP 2 -->
+
+      <div class="form-section">
+
+        <h3>
+          2. Upload to ChatGPT
+        </h3>
+
+        <p class="settings-note">
+
+          Open ChatGPT, upload your photos
+          and use the prompt below.
+
+        </p>
+
+        <button
+          type="button"
+          class="secondary-button"
+          id="openChatGPTButton"
+          style="width: 100%;"
+        >
+          Open ChatGPT
+        </button>
+
+      </div>
+
+      <!-- AI PROMPT -->
 
       <div class="form-section">
 
         <label>
 
-          Paper log date
+          ChatGPT import prompt
 
-          <input
-            type="date"
-            id="scanLogDate"
-          />
+          <textarea
+            id="aiImportPrompt"
+            rows="12"
+            readonly
+          >Convert these handwritten baby records into an Abigale Log compatible JSON file.
+
+Use Singapore time (UTC+8).
+
+Extract all dates, times, milk feeding amounts, pee, poo, sleep and weight records.
+
+Do not invent missing information.
+
+Flag unclear handwriting in remarks.
+
+Exclude crossed-out entries unless a replacement is written.
+
+Use this JSON structure:
+{"version":4,"logs":[]}
+
+Each log must contain id, type, date and remarks.
+
+Supported types:
+milk, pee, poo, sleep, weight.
+
+Use unique UUIDs for id and ISO 8601 timestamps for date.
+
+Milk fields:
+formulaBrand, water, totalMade, babyDrank, leftover.
+
+Diaper fields:
+color, volume, photo.
+
+Sleep fields:
+sleepType, sleepEnd, sleepLocation, sleepMinutes.
+
+Weight field:
+weight.
+
+Use null for unknown numeric values and photos.
+Use empty strings for unknown text values.
+
+Display a summary for verification and generate a downloadable JSON file.</textarea>
 
         </label>
 
-        <p class="photo-note">
+        <button
+          type="button"
+          class="secondary-button"
+          id="copyPromptButton"
+          style="width: 100%; margin-top: 10px;"
+        >
+          📋 Copy Prompt
+        </button>
 
-          Select the date written on the paper.
-          This can help identify records when
-          the handwritten date is unclear.
+        <p
+          class="settings-note"
+          id="copyPromptStatus"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+      </div>
+
+      <!-- STEP 3 -->
+
+      <div class="form-section">
+
+        <h3>
+          3. Download JSON
+        </h3>
+
+        <p class="settings-note">
+
+          Review the extracted records in ChatGPT.
+
+          Download the generated JSON file
+          to your device.
 
         </p>
 
       </div>
 
+      <!-- STEP 4 -->
 
-      <!-- ========================================
-           UPLOAD AREA
-           ======================================== -->
+      <div class="form-section">
 
-      <div
-        class="scan-upload-area"
-        id="scanUploadArea"
-      >
+        <h3>
+          4. Import into Little Days
+        </h3>
 
-        <div class="scan-upload-icon">
-          📄
-        </div>
+        <p class="settings-note">
+
+          Export a backup first.
+
+          Select the downloaded JSON file
+          and review the import confirmation.
+
+        </p>
+
+        <button
+          type="button"
+          class="primary-button"
+          id="manualImportButton"
+          style="width: 100%;"
+        >
+          📥 Import JSON File
+        </button>
+
+      </div>
+
+      <!-- PRIVACY AND SAFETY -->
+
+      <div class="scan-warning">
 
         <strong>
-          Upload your paper log
+          Review before importing
         </strong>
 
         <p>
 
-          Take a clear photo of the entire page.
+          AI handwriting recognition may contain
+          errors.
 
-          Make sure the date, time, feeding amounts
-          and diaper records are readable.
+          Only upload personal records to ChatGPT
+          if you are comfortable sharing them.
 
-        </p>
-
-      </div>
-
-
-      <!-- CAMERA AND PHOTO LIBRARY -->
-
-      <div class="scan-upload-actions">
-
-        <button
-          type="button"
-          class="scan-upload-button"
-          id="scanCameraButton"
-        >
-          📷 Take Photo
-        </button>
-
-        <button
-          type="button"
-          class="scan-upload-button"
-          id="scanLibraryButton"
-        >
-          🖼 Choose Photo
-        </button>
-
-      </div>
-
-
-      <!-- CAMERA INPUT -->
-
-      <input
-        type="file"
-        id="scanCameraInput"
-        accept="image/*"
-        capture="environment"
-        hidden
-      />
-
-
-      <!-- PHOTO LIBRARY INPUT -->
-
-      <input
-        type="file"
-        id="scanLibraryInput"
-        accept="image/*"
-        hidden
-      />
-
-
-      <!-- ========================================
-           SCANNED PHOTO PREVIEW
-           ======================================== -->
-
-      <div
-        class="scan-preview-wrap hidden"
-        id="scanPreviewWrap"
-      >
-
-        <img
-          class="scan-preview"
-          id="scanPreview"
-          alt="Handwritten paper log preview"
-        />
-
-        <button
-          type="button"
-          class="scan-remove-button"
-          id="removeScanPhotoButton"
-        >
-          Remove Photo
-        </button>
-
-      </div>
-
-
-      <!-- ========================================
-           AI ANALYSE BUTTON
-           ======================================== -->
-
-      <button
-        type="button"
-        class="scan-analyse-button"
-        id="analysePaperButton"
-        disabled
-      >
-        ✨ Analyse Paper Log
-      </button>
-
-
-      <!-- ========================================
-           AI PRIVACY NOTICE
-           ======================================== -->
-
-      <p class="scan-privacy-note">
-
-        When AI scanning is enabled, your selected
-        photo will be sent to an external AI service
-        for handwriting recognition.
-
-        Review all detected records before importing.
-        Handwriting recognition may contain errors.
-
-      </p>
-
-
-      <!-- ========================================
-           AI PROCESSING
-           ======================================== -->
-
-      <div
-        class="scan-loading hidden"
-        id="scanLoading"
-        role="status"
-        aria-live="polite"
-      >
-
-        <div
-          class="scan-spinner"
-          aria-hidden="true"
-        ></div>
-
-        <strong>
-          Reading your paper log...
-        </strong>
-
-        <p>
-
-          Identifying dates, feeding amounts,
-          diaper records and other activities.
+          No API key or Cloudflare Worker
+          is required.
 
         </p>
 
       </div>
 
-
-      <!-- ========================================
-           ERROR MESSAGE
-           ======================================== -->
-
-      <div
-        class="scan-error hidden"
-        id="scanError"
-        role="alert"
-      ></div>
-
-
-      <!-- ========================================
-           WARNING MESSAGE
-           ======================================== -->
-
-      <div
-        class="scan-warning hidden"
-        id="scanWarning"
-        role="status"
-      ></div>
-
-
-      <!-- ========================================
-           SUCCESS MESSAGE
-           ======================================== -->
-
-      <div
-        class="scan-success hidden"
-        id="scanSuccess"
-        role="status"
-      ></div>
-
-
-      <!-- ========================================
-           EXTRACTED RECORDS
-           ======================================== -->
-
-      <section
-        class="scan-results hidden"
-        id="scanResults"
-      >
-
-        <div class="scan-results-header">
-
-          <h3>
-            Detected Records
-          </h3>
-
-          <span
-            class="scan-record-count"
-            id="scanRecordCount"
-          >
-            0 records
-          </span>
-
-        </div>
-
-
-        <p class="photo-note">
-
-          Check the date, time, activity type
-          and amounts before importing.
-
-          Correct any uncertain records.
-
-        </p>
-
-
-        <!-- SELECTION CONTROLS -->
-
-        <div class="scan-upload-actions">
-
-          <button
-            type="button"
-            class="secondary-button"
-            id="selectAllScanButton"
-          >
-            Select All
-          </button>
-
-          <button
-            type="button"
-            class="secondary-button"
-            id="deselectAllScanButton"
-          >
-            Deselect All
-          </button>
-
-        </div>
-
-
-        <!-- DETECTED RECORD LIST -->
-
-        <div
-          class="scan-record-list"
-          id="scanRecordList"
-        ></div>
-
-
-        <!-- ======================================
-             IMPORT SUMMARY
-             ====================================== -->
-
-        <div class="import-summary">
-
-          <h3>
-            Import Summary
-          </h3>
-
-
-          <div class="import-summary-row">
-
-            <span>
-              Existing records
-            </span>
-
-            <strong id="scanExistingCount">
-              0
-            </strong>
-
-          </div>
-
-
-          <div class="import-summary-row">
-
-            <span>
-              Records detected
-            </span>
-
-            <strong id="scanDetectedCount">
-              0
-            </strong>
-
-          </div>
-
-
-          <div class="import-summary-row">
-
-            <span>
-              New records selected
-            </span>
-
-            <strong id="scanNewCount">
-              0
-            </strong>
-
-          </div>
-
-
-          <div class="import-summary-row">
-
-            <span>
-              Duplicates skipped
-            </span>
-
-            <strong id="scanDuplicateCount">
-              0
-            </strong>
-
-          </div>
-
-
-          <div class="import-summary-row">
-
-            <span>
-              Needs review
-            </span>
-
-            <strong id="scanReviewCount">
-              0
-            </strong>
-
-          </div>
-
-
-          <div class="import-summary-row import-summary-total">
-
-            <span>
-              Total after import
-            </span>
-
-            <strong id="scanTotalCount">
-              0
-            </strong>
-
-          </div>
-
-
-          <p class="import-summary-note">
-
-            Existing records will be preserved.
-
-            Only selected, valid new records
-            will be added to your baby log.
-
-          </p>
-
-        </div>
-
-
-        <!-- IMPORT ACTIONS -->
-
-        <div class="import-actions">
-
-          <button
-            type="button"
-            class="secondary-button"
-            id="cancelScanButton"
-          >
-            Cancel
-          </button>
-
-          <button
-            type="button"
-            class="primary-button"
-            id="importScannedButton"
-            disabled
-          >
-            Import Records
-          </button>
-
-        </div>
-
-      </section>
-
-
-      <!-- BACKEND STATUS -->
-
-      <div
-        class="scan-warning"
-        id="scanSetupNotice"
-      >
-
-        AI recognition is not connected yet.
-
-        You can preview a paper photo,
-        but automatic handwriting recognition
-        will be available after the secure
-        AI backend is configured.
+      <!-- CLOSE BUTTON -->
+
+      <div class="modal-actions">
+
+        <button
+          type="button"
+          class="secondary-button"
+          id="cancelScanButton"
+          style="width: 100%;"
+        >
+          Close
+        </button>
 
       </div>
 
@@ -1162,17 +944,14 @@
 
   </div>
 
-
   <!-- ============================================
        MAIN APPLICATION
        ============================================ -->
 
   <script src="Main.js"></script>
 
-
   <!-- ============================================
-       PHASE 2 - PAPER SCAN INTERFACE
-       Local photo preview only
+       MANUAL AI IMPORT FUNCTIONS
        ============================================ -->
 
   <script>
@@ -1191,58 +970,31 @@
       const cancelScanButton =
         document.getElementById("cancelScanButton");
 
-      const scanCameraButton =
-        document.getElementById("scanCameraButton");
+      const openChatGPTButton =
+        document.getElementById("openChatGPTButton");
 
-      const scanLibraryButton =
-        document.getElementById("scanLibraryButton");
+      const copyPromptButton =
+        document.getElementById("copyPromptButton");
 
-      const scanCameraInput =
-        document.getElementById("scanCameraInput");
+      const aiImportPrompt =
+        document.getElementById("aiImportPrompt");
 
-      const scanLibraryInput =
-        document.getElementById("scanLibraryInput");
+      const copyPromptStatus =
+        document.getElementById("copyPromptStatus");
 
-      const scanPreview =
-        document.getElementById("scanPreview");
+      const manualImportButton =
+        document.getElementById("manualImportButton");
 
-      const scanPreviewWrap =
-        document.getElementById("scanPreviewWrap");
-
-      const scanUploadArea =
-        document.getElementById("scanUploadArea");
-
-      const removeScanPhotoButton =
-        document.getElementById("removeScanPhotoButton");
-
-      const analysePaperButton =
-        document.getElementById("analysePaperButton");
-
-      const scanLogDate =
-        document.getElementById("scanLogDate");
-
-      const scanError =
-        document.getElementById("scanError");
-
-
-      let previewURL = null;
-
+      const importInput =
+        document.getElementById("importInput");
 
       // ==========================================
-      // OPEN SCAN MODAL
+      // OPEN AI IMPORT MODAL
       // ==========================================
 
       function openScanModal() {
 
-        const now = new Date();
-
-        const localDate = new Date(
-          now.getTime() -
-          now.getTimezoneOffset() * 60000
-        );
-
-        scanLogDate.value =
-          localDate.toISOString().slice(0, 10);
+        copyPromptStatus.textContent = "";
 
         scanBackdrop.classList.remove("hidden");
 
@@ -1250,14 +1002,11 @@
 
       }
 
-
       // ==========================================
-      // CLOSE SCAN MODAL
+      // CLOSE AI IMPORT MODAL
       // ==========================================
 
       function closeScanModal() {
-
-        clearScanPhoto();
 
         scanBackdrop.classList.add("hidden");
 
@@ -1265,121 +1014,58 @@
 
       }
 
-
       // ==========================================
-      // CLEAR SCANNED PHOTO
+      // COPY CHATGPT PROMPT
       // ==========================================
 
-      function clearScanPhoto() {
+      async function copyImportPrompt() {
 
-        if (previewURL) {
+        try {
 
-          URL.revokeObjectURL(previewURL);
+          await navigator.clipboard.writeText(
+            aiImportPrompt.value
+          );
 
-          previewURL = null;
+          copyPromptStatus.textContent =
+            "Prompt copied successfully.";
+
+        } catch (error) {
+
+          aiImportPrompt.focus();
+
+          aiImportPrompt.select();
+
+          aiImportPrompt.setSelectionRange(
+            0,
+            aiImportPrompt.value.length
+          );
+
+          copyPromptStatus.textContent =
+            "Please copy the selected prompt manually.";
 
         }
-
-        scanPreview.removeAttribute("src");
-
-        scanPreviewWrap.classList.add("hidden");
-
-        scanUploadArea.classList.remove("hidden");
-
-        scanCameraInput.value = "";
-
-        scanLibraryInput.value = "";
-
-        scanError.textContent = "";
-
-        scanError.classList.add("hidden");
-
-        analysePaperButton.disabled = true;
 
       }
 
-
       // ==========================================
-      // PREVIEW PAPER PHOTO
-      // ==========================================
-
-      function previewPaperPhoto(file) {
-
-        if (!file) return;
-
-        if (!file.type.startsWith("image/")) {
-
-          scanError.textContent =
-            "Please select a valid image file.";
-
-          scanError.classList.remove("hidden");
-
-          return;
-
-        }
-
-        const maxFileSize = 20 * 1024 * 1024;
-
-        if (file.size > maxFileSize) {
-
-          scanError.textContent =
-            "The image is too large. Please select a photo below 20 MB.";
-
-          scanError.classList.remove("hidden");
-
-          return;
-
-        }
-
-        if (previewURL) {
-
-          URL.revokeObjectURL(previewURL);
-
-        }
-
-        previewURL = URL.createObjectURL(file);
-
-        scanError.textContent = "";
-
-        scanError.classList.add("hidden");
-
-        scanPreview.onload = () => {
-
-          scanPreviewWrap.classList.remove("hidden");
-
-          scanUploadArea.classList.add("hidden");
-
-        };
-
-        scanPreview.onerror = () => {
-
-          clearScanPhoto();
-
-          scanError.textContent =
-            "Unable to display this image. Try a JPEG or PNG photo.";
-
-          scanError.classList.remove("hidden");
-
-        };
-
-        scanPreview.src = previewURL;
-
-        // Keep AI analysis disabled until
-        // the secure backend is connected.
-
-        analysePaperButton.disabled = true;
-
-      }
-
-
-      // ==========================================
-      // SCAN EVENT LISTENERS
+      // OPEN AI IMPORT
       // ==========================================
 
       scanButton.addEventListener(
         "click",
-        openScanModal
+        event => {
+
+          event.stopImmediatePropagation();
+
+          openScanModal();
+
+        },
+        true
       );
+
+      // ==========================================
+      // CLOSE AI IMPORT
+      // ==========================================
 
       closeScanButton.addEventListener(
         "click",
@@ -1391,54 +1077,67 @@
         closeScanModal
       );
 
-      scanCameraButton.addEventListener(
+      // ==========================================
+      // OPEN CHATGPT
+      // ==========================================
+
+      openChatGPTButton.addEventListener(
         "click",
         () => {
 
-          scanCameraInput.click();
+          window.open(
+            "https://chatgpt.com/",
+            "_blank",
+            "noopener,noreferrer"
+          );
 
         }
       );
 
-      scanLibraryButton.addEventListener(
+      // ==========================================
+      // COPY PROMPT
+      // ==========================================
+
+      copyPromptButton.addEventListener(
+        "click",
+        copyImportPrompt
+      );
+
+      // ==========================================
+      // IMPORT JSON
+      // ==========================================
+
+      manualImportButton.addEventListener(
         "click",
         () => {
 
-          scanLibraryInput.click();
+          closeScanModal();
+
+          importInput.click();
 
         }
       );
 
-      scanCameraInput.addEventListener(
-        "change",
-        event => {
+      // ==========================================
+      // CLOSE WHEN CLICKING OUTSIDE MODAL
+      // ==========================================
 
-          previewPaperPhoto(
-            event.target.files?.[0]
-          );
-
-          event.target.value = "";
-
-        }
-      );
-
-      scanLibraryInput.addEventListener(
-        "change",
-        event => {
-
-          previewPaperPhoto(
-            event.target.files?.[0]
-          );
-
-          event.target.value = "";
-
-        }
-      );
-
-      removeScanPhotoButton.addEventListener(
+      scanBackdrop.addEventListener(
         "click",
-        clearScanPhoto
+        event => {
+
+          if (event.target === scanBackdrop) {
+
+            closeScanModal();
+
+          }
+
+        }
       );
+
+      // ==========================================
+      // ESCAPE KEY
+      // ==========================================
 
       document.addEventListener(
         "keydown",
