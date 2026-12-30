@@ -1,4 +1,11 @@
+
+/* ======================================================
+   ABIGALE LOG - LITTLE DAYS
+   GLOBAL THEME
+   ====================================================== */
+
 :root {
+
   --background: #f7f3eb;
   --card: rgba(255, 255, 255, 0.94);
 
@@ -13,8 +20,11 @@
   --milk: #f7dfc5;
   --sleep: #dce9f6;
   --weight: #eedcf1;
+  --scan: #dce8e3;
 
   --danger: #d94c4c;
+  --success: #40835c;
+  --warning: #a67c25;
 
   --shadow: 0 12px 35px rgba(41, 50, 46, 0.08);
 
@@ -23,15 +33,22 @@
   --radius-small: 14px;
 }
 
+
+/* ======================================================
+   GLOBAL RESET
+   ====================================================== */
+
 * {
   box-sizing: border-box;
 }
 
 html {
   background: var(--background);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
+
   margin: 0;
   min-height: 100vh;
 
@@ -63,15 +80,47 @@ textarea {
 
 button {
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+
+/* ======================================================
+   APP SHELL
+   ====================================================== */
+
 .app-shell {
+
   width: 100%;
   max-width: 760px;
   margin: 0 auto;
 }
 
+
+/* ======================================================
+   TOP BAR
+   ====================================================== */
+
 .top-bar {
+
   position: sticky;
   top: 0;
   z-index: 20;
@@ -92,10 +141,12 @@ button {
       rgba(247, 243, 235, 0.82)
     );
 
+  -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
 }
 
 .top-bar h1 {
+
   margin: 2px 0 0;
   font-size: 28px;
   letter-spacing: -0.8px;
@@ -103,6 +154,7 @@ button {
 
 .eyebrow,
 .section-kicker {
+
   margin: 0;
   font-size: 11px;
   font-weight: 800;
@@ -110,11 +162,26 @@ button {
   color: var(--secondary);
 }
 
+
+/* ======================================================
+   MAIN CONTENT
+   ====================================================== */
+
 .main-content {
-  padding: 8px 18px 40px;
+
+  padding:
+    8px
+    18px
+    calc(40px + env(safe-area-inset-bottom));
 }
 
+
+/* ======================================================
+   HERO CARD
+   ====================================================== */
+
 .hero-card {
+
   padding: 28px;
   margin-bottom: 26px;
 
@@ -130,12 +197,14 @@ button {
 }
 
 .hero-label {
+
   margin: 0 0 8px;
   color: var(--accent);
   font-weight: 700;
 }
 
 .hero-card h2 {
+
   margin: 0;
   font-size: 31px;
   line-height: 1.06;
@@ -143,12 +212,19 @@ button {
 }
 
 .hero-text {
+
   margin: 14px 0 0;
   color: #6c7470;
   line-height: 1.5;
 }
 
+
+/* ======================================================
+   SECTION HEADINGS
+   ====================================================== */
+
 .section-heading {
+
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -158,24 +234,36 @@ button {
 }
 
 .section-heading.compact {
+
   margin-bottom: 16px;
 }
 
 .section-heading h2 {
+
   margin: 3px 0 0;
   font-size: 24px;
   letter-spacing: -0.6px;
 }
 
+
+/* ======================================================
+   ACTIVITY GRID
+   ====================================================== */
+
 .log-grid {
+
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
 
   gap: 12px;
   margin-bottom: 26px;
 }
 
 .log-card {
+
+  min-width: 0;
   min-height: 142px;
 
   display: flex;
@@ -189,6 +277,7 @@ button {
   border-radius: 24px;
 
   color: var(--text);
+  text-align: left;
 
   transition:
     transform 0.16s ease,
@@ -196,10 +285,12 @@ button {
 }
 
 .log-card:active {
+
   transform: scale(0.97);
 }
 
 .log-icon {
+
   width: 46px;
   height: 46px;
 
@@ -216,6 +307,7 @@ button {
 }
 
 .log-title {
+
   margin-top: 16px;
 
   font-size: 21px;
@@ -223,11 +315,17 @@ button {
 }
 
 .log-subtitle {
+
   margin-top: 3px;
 
   font-size: 13px;
   color: rgba(35, 42, 39, 0.62);
 }
+
+
+/* ======================================================
+   ACTIVITY COLOURS
+   ====================================================== */
 
 .poo-card {
   background: var(--poo);
@@ -249,9 +347,27 @@ button {
   background: var(--weight);
 }
 
+.scan-card {
+
+  background:
+    linear-gradient(
+      135deg,
+      #dce8e3,
+      #eaf0e9
+    );
+
+  border: 1px dashed rgba(88, 127, 112, 0.45);
+}
+
+
+/* ======================================================
+   SUMMARY / SETTINGS / HISTORY
+   ====================================================== */
+
 .summary-card,
 .settings-card,
 .history-section {
+
   padding: 20px;
   margin-bottom: 24px;
 
@@ -262,14 +378,24 @@ button {
   box-shadow: var(--shadow);
 }
 
+
+/* ======================================================
+   SUMMARY GRID
+   ====================================================== */
+
 .summary-grid {
+
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
 
   gap: 10px;
 }
 
 .summary-item {
+
+  min-width: 0;
   min-height: 86px;
 
   display: flex;
@@ -284,23 +410,34 @@ button {
 }
 
 .summary-label {
+
   font-size: 13px;
   color: var(--secondary);
 }
 
 .summary-item strong {
+
   margin-top: 4px;
 
   font-size: 20px;
   letter-spacing: -0.3px;
+
+  overflow-wrap: anywhere;
 }
 
+
+/* ======================================================
+   HISTORY LIST
+   ====================================================== */
+
 .history-list {
+
   display: flex;
   flex-direction: column;
 }
 
 .empty-state {
+
   padding: 40px 10px;
 
   text-align: center;
@@ -308,8 +445,11 @@ button {
 }
 
 .history-row {
+
   display: grid;
-  grid-template-columns: 44px 1fr auto;
+
+  grid-template-columns:
+    44px minmax(0, 1fr) auto;
 
   gap: 12px;
 
@@ -320,10 +460,12 @@ button {
 }
 
 .history-row:last-child {
+
   border-bottom: none;
 }
 
 .history-icon {
+
   width: 42px;
   height: 42px;
 
@@ -336,42 +478,53 @@ button {
 }
 
 .history-title-row {
+
   display: flex;
   align-items: baseline;
 
   gap: 8px;
-
   flex-wrap: wrap;
 }
 
 .history-title {
+
   font-size: 17px;
   font-weight: 700;
 }
 
 .history-time {
+
   color: var(--secondary);
   font-size: 12px;
 }
 
 .history-detail {
+
   margin-top: 4px;
 
   color: var(--secondary);
 
   font-size: 13px;
-  line-height: 1.4;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
 }
 
 .history-remark {
+
   margin-top: 5px;
 
   font-size: 12px;
   font-style: italic;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .history-photo {
+
   width: 120px;
+  max-width: 100%;
   height: 120px;
 
   object-fit: cover;
@@ -383,26 +536,77 @@ button {
   display: block;
 }
 
-.delete-log {
-  align-self: center;
 
-  border: 0;
-  background: transparent;
+/* ======================================================
+   HISTORY EDIT / DELETE BUTTONS
+   ====================================================== */
+
+.history-actions {
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  align-items: center;
+  justify-content: center;
+}
+
+.edit-log,
+.delete-log {
+
+  width: 44px;
+  height: 44px;
+
+  display: grid;
+  place-items: center;
+
+  border: none;
+  border-radius: 12px;
 
   font-size: 18px;
 
+  cursor: pointer;
+
+  transition: transform 0.15s ease;
+}
+
+.edit-log {
+
+  background: #eef3f0;
+}
+
+.delete-log {
+
+  background: #fff0f0;
+
   color: var(--danger);
 }
+
+.edit-log:active,
+.delete-log:active {
+
+  transform: scale(0.94);
+}
+
+
+/* ======================================================
+   GENERAL BUTTONS
+   ====================================================== */
 
 .primary-button,
 .secondary-button,
 .text-button,
 .icon-button,
 .close-button {
+
   border: none;
 }
 
 .primary-button {
+
+  min-height: 46px;
+
   padding: 14px 18px;
 
   background: var(--accent);
@@ -415,10 +619,14 @@ button {
 }
 
 .primary-button:active {
+
   background: var(--accent-dark);
 }
 
 .secondary-button {
+
+  min-height: 44px;
+
   padding: 13px 16px;
 
   border-radius: 14px;
@@ -433,16 +641,21 @@ button {
 }
 
 .text-button {
+
   background: transparent;
+
   color: var(--accent);
+
   font-weight: 700;
 }
 
 .danger-text {
+
   color: var(--danger);
 }
 
 .icon-button {
+
   width: 46px;
   height: 46px;
 
@@ -458,14 +671,23 @@ button {
   font-size: 19px;
 }
 
+
+/* ======================================================
+   SETTINGS
+   ====================================================== */
+
 .settings-actions {
+
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
 
   gap: 10px;
 }
 
 .settings-note {
+
   margin: 14px 0 0;
 
   font-size: 12px;
@@ -475,10 +697,17 @@ button {
 }
 
 .file-button {
+
   cursor: pointer;
 }
 
+
+/* ======================================================
+   MODAL BACKDROP
+   ====================================================== */
+
 .modal-backdrop {
+
   position: fixed;
   inset: 0;
 
@@ -489,22 +718,35 @@ button {
 
   background: rgba(20, 25, 22, 0.32);
 
+  -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(5px);
 }
 
 .modal-backdrop.hidden {
+
   display: none;
 }
 
+
+/* ======================================================
+   MODAL CARD
+   ====================================================== */
+
 .modal-card {
+
   width: 100%;
   max-width: 760px;
 
   margin: 0 auto;
 
   max-height: 91vh;
+  max-height: 91dvh;
 
   overflow-y: auto;
+
+  overscroll-behavior: contain;
+
+  -webkit-overflow-scrolling: touch;
 
   padding:
     20px
@@ -520,33 +762,44 @@ button {
 }
 
 @keyframes slideUp {
+
   from {
+
     transform: translateY(26px);
     opacity: 0;
   }
 
   to {
+
     transform: translateY(0);
     opacity: 1;
   }
 }
 
 .modal-header {
+
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
+
+  gap: 12px;
 
   margin-bottom: 20px;
 }
 
 .modal-header h2 {
+
   margin: 4px 0 0;
+
   font-size: 27px;
 }
 
 .close-button {
-  width: 38px;
-  height: 38px;
+
+  flex-shrink: 0;
+
+  width: 44px;
+  height: 44px;
 
   border-radius: 50%;
 
@@ -555,7 +808,13 @@ button {
   color: #666;
 }
 
+
+/* ======================================================
+   FORM SECTIONS
+   ====================================================== */
+
 .form-section {
+
   padding: 16px;
 
   margin-bottom: 12px;
@@ -566,8 +825,11 @@ button {
 }
 
 .form-section label {
+
   display: flex;
   flex-direction: column;
+
+  min-width: 0;
 
   gap: 7px;
 
@@ -579,12 +841,16 @@ button {
 .form-section input,
 .form-section select,
 .form-section textarea {
+
   width: 100%;
+  min-width: 0;
 
   border:
     1px solid #deded9;
 
   background: #fbfbf9;
+
+  color: var(--text);
 
   border-radius: 12px;
 
@@ -594,10 +860,14 @@ button {
 }
 
 .form-section textarea {
+
   resize: vertical;
+
+  min-height: 80px;
 }
 
 .input-row {
+
   display: grid;
 
   grid-template-columns:
@@ -606,7 +876,13 @@ button {
   gap: 10px;
 }
 
+
+/* ======================================================
+   PHOTO CONTROLS
+   ====================================================== */
+
 .photo-actions {
+
   display: grid;
 
   grid-template-columns:
@@ -618,6 +894,9 @@ button {
 }
 
 .photo-action-button {
+
+  min-height: 44px;
+
   padding: 13px 12px;
 
   border: 0;
@@ -626,18 +905,23 @@ button {
 
   background: #eef2ef;
 
+  color: var(--text);
+
   font-weight: 700;
 }
 
 .photo-preview-wrap {
+
   margin-top: 14px;
 }
 
 .photo-preview-wrap.hidden {
+
   display: none;
 }
 
 .photo-preview {
+
   width: 100%;
   max-height: 300px;
 
@@ -649,6 +933,7 @@ button {
 }
 
 .remove-photo-button {
+
   width: 100%;
 
   margin-top: 8px;
@@ -667,6 +952,7 @@ button {
 }
 
 .photo-note {
+
   margin: 10px 0 0;
 
   font-size: 12px;
@@ -676,7 +962,13 @@ button {
   color: var(--secondary);
 }
 
+
+/* ======================================================
+   MODAL ACTIONS
+   ====================================================== */
+
 .modal-actions {
+
   display: grid;
 
   grid-template-columns:
@@ -687,66 +979,789 @@ button {
   margin-top: 18px;
 }
 
+
+/* ======================================================
+   PHASE 2 - AI PAPER SCANNING
+   PREPARED STYLES
+   ====================================================== */
+
+.scan-section {
+
+  padding: 20px;
+
+  margin-bottom: 24px;
+
+  background: var(--card);
+
+  border-radius: var(--radius-large);
+
+  box-shadow: var(--shadow);
+}
+
+.scan-header {
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  margin-bottom: 18px;
+}
+
+.scan-header-icon {
+
+  width: 48px;
+  height: 48px;
+
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 16px;
+
+  background: var(--scan);
+
+  font-size: 24px;
+}
+
+.scan-header h2 {
+
+  margin: 0;
+
+  font-size: 22px;
+
+  letter-spacing: -0.5px;
+}
+
+.scan-header p {
+
+  margin: 5px 0 0;
+
+  font-size: 13px;
+
+  color: var(--secondary);
+}
+
+
+/* ======================================================
+   AI PHOTO UPLOAD
+   ====================================================== */
+
+.scan-upload-area {
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 180px;
+
+  padding: 24px;
+
+  border: 2px dashed #b9cdc1;
+
+  border-radius: 20px;
+
+  background: #f5f8f5;
+
+  text-align: center;
+}
+
+.scan-upload-icon {
+
+  font-size: 38px;
+
+  margin-bottom: 10px;
+}
+
+.scan-upload-area strong {
+
+  font-size: 17px;
+
+  color: var(--accent-dark);
+}
+
+.scan-upload-area p {
+
+  margin: 8px 0 0;
+
+  font-size: 13px;
+
+  color: var(--secondary);
+
+  line-height: 1.5;
+}
+
+.scan-upload-actions {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 10px;
+
+  margin-top: 14px;
+}
+
+.scan-upload-button {
+
+  min-height: 46px;
+
+  padding: 13px;
+
+  border: none;
+
+  border-radius: 14px;
+
+  background: #e7efe9;
+
+  color: var(--accent-dark);
+
+  font-weight: 700;
+}
+
+
+/* ======================================================
+   PAPER IMAGE PREVIEW
+   ====================================================== */
+
+.scan-preview-wrap {
+
+  margin-top: 16px;
+
+  padding: 12px;
+
+  border-radius: 18px;
+
+  background: #f3f4f1;
+}
+
+.scan-preview {
+
+  display: block;
+
+  width: 100%;
+  max-height: 420px;
+
+  object-fit: contain;
+
+  border-radius: 14px;
+}
+
+.scan-remove-button {
+
+  width: 100%;
+
+  margin-top: 10px;
+
+  padding: 12px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  background: #fff0f0;
+
+  color: var(--danger);
+
+  font-weight: 700;
+}
+
+
+/* ======================================================
+   AI ANALYSE BUTTON
+   ====================================================== */
+
+.scan-analyse-button {
+
+  width: 100%;
+
+  min-height: 50px;
+
+  margin-top: 16px;
+
+  padding: 15px;
+
+  border: none;
+
+  border-radius: 16px;
+
+  background: var(--accent);
+
+  color: white;
+
+  font-size: 16px;
+
+  font-weight: 750;
+
+  transition:
+    background 0.15s ease,
+    transform 0.15s ease;
+}
+
+.scan-analyse-button:active {
+
+  background: var(--accent-dark);
+
+  transform: scale(0.98);
+}
+
+.scan-analyse-button:disabled {
+
+  opacity: 0.5;
+}
+
+
+/* ======================================================
+   AI PROCESSING ANIMATION
+   ====================================================== */
+
+.scan-loading {
+
+  padding: 30px 15px;
+
+  text-align: center;
+
+  background: #f5f8f5;
+
+  border-radius: 20px;
+
+  margin-top: 16px;
+}
+
+.scan-spinner {
+
+  width: 42px;
+  height: 42px;
+
+  margin: 0 auto 16px;
+
+  border: 4px solid #dce8df;
+
+  border-top-color: var(--accent);
+
+  border-radius: 50%;
+
+  animation: scanSpin 0.85s linear infinite;
+}
+
+@keyframes scanSpin {
+
+  to {
+
+    transform: rotate(360deg);
+  }
+}
+
+.scan-loading strong {
+
+  display: block;
+
+  color: var(--accent-dark);
+
+  font-size: 16px;
+}
+
+.scan-loading p {
+
+  margin: 8px 0 0;
+
+  font-size: 13px;
+
+  color: var(--secondary);
+
+  line-height: 1.5;
+}
+
+
+/* ======================================================
+   AI EXTRACTED RECORDS
+   ====================================================== */
+
+.scan-results {
+
+  margin-top: 20px;
+}
+
+.scan-results-header {
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  margin-bottom: 14px;
+}
+
+.scan-results-header h3 {
+
+  margin: 0;
+
+  font-size: 19px;
+}
+
+.scan-record-count {
+
+  padding: 6px 10px;
+
+  border-radius: 20px;
+
+  background: #eef2ef;
+
+  color: var(--accent-dark);
+
+  font-size: 12px;
+
+  font-weight: 700;
+}
+
+.scan-record-list {
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+.scan-record {
+
+  display: grid;
+
+  grid-template-columns:
+    24px 42px minmax(0, 1fr) auto;
+
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 14px;
+
+  border: 1px solid #e5e8e3;
+
+  border-radius: 16px;
+
+  background: white;
+}
+
+.scan-record input[type="checkbox"] {
+
+  width: 20px;
+  height: 20px;
+
+  margin: 0;
+
+  accent-color: var(--accent);
+}
+
+.scan-record-icon {
+
+  width: 40px;
+  height: 40px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 12px;
+
+  background: #f2f4f0;
+
+  font-size: 20px;
+}
+
+.scan-record-title {
+
+  font-size: 15px;
+
+  font-weight: 700;
+}
+
+.scan-record-time {
+
+  margin-top: 3px;
+
+  font-size: 12px;
+
+  color: var(--secondary);
+}
+
+.scan-record-detail {
+
+  margin-top: 4px;
+
+  font-size: 13px;
+
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+.scan-record-edit {
+
+  width: 44px;
+  height: 44px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  background: #eef3f0;
+
+  font-size: 17px;
+}
+
+
+/* ======================================================
+   DUPLICATE / REVIEW STATES
+   ====================================================== */
+
+.scan-record.duplicate {
+
+  background: #f4f4f2;
+
+  border-color: #e2e3df;
+}
+
+.scan-record.needs-review {
+
+  border-color: #e4cb8a;
+
+  background: #fffaf0;
+}
+
+.duplicate-label,
+.review-label,
+.imported-label {
+
+  display: inline-block;
+
+  width: fit-content;
+
+  margin-top: 6px;
+
+  padding: 4px 8px;
+
+  border-radius: 8px;
+
+  font-size: 11px;
+
+  font-weight: 700;
+}
+
+.duplicate-label {
+
+  background: #e9eae7;
+
+  color: #737873;
+}
+
+.review-label {
+
+  background: #fff0cb;
+
+  color: var(--warning);
+}
+
+.imported-label {
+
+  background: #e6f2e8;
+
+  color: var(--success);
+}
+
+
+/* ======================================================
+   IMPORT SUMMARY
+   ====================================================== */
+
+.import-summary {
+
+  margin-top: 18px;
+
+  padding: 18px;
+
+  border-radius: 20px;
+
+  background: #f4f7f3;
+}
+
+.import-summary h3 {
+
+  margin: 0 0 14px;
+
+  font-size: 18px;
+}
+
+.import-summary-row {
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  padding: 9px 0;
+
+  font-size: 14px;
+}
+
+.import-summary-row strong {
+
+  font-size: 17px;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.import-summary-total {
+
+  margin-top: 8px;
+
+  padding-top: 14px;
+
+  border-top: 1px solid #dce4db;
+
+  font-weight: 750;
+}
+
+.import-summary-note {
+
+  margin: 12px 0 0;
+
+  font-size: 12px;
+
+  line-height: 1.5;
+
+  color: var(--secondary);
+}
+
+.import-actions {
+
+  display: grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  gap: 10px;
+
+  margin-top: 16px;
+}
+
+
+/* ======================================================
+   AI ERROR / WARNING MESSAGES
+   ====================================================== */
+
+.scan-error {
+
+  margin-top: 14px;
+
+  padding: 14px;
+
+  border-radius: 14px;
+
+  background: #fff0f0;
+
+  color: #a63b3b;
+
+  font-size: 13px;
+
+  line-height: 1.5;
+}
+
+.scan-warning {
+
+  margin-top: 14px;
+
+  padding: 14px;
+
+  border-radius: 14px;
+
+  background: #fff7e4;
+
+  color: #88641c;
+
+  font-size: 13px;
+
+  line-height: 1.5;
+}
+
+.scan-success {
+
+  margin-top: 14px;
+
+  padding: 14px;
+
+  border-radius: 14px;
+
+  background: #e9f4eb;
+
+  color: var(--success);
+
+  font-size: 13px;
+
+  line-height: 1.5;
+}
+
+
+/* ======================================================
+   AI PRIVACY NOTE
+   ====================================================== */
+
+.scan-privacy-note {
+
+  margin: 14px 0 0;
+
+  font-size: 11px;
+
+  line-height: 1.5;
+
+  color: var(--secondary);
+}
+
+
+/* ======================================================
+   DESKTOP RESPONSIVE
+   ====================================================== */
+
+@media (min-width: 761px) {
+
+  .modal-backdrop {
+
+    align-items: center;
+
+    padding: 24px;
+  }
+
+  .modal-card {
+
+    max-width: 620px;
+
+    max-height: 88vh;
+    max-height: 88dvh;
+
+    border-radius: 28px;
+  }
+}
+
+
+/* ======================================================
+   SMALL MOBILE DEVICES
+   ====================================================== */
+
 @media (max-width: 380px) {
+
   .main-content {
+
     padding-left: 12px;
     padding-right: 12px;
   }
 
   .hero-card {
+
     padding: 22px;
   }
 
   .hero-card h2 {
+
     font-size: 27px;
   }
 
   .log-grid {
+
     gap: 9px;
   }
 
   .log-card {
+
     min-height: 132px;
+
     padding: 15px;
   }
 
+  .log-title {
+
+    font-size: 19px;
+  }
+
   .settings-actions {
+
     grid-template-columns: 1fr;
   }
+
+  .summary-card,
+  .settings-card,
+  .history-section,
+  .scan-section {
+
+    padding: 15px;
+  }
+
+  .history-row {
+
+    grid-template-columns:
+      36px minmax(0, 1fr) auto;
+
+    gap: 8px;
+  }
+
+  .history-icon {
+
+    width: 36px;
+    height: 36px;
+  }
+
+  .modal-card {
+
+    padding:
+      16px
+      14px
+      calc(16px + env(safe-area-inset-bottom));
+  }
+
+  .scan-record {
+
+    grid-template-columns:
+      20px 32px minmax(0, 1fr) auto;
+
+    gap: 7px;
+
+    padding: 10px;
+  }
+
+  .scan-record-icon {
+
+    width: 32px;
+    height: 32px;
+
+    font-size: 17px;
+  }
 }
-.history-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  align-items: center;
-  justify-content: center;
+
+
+/* ======================================================
+   ACCESSIBILITY - REDUCED MOTION
+   ====================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+
+    animation-duration: 0.01ms !important;
+
+    transition-duration: 0.01ms !important;
+  }
+
+  .scan-spinner {
+
+    animation: none;
+  }
 }
 
-.edit-log,
-.delete-log {
-  width: 38px;
-  height: 38px;
 
-  display: grid;
-  place-items: center;
-
-  border: none;
-  border-radius: 12px;
-
-  font-size: 18px;
-
-  cursor: pointer;
-}
-
-.edit-log {
-  background: #eef3f0;
-}
-
-.delete-log {
-  background: #fff0f0;
-}
-
-.edit-log:active,
-.delete-log:active {
-  transform: scale(0.94);
-}
+/* ======================================================
+   END OF STYLE.CSS
+   ====================================================== */
