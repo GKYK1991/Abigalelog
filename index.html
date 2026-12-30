@@ -30,12 +30,12 @@
 
   <meta
     name="description"
-    content="Abigale's daily milk, diaper, sleep and growth tracker."
+    content="Abigale's daily baby activity tracker."
   />
 
   <title>Little Days</title>
 
-  <link rel="stylesheet" href="Style.css" />
+  <link rel="stylesheet" href="Style.css?v=6" />
 
 </head>
 
@@ -43,21 +43,15 @@
 
   <div class="app-shell">
 
-    <!-- ==========================================
-         TOP BAR
-         ========================================== -->
+    <!-- TOP BAR -->
 
     <header class="top-bar">
 
       <div>
 
-        <p class="eyebrow">
-          BABY LOG
-        </p>
+        <p class="eyebrow">BABY LOG</p>
 
-        <h1>
-          little days ✦
-        </h1>
+        <h1>little days ✦</h1>
 
       </div>
 
@@ -65,7 +59,6 @@
         type="button"
         class="icon-button"
         id="backupButton"
-        title="Export JSON Backup"
         aria-label="Export JSON Backup"
       >
         💾
@@ -73,15 +66,10 @@
 
     </header>
 
-    <!-- ==========================================
-         MAIN CONTENT
-         ========================================== -->
 
     <main class="main-content">
 
-      <!-- ========================================
-           HERO CARD
-           ======================================== -->
+      <!-- HERO -->
 
       <section class="hero-card">
 
@@ -95,15 +83,14 @@
         </h2>
 
         <p class="hero-text">
-          Milk, pee, poo, sleep and weight —
+          Milk, pee, poo, sleep, wake up and weight —
           quickly recorded.
         </p>
 
       </section>
 
-      <!-- ========================================
-           IMPORT AND EXPORT
-           ======================================== -->
+
+      <!-- IMPORT AND EXPORT -->
 
       <section class="settings-card">
 
@@ -115,17 +102,13 @@
               DATA MANAGEMENT
             </p>
 
-            <h2>
-              Import &amp; Export
-            </h2>
+            <h2>Import &amp; Export</h2>
 
           </div>
 
         </div>
 
         <div class="settings-actions">
-
-          <!-- IMPORT JSON -->
 
           <label class="secondary-button file-button">
 
@@ -140,8 +123,6 @@
 
           </label>
 
-          <!-- EXPORT JSON -->
-
           <button
             type="button"
             class="secondary-button"
@@ -149,8 +130,6 @@
           >
             💾 Export JSON
           </button>
-
-          <!-- EXPORT CSV -->
 
           <button
             type="button"
@@ -162,59 +141,61 @@
 
         </div>
 
-        <!-- BACKUP INFORMATION -->
+        <details class="backup-details">
 
-        <details style="margin-top: 12px;">
-
-          <summary
-            style="cursor: pointer; font-size: 13px;"
-          >
+          <summary>
             Backup &amp; storage information
           </summary>
 
           <p class="settings-note">
-
-            JSON backups preserve your app records,
-            including supported diaper photos.
-
+            JSON backups include baby records and
+            supported diaper photos.
           </p>
 
           <p class="settings-note">
-
-            CSV files can be opened using Excel,
+            CSV files can be opened in Excel,
             Numbers or Google Sheets.
-
           </p>
 
           <p class="settings-note">
-
-            <strong>Safe Import:</strong>
-
-            With the safe merge version of Main.js,
-            imported records are merged with existing
-            records and matching records are skipped.
-
+            Imported records are merged with existing
+            records. Matching records are skipped.
           </p>
 
           <p class="settings-note">
-
-            <strong>Storage:</strong>
-
-            Records are stored locally on this
-            device and browser.
-
-            Export regular backups to avoid losing
-            your records.
-
+            Records are stored locally on this device.
+            Export regular backups.
           </p>
 
         </details>
 
       </section>
 
-      <!-- ========================================
-           QUICK LOG
-           ======================================== -->
+
+      <!-- CURRENT SLEEP STATUS -->
+
+      <section class="sleep-status-card">
+
+        <p class="section-kicker">
+          SLEEP TRACKER
+        </p>
+
+        <h3 id="sleepStatus">
+          No sleep records yet
+        </h3>
+
+        <div id="sleepTimer" class="sleep-timer">
+          —
+        </div>
+
+        <p id="sleepStatusDetail">
+          Record Sleep or Wake Up whenever needed.
+        </p>
+
+      </section>
+
+
+      <!-- QUICK LOG -->
 
       <section>
 
@@ -236,6 +217,7 @@
 
         <div class="log-grid">
 
+
           <!-- POO -->
 
           <button
@@ -244,19 +226,16 @@
             data-type="poo"
           >
 
-            <span class="log-icon">
-              💩
-            </span>
+            <span class="log-icon">💩</span>
 
-            <span class="log-title">
-              Poo
-            </span>
+            <span class="log-title">Poo</span>
 
             <span class="log-subtitle">
               Colour, volume &amp; photo
             </span>
 
           </button>
+
 
           <!-- PEE -->
 
@@ -266,19 +245,16 @@
             data-type="pee"
           >
 
-            <span class="log-icon">
-              💧
-            </span>
+            <span class="log-icon">💧</span>
 
-            <span class="log-title">
-              Pee
-            </span>
+            <span class="log-title">Pee</span>
 
             <span class="log-subtitle">
               Colour, volume &amp; photo
             </span>
 
           </button>
+
 
           <!-- MILK -->
 
@@ -288,13 +264,9 @@
             data-type="milk"
           >
 
-            <span class="log-icon">
-              🍼
-            </span>
+            <span class="log-icon">🍼</span>
 
-            <span class="log-title">
-              Milk
-            </span>
+            <span class="log-title">Milk</span>
 
             <span class="log-subtitle">
               Feed details
@@ -302,27 +274,6 @@
 
           </button>
 
-          <!-- SLEEP -->
-
-          <button
-            type="button"
-            class="log-card sleep-card"
-            data-type="sleep"
-          >
-
-            <span class="log-icon">
-              🌙
-            </span>
-
-            <span class="log-title">
-              Sleep
-            </span>
-
-            <span class="log-subtitle">
-              Rest &amp; waking
-            </span>
-
-          </button>
 
           <!-- WEIGHT -->
 
@@ -332,13 +283,9 @@
             data-type="weight"
           >
 
-            <span class="log-icon">
-              ⚖️
-            </span>
+            <span class="log-icon">⚖️</span>
 
-            <span class="log-title">
-              Weight
-            </span>
+            <span class="log-title">Weight</span>
 
             <span class="log-subtitle">
               Growth
@@ -346,7 +293,46 @@
 
           </button>
 
-          <!-- MANUAL AI IMPORT -->
+
+          <!-- INDEPENDENT SLEEP -->
+
+          <button
+            type="button"
+            class="log-card sleep-card"
+            data-type="sleep"
+          >
+
+            <span class="log-icon">🌙</span>
+
+            <span class="log-title">Sleep</span>
+
+            <span class="log-subtitle">
+              Record sleep time
+            </span>
+
+          </button>
+
+
+          <!-- INDEPENDENT WAKE UP -->
+
+          <button
+            type="button"
+            class="log-card wake-card"
+            data-type="wake"
+          >
+
+            <span class="log-icon">☀️</span>
+
+            <span class="log-title">Wake Up</span>
+
+            <span class="log-subtitle">
+              Record wake-up time
+            </span>
+
+          </button>
+
+
+          <!-- AI IMPORT -->
 
           <button
             type="button"
@@ -356,13 +342,9 @@
             aria-haspopup="dialog"
           >
 
-            <span class="log-icon">
-              ✨
-            </span>
+            <span class="log-icon">✨</span>
 
-            <span class="log-title">
-              AI Import
-            </span>
+            <span class="log-title">AI Import</span>
 
             <span class="log-subtitle">
               Paper logs via ChatGPT
@@ -374,9 +356,8 @@
 
       </section>
 
-      <!-- ========================================
-           TODAY SUMMARY
-           ======================================== -->
+
+      <!-- TODAY SUMMARY -->
 
       <section class="summary-card">
 
@@ -384,13 +365,9 @@
 
           <div>
 
-            <p class="section-kicker">
-              TODAY
-            </p>
+            <p class="section-kicker">TODAY</p>
 
-            <h2>
-              Summary
-            </h2>
+            <h2>Summary</h2>
 
           </div>
 
@@ -398,21 +375,15 @@
 
         <div class="summary-grid">
 
-          <!-- MILK FEEDS -->
-
           <div class="summary-item">
 
             <span class="summary-label">
               Milk feeds
             </span>
 
-            <strong id="summaryMilkFeeds">
-              0
-            </strong>
+            <strong id="summaryMilkFeeds">0</strong>
 
           </div>
-
-          <!-- MILK AMOUNT -->
 
           <div class="summary-item">
 
@@ -426,40 +397,26 @@
 
           </div>
 
-          <!-- PEE -->
-
           <div class="summary-item">
 
-            <span class="summary-label">
-              Pee
-            </span>
+            <span class="summary-label">Pee</span>
 
-            <strong id="summaryPee">
-              0
-            </strong>
+            <strong id="summaryPee">0</strong>
 
           </div>
 
-          <!-- POO -->
-
           <div class="summary-item">
 
-            <span class="summary-label">
-              Poo
-            </span>
+            <span class="summary-label">Poo</span>
 
-            <strong id="summaryPoo">
-              0
-            </strong>
+            <strong id="summaryPoo">0</strong>
 
           </div>
 
-          <!-- SLEEP -->
-
           <div class="summary-item">
 
             <span class="summary-label">
-              Sleep
+              Recorded sleep
             </span>
 
             <strong id="summarySleep">
@@ -468,27 +425,37 @@
 
           </div>
 
-          <!-- WEIGHT -->
-
           <div class="summary-item">
+
+            <span class="summary-label">
+              Wake-ups
+            </span>
+
+            <strong id="summaryWake">0</strong>
+
+          </div>
+
+          <div class="summary-item full-width">
 
             <span class="summary-label">
               Latest weight
             </span>
 
-            <strong id="summaryWeight">
-              —
-            </strong>
+            <strong id="summaryWeight">—</strong>
 
           </div>
 
         </div>
 
+        <p class="settings-note">
+          Sleep totals include matched sleep and wake-up
+          records only. Unknown durations are excluded.
+        </p>
+
       </section>
 
-      <!-- ========================================
-           ACTIVITY HISTORY
-           ======================================== -->
+
+      <!-- HISTORY -->
 
       <section class="history-section">
 
@@ -500,9 +467,7 @@
               HISTORY
             </p>
 
-            <h2>
-              Recent logs
-            </h2>
+            <h2>Recent logs</h2>
 
           </div>
 
@@ -515,9 +480,8 @@
 
       </section>
 
-      <!-- ========================================
-           DANGER ZONE
-           ======================================== -->
+
+      <!-- DATA SETTINGS -->
 
       <section class="settings-card">
 
@@ -529,19 +493,15 @@
               DATA SETTINGS
             </p>
 
-            <h2>
-              Manage records
-            </h2>
+            <h2>Manage records</h2>
 
           </div>
 
         </div>
 
         <p class="settings-note">
-
           Export a JSON backup before deleting
           any records.
-
         </p>
 
         <button
@@ -554,13 +514,16 @@
 
       </section>
 
+      <footer class="app-footer">
+        Little Days · Version 6
+      </footer>
+
     </main>
 
   </div>
 
-  <!-- ============================================
-       STANDARD LOG MODAL
-       ============================================ -->
+
+  <!-- STANDARD LOG MODAL -->
 
   <div
     class="modal-backdrop hidden"
@@ -574,19 +537,13 @@
       aria-labelledby="modalTitle"
     >
 
-      <!-- MODAL HEADER -->
-
       <div class="modal-header">
 
         <div>
 
-          <p class="section-kicker">
-            BABY LOG
-          </p>
+          <p class="section-kicker">BABY LOG</p>
 
-          <h2 id="modalTitle">
-            Add Log
-          </h2>
+          <h2 id="modalTitle">Add Log</h2>
 
         </div>
 
@@ -601,17 +558,15 @@
 
       </div>
 
-      <!-- LOG FORM -->
-
       <form id="logForm">
-
-        <!-- DATE AND TIME -->
 
         <div class="form-section">
 
           <label>
 
-            Date &amp; time
+            <span id="dateTimeLabel">
+              Date &amp; time
+            </span>
 
             <input
               type="datetime-local"
@@ -623,11 +578,7 @@
 
         </div>
 
-        <!-- DYNAMIC FIELDS -->
-
         <div id="dynamicFields"></div>
-
-        <!-- REMARKS -->
 
         <div class="form-section">
 
@@ -645,8 +596,6 @@
 
         </div>
 
-        <!-- FORM ACTIONS -->
-
         <div class="modal-actions">
 
           <button
@@ -660,6 +609,7 @@
           <button
             type="submit"
             class="primary-button"
+            id="saveLogButton"
           >
             Save
           </button>
@@ -672,9 +622,8 @@
 
   </div>
 
-  <!-- ============================================
-       MANUAL AI IMPORT MODAL
-       ============================================ -->
+
+  <!-- AI IMPORT MODAL -->
 
   <div
     class="modal-backdrop hidden"
@@ -687,8 +636,6 @@
       aria-modal="true"
       aria-labelledby="scanModalTitle"
     >
-
-      <!-- MODAL HEADER -->
 
       <div class="modal-header">
 
@@ -715,42 +662,34 @@
 
       </div>
 
-      <!-- INTRODUCTION -->
-
       <div class="scan-header">
 
-        <div class="scan-header-icon">
-          ✨
-        </div>
+        <div class="scan-header-icon">✨</div>
 
         <div>
 
-          <h2>
-            From paper to digital
-          </h2>
+          <h2>From paper to digital</h2>
 
           <p>
             Convert handwritten baby records
-            into digital activity logs using
-            ChatGPT.
+            into digital activity logs using ChatGPT.
           </p>
 
         </div>
 
       </div>
 
+
       <!-- STEP 1 -->
 
       <div class="form-section">
 
-        <h3>
-          1. Photograph your paper logs
-        </h3>
+        <h3>1. Photograph your paper logs</h3>
 
         <p class="settings-note">
 
-          Take clear photos of the handwritten
-          feeding and diaper records.
+          Take clear photos of feeding, diaper,
+          sleep and wake-up records.
 
           You can process several days together.
 
@@ -758,31 +697,27 @@
 
       </div>
 
+
       <!-- STEP 2 -->
 
       <div class="form-section">
 
-        <h3>
-          2. Upload to ChatGPT
-        </h3>
+        <h3>2. Upload to ChatGPT</h3>
 
         <p class="settings-note">
-
-          Open ChatGPT, upload your photos
-          and use the prompt below.
-
+          Upload your photos and use the prompt below.
         </p>
 
         <button
           type="button"
-          class="secondary-button"
+          class="secondary-button wide-button"
           id="openChatGPTButton"
-          style="width: 100%;"
         >
           Open ChatGPT
         </button>
 
       </div>
+
 
       <!-- AI PROMPT -->
 
@@ -794,13 +729,13 @@
 
           <textarea
             id="aiImportPrompt"
-            rows="12"
+            rows="14"
             readonly
           >Convert these handwritten baby records into an Abigale Log compatible JSON file.
 
 Use Singapore time (UTC+8).
 
-Extract all dates, times, milk feeding amounts, pee, poo, sleep and weight records.
+Extract dates, times, milk feeding amounts, pee, poo, sleep, wake-up and weight records.
 
 Do not invent missing information.
 
@@ -809,14 +744,16 @@ Flag unclear handwriting in remarks.
 Exclude crossed-out entries unless a replacement is written.
 
 Use this JSON structure:
-{"version":4,"logs":[]}
+{"version":6,"logs":[]}
 
-Each log must contain id, type, date and remarks.
+Every record must have:
+id, type, date, remarks.
 
 Supported types:
-milk, pee, poo, sleep, weight.
+milk, pee, poo, sleep, wake, weight.
 
-Use unique UUIDs for id and ISO 8601 timestamps for date.
+Use unique UUIDs for id.
+Use ISO 8601 timestamps with timezone for date.
 
 Milk fields:
 formulaBrand, water, totalMade, babyDrank, leftover.
@@ -825,12 +762,23 @@ Diaper fields:
 color, volume, photo.
 
 Sleep fields:
-sleepType, sleepEnd, sleepLocation, sleepMinutes.
+sleepType, sleepLocation.
+
+Record each sleep start as type "sleep".
+
+Record each wake-up as a separate record with type "wake".
+
+Do not require a sleep start when recording wake-up.
+
+Do not invent sleep or wake-up times.
+
+Do not create a combined sleep record if the two events have already been recorded separately.
 
 Weight field:
 weight.
 
 Use null for unknown numeric values and photos.
+
 Use empty strings for unknown text values.
 
 Display a summary for verification and generate a downloadable JSON file.</textarea>
@@ -839,9 +787,8 @@ Display a summary for verification and generate a downloadable JSON file.</texta
 
         <button
           type="button"
-          class="secondary-button"
+          class="secondary-button wide-button"
           id="copyPromptButton"
-          style="width: 100%; margin-top: 10px;"
         >
           📋 Copy Prompt
         </button>
@@ -855,309 +802,82 @@ Display a summary for verification and generate a downloadable JSON file.</texta
 
       </div>
 
+
       <!-- STEP 3 -->
 
       <div class="form-section">
 
-        <h3>
-          3. Download JSON
-        </h3>
+        <h3>3. Download JSON</h3>
 
         <p class="settings-note">
 
           Review the extracted records in ChatGPT.
 
-          Download the generated JSON file
-          to your device.
+          Download the generated JSON file.
 
         </p>
 
       </div>
 
+
       <!-- STEP 4 -->
 
       <div class="form-section">
 
-        <h3>
-          4. Import into Little Days
-        </h3>
+        <h3>4. Import into Little Days</h3>
 
         <p class="settings-note">
 
           Export a backup first.
 
-          Select the downloaded JSON file
-          and review the import confirmation.
+          Select the downloaded JSON file and
+          review the import confirmation.
 
         </p>
 
         <button
           type="button"
-          class="primary-button"
+          class="primary-button wide-button"
           id="manualImportButton"
-          style="width: 100%;"
         >
           📥 Import JSON File
         </button>
 
       </div>
 
-      <!-- PRIVACY AND SAFETY -->
-
       <div class="scan-warning">
 
-        <strong>
-          Review before importing
-        </strong>
+        <strong>Review before importing</strong>
 
         <p>
 
-          AI handwriting recognition may contain
-          errors.
+          AI handwriting recognition may contain errors.
 
-          Only upload personal records to ChatGPT
-          if you are comfortable sharing them.
+          Only upload personal records if you are
+          comfortable sharing them with ChatGPT.
 
-          No API key or Cloudflare Worker
-          is required.
+          No API key or Cloudflare Worker is required.
 
         </p>
 
       </div>
 
-      <!-- CLOSE BUTTON -->
-
-      <div class="modal-actions">
-
-        <button
-          type="button"
-          class="secondary-button"
-          id="cancelScanButton"
-          style="width: 100%;"
-        >
-          Close
-        </button>
-
-      </div>
+      <button
+        type="button"
+        class="secondary-button wide-button"
+        id="cancelScanButton"
+      >
+        Close
+      </button>
 
     </div>
 
   </div>
 
-  <!-- ============================================
-       MAIN APPLICATION
-       ============================================ -->
 
-  <script src="Main.js"></script>
+  <!-- MAIN APPLICATION -->
 
-  <!-- ============================================
-       MANUAL AI IMPORT FUNCTIONS
-       ============================================ -->
-
-  <script>
-
-    (() => {
-
-      const scanButton =
-        document.getElementById("scanPaperButton");
-
-      const scanBackdrop =
-        document.getElementById("scanBackdrop");
-
-      const closeScanButton =
-        document.getElementById("closeScanButton");
-
-      const cancelScanButton =
-        document.getElementById("cancelScanButton");
-
-      const openChatGPTButton =
-        document.getElementById("openChatGPTButton");
-
-      const copyPromptButton =
-        document.getElementById("copyPromptButton");
-
-      const aiImportPrompt =
-        document.getElementById("aiImportPrompt");
-
-      const copyPromptStatus =
-        document.getElementById("copyPromptStatus");
-
-      const manualImportButton =
-        document.getElementById("manualImportButton");
-
-      const importInput =
-        document.getElementById("importInput");
-
-      // ==========================================
-      // OPEN AI IMPORT MODAL
-      // ==========================================
-
-      function openScanModal() {
-
-        copyPromptStatus.textContent = "";
-
-        scanBackdrop.classList.remove("hidden");
-
-        closeScanButton.focus();
-
-      }
-
-      // ==========================================
-      // CLOSE AI IMPORT MODAL
-      // ==========================================
-
-      function closeScanModal() {
-
-        scanBackdrop.classList.add("hidden");
-
-        scanButton.focus();
-
-      }
-
-      // ==========================================
-      // COPY CHATGPT PROMPT
-      // ==========================================
-
-      async function copyImportPrompt() {
-
-        try {
-
-          await navigator.clipboard.writeText(
-            aiImportPrompt.value
-          );
-
-          copyPromptStatus.textContent =
-            "Prompt copied successfully.";
-
-        } catch (error) {
-
-          aiImportPrompt.focus();
-
-          aiImportPrompt.select();
-
-          aiImportPrompt.setSelectionRange(
-            0,
-            aiImportPrompt.value.length
-          );
-
-          copyPromptStatus.textContent =
-            "Please copy the selected prompt manually.";
-
-        }
-
-      }
-
-      // ==========================================
-      // OPEN AI IMPORT
-      // ==========================================
-
-      scanButton.addEventListener(
-        "click",
-        event => {
-
-          event.stopImmediatePropagation();
-
-          openScanModal();
-
-        },
-        true
-      );
-
-      // ==========================================
-      // CLOSE AI IMPORT
-      // ==========================================
-
-      closeScanButton.addEventListener(
-        "click",
-        closeScanModal
-      );
-
-      cancelScanButton.addEventListener(
-        "click",
-        closeScanModal
-      );
-
-      // ==========================================
-      // OPEN CHATGPT
-      // ==========================================
-
-      openChatGPTButton.addEventListener(
-        "click",
-        () => {
-
-          window.open(
-            "https://chatgpt.com/",
-            "_blank",
-            "noopener,noreferrer"
-          );
-
-        }
-      );
-
-      // ==========================================
-      // COPY PROMPT
-      // ==========================================
-
-      copyPromptButton.addEventListener(
-        "click",
-        copyImportPrompt
-      );
-
-      // ==========================================
-      // IMPORT JSON
-      // ==========================================
-
-      manualImportButton.addEventListener(
-        "click",
-        () => {
-
-          closeScanModal();
-
-          importInput.click();
-
-        }
-      );
-
-      // ==========================================
-      // CLOSE WHEN CLICKING OUTSIDE MODAL
-      // ==========================================
-
-      scanBackdrop.addEventListener(
-        "click",
-        event => {
-
-          if (event.target === scanBackdrop) {
-
-            closeScanModal();
-
-          }
-
-        }
-      );
-
-      // ==========================================
-      // ESCAPE KEY
-      // ==========================================
-
-      document.addEventListener(
-        "keydown",
-        event => {
-
-          if (
-            event.key === "Escape" &&
-            !scanBackdrop.classList.contains("hidden")
-          ) {
-
-            closeScanModal();
-
-          }
-
-        }
-      );
-
-    })();
-
-  </script>
+  <script src="Main.js?v=6"></script>
 
 </body>
 
