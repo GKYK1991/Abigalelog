@@ -1,10 +1,17 @@
 
+// ======================================================
+// ABIGALE LOG
+// Separate Sleep and Wake Up Tracking
+// ======================================================
+
 const STORAGE_KEY = "abigalelog_logs_v4";
 
+let storageReadFailed = false;
 let logs = loadLogs();
 let currentType = null;
 let selectedPhoto = null;
 let editingLogId = null;
+let sleepMode = "manual";
 
 const modalBackdrop = document.getElementById("modalBackdrop");
 const modalTitle = document.getElementById("modalTitle");
@@ -18,10 +25,20 @@ const remarks = document.getElementById("remarks");
 // BUTTON LISTENERS
 // ======================================================
 
-document.querySelectorAll(".log-card").forEach(button => {
+document.querySelectorAll(".log-card[data-type]").forEach(button => {
+
   button.addEventListener("click", () => {
-    openLogModal(button.dataset.type);
+
+    const type = button.dataset.type;
+
+    if (type === "sleep") {
+      startSleepSession();
+    } else {
+      openLogModal(type);
+    }
+
   });
+
 });
 
 document.getElementById("closeModalButton")
@@ -40,6 +57,7 @@ document.getElementById("clearAllButton")
     )) return;
 
     commitLogs([]);
+
   });
 
 document.getElementById("exportButton")
@@ -58,8 +76,10 @@ document.getElementById("importInput")
   .addEventListener("change", importBackup);
 
 logForm.addEventListener("submit", event => {
+
   event.preventDefault();
   saveCurrentLog();
+
 });
 
 
@@ -82,6 +102,7 @@ function loadLogs() {
       }
 
       return parsed;
+
     }
 
     const olderKeys = [
@@ -94,38 +115,46 @@ function loadLogs() {
 
       const data = localStorage.getItem(key);
 
-      if (data) {
+      if (!data) continue;
 
-        const parsed = JSON.parse(data);
+      const parsed = JSON.parse(data);
 
-        if (!Array.isArray(parsed)) continue;
+      if (!Array.isArray(parsed)) continue;
 
-        try {
-          localStorage.setItem(
-            STORAGE_KEY,
-            JSON.stringify(parsed)
-          );
-        } catch (error) {
-          console.error("Migration failed:", error);
-        }
+      try {
 
-        return parsed;
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify(parsed)
+        );
+
+      } catch (error) {
+
+        console.error("Migration failed:", error);
+
       }
+
+      return parsed;
+
     }
 
     return [];
 
   } catch (error) {
 
+    storageReadFailed = true;
+
     console.error("Unable to load logs:", error);
 
     alert(
       "Unable to read existing records. " +
-      "Please back up or recover your data before making changes."
+      "Saving has been disabled to protect your data."
     );
 
     return [];
+
   }
+
 }
 
 
@@ -134,6 +163,14 @@ function loadLogs() {
 // ======================================================
 
 function commitLogs(nextLogs) {
+
+  if (storageReadFailed) {
+
+    alert("Storage could not be read. Please recover your backup first.");
+
+    return false;
+
+  }
 
   const sorted = [...nextLogs].sort(
     (a, b) => new Date(b.date) - new Date(a.date)
@@ -151,7 +188,6 @@ function commitLogs(nextLogs) {
         throw new Error("Invalid existing storage.");
       }
 
-      // Protect against changes from another browser tab.
       const storedSorted = [...parsed].sort(
         (a, b) => new Date(b.date) - new Date(a.date)
       );
@@ -164,13 +200,16 @@ function commitLogs(nextLogs) {
         JSON.stringify(storedSorted) !==
         JSON.stringify(currentSorted)
       ) {
+
         alert(
           "Records have changed in another tab. " +
-          "Please refresh the page and try again."
+          "Please refresh and try again."
         );
 
         return false;
+
       }
+
     }
 
     localStorage.setItem(
@@ -189,6 +228,7 @@ function commitLogs(nextLogs) {
     );
 
     return false;
+
   }
 
   logs = sorted;
@@ -196,6 +236,286 @@ function commitLogs(nextLogs) {
   renderAll();
 
   return true;
+
+}
+
+
+// ======================================================
+// SLEEP SESSION HELPERS
+// ======================================================
+
+function getActiveSleep() {
+
+  return logs.find(log =>
+    log.type === "sleep" &&
+    !log.sleepEnd
+  ) || null;
+
+}
+
+function startSleepSession() {
+
+  const active = getActiveSleep();
+
+  if (active) {
+
+    alert(
+      "An unfinished sleep session already exists.\n\n" +
+      "Sleep started: " +
+      formatDateTime(active.date) +
+      "\n\nPlease record Wake Up first."
+    );
+
+    return;
+
+  }
+
+  openLogModal("sleep");
+
+  sleepMode = "start";
+
+  modalTitle.textContent = "🌙 Start Sleep";
+
+  const endInput = document.getElementById("sleepEnd");
+
+  if (endInput) {
+
+    endInput.required = false;
+    endInput.value = "";
+
+    const section = endInput.closest(".form-section");
+
+    if (section) section.hidden = true;
+
+  }
+
+  updateSleepForm();
+
+}
+
+function wakeUpSession() {
+
+  const active = getActiveSleep();
+
+  if (!active) {
+
+    openLogModal("sleep");
+
+    sleepMode = "manual";
+
+    modalTitle.textContent = "☀️ Add Past Sleep Record";
+
+    setInputValue(
+      "sleepEnd",
+      toLocalDateTimeInput(new Date())
+    );
+
+    updateSleepForm();
+
+    return;
+
+  }
+
+  editLog(active.id);
+
+  sleepMode = "wake";
+
+  modalTitle.textContent = "☀️ Wake Up";
+
+  const endInput = document.getElementById("sleepEnd");
+
+  if (endInput) {
+
+    endInput.required = true;
+
+    endInput.value =
+      toLocalDateTimeInput(new Date());
+
+  }
+
+  updateSleepForm();
+
+}
+
+
+// ======================================================
+// INSTALL SLEEP TRACKER
+// ======================================================
+
+function installSleepTracker() {
+
+  const sleepButton = document.querySelector(
+    '.log-card[data-type="sleep"]'
+  );
+
+  if (!sleepButton) return;
+
+  if (document.getElementById("quickWakeButton")) return;
+
+  sleepButton.id = "quickSleepButton";
+
+  const wakeButton = sleepButton.cloneNode(true);
+
+  wakeButton.id = "quickWakeButton";
+
+  wakeButton.removeAttribute("data-type");
+
+  wakeButton.type = "button";
+
+  wakeButton.innerHTML = `
+    <span style="font-size:28px;">☀️</span>
+    <span>Wake Up</span>
+  `;
+
+  wakeButton.setAttribute(
+    "aria-label",
+    "Record wake-up time"
+  );
+
+  wakeButton.addEventListener(
+    "click",
+    wakeUpSession
+  );
+
+  sleepButton.insertAdjacentElement(
+    "afterend",
+    wakeButton
+  );
+
+  const grid = sleepButton.parentElement;
+
+  const panel = document.createElement("div");
+
+  panel.id = "liveSleepTracker";
+
+  panel.className = "settings-card";
+
+  panel.style.margin = "12px 0";
+  panel.style.padding = "16px";
+  panel.style.textAlign = "center";
+  panel.style.borderRadius = "18px";
+
+  grid.insertAdjacentElement(
+    "beforebegin",
+    panel
+  );
+
+  renderSleepTracker();
+
+}
+
+
+// ======================================================
+// LIVE SLEEP STATUS
+// ======================================================
+
+function renderSleepTracker() {
+
+  const panel =
+    document.getElementById("liveSleepTracker");
+
+  if (!panel) return;
+
+  const active = getActiveSleep();
+
+  if (!active) {
+
+    const latest = logs
+      .filter(log =>
+        log.type === "sleep" &&
+        log.sleepEnd
+      )
+      .sort(
+        (a, b) =>
+          new Date(b.sleepEnd) -
+          new Date(a.sleepEnd)
+      )[0];
+
+    panel.innerHTML = `
+      <div style="font-weight:700;font-size:16px;">
+        ☀️ No active sleep session
+      </div>
+
+      ${
+        latest
+          ? `
+            <div style="font-size:13px;margin-top:8px;">
+              Last wake up:
+              ${escapeHTML(formatDateTime(latest.sleepEnd))}
+            </div>
+
+            <div style="font-size:13px;margin-top:4px;">
+              Last sleep:
+              ${durationText(latest.sleepMinutes)}
+            </div>
+          `
+          : `
+            <div style="font-size:13px;margin-top:8px;">
+              Press Sleep when baby falls asleep.
+            </div>
+          `
+      }
+    `;
+
+    return;
+
+  }
+
+  const start = new Date(active.date);
+
+  const elapsed = Math.max(
+    0,
+    Math.floor(
+      (Date.now() - start.getTime()) / 1000
+    )
+  );
+
+  const hours = Math.floor(elapsed / 3600);
+
+  const minutes = Math.floor(
+    (elapsed % 3600) / 60
+  );
+
+  const seconds = elapsed % 60;
+
+  const timer = [
+    hours,
+    minutes,
+    seconds
+  ].map(value =>
+    String(value).padStart(2, "0")
+  ).join(":");
+
+  panel.innerHTML = `
+    <div style="font-size:16px;font-weight:700;">
+      🌙 Currently Sleeping
+    </div>
+
+    <div style="
+      font-size:34px;
+      font-weight:700;
+      margin:10px 0;
+      font-variant-numeric:tabular-nums;
+    ">
+      ${timer}
+    </div>
+
+    <div style="font-size:13px;">
+      Fell asleep:
+      ${escapeHTML(formatDateTime(active.date))}
+    </div>
+
+    <div style="font-size:13px;margin-top:6px;">
+      ${escapeHTML(active.sleepType || "Sleep")}
+      ·
+      ${escapeHTML(active.sleepLocation || "Location not recorded")}
+    </div>
+
+    <div style="font-size:12px;margin-top:10px;">
+      Press Wake Up when baby wakes.
+    </div>
+  `;
+
 }
 
 
@@ -205,21 +525,70 @@ function commitLogs(nextLogs) {
 
 function openLogModal(type) {
 
+  const allowed = [
+    "milk",
+    "pee",
+    "poo",
+    "sleep",
+    "weight"
+  ];
+
+  if (!allowed.includes(type)) return;
+
   editingLogId = null;
   currentType = type;
   selectedPhoto = null;
+  sleepMode = "manual";
 
   modalBackdrop.classList.remove("hidden");
 
-  modalTitle.textContent = `Add ${capitalize(type)}`;
+  modalTitle.textContent =
+    `Add ${capitalize(type)}`;
 
-  logDateTime.value = toLocalDateTimeInput(new Date());
+  logDateTime.value =
+    toLocalDateTimeInput(new Date());
 
   remarks.value = "";
 
   dynamicFields.innerHTML = buildFields(type);
 
+  setDateTimeLabel(type);
+
   setupPhotoControls();
+
+  if (type === "sleep") {
+
+    setupSleepForm();
+
+  }
+
+}
+
+
+// ======================================================
+// DATE FIELD LABEL
+// ======================================================
+
+function setDateTimeLabel(type) {
+
+  const label = logDateTime.closest("label");
+
+  if (!label) return;
+
+  const textNode = [...label.childNodes].find(
+    node =>
+      node.nodeType === Node.TEXT_NODE &&
+      node.textContent.trim()
+  );
+
+  const text = type === "sleep"
+    ? "Sleep start date & time"
+    : "Date & time";
+
+  if (textNode) {
+    textNode.textContent = text + " ";
+  }
+
 }
 
 
@@ -232,25 +601,32 @@ function editLog(id) {
   const log = logs.find(item => item.id === id);
 
   if (!log) {
+
     alert("Unable to find this log.");
+
     return;
+
   }
 
   editingLogId = id;
   currentType = log.type;
   selectedPhoto = log.photo || null;
+  sleepMode = "manual";
 
   modalBackdrop.classList.remove("hidden");
 
-  modalTitle.textContent = `Edit ${capitalize(log.type)}`;
+  modalTitle.textContent =
+    `Edit ${capitalize(log.type)}`;
 
-  logDateTime.value = toLocalDateTimeInput(
-    new Date(log.date)
-  );
+  logDateTime.value =
+    toLocalDateTimeInput(new Date(log.date));
 
   remarks.value = log.remarks || "";
 
-  dynamicFields.innerHTML = buildFields(log.type);
+  dynamicFields.innerHTML =
+    buildFields(log.type);
+
+  setDateTimeLabel(log.type);
 
   setupPhotoControls();
 
@@ -259,44 +635,69 @@ function editLog(id) {
     setSelectValue("formulaBrand", log.formulaBrand);
 
     setInputValue("waterAmount", log.water);
+
     setInputValue("madeAmount", log.totalMade);
+
     setInputValue("drankAmount", log.babyDrank);
+
   }
 
   if (log.type === "poo") {
 
     setSelectValue("pooColor", log.color);
+
     setSelectValue("diaperVolume", log.volume);
 
     showExistingPhoto(log.photo);
+
   }
 
   if (log.type === "pee") {
 
     setSelectValue("urineColor", log.color);
+
     setSelectValue("diaperVolume", log.volume);
 
     showExistingPhoto(log.photo);
+
   }
 
   if (log.type === "sleep") {
 
     setSelectValue("sleepType", log.sleepType);
+
     setSelectValue("sleepLocation", log.sleepLocation);
+
+    const endInput =
+      document.getElementById("sleepEnd");
 
     if (log.sleepEnd) {
 
-      setInputValue(
-        "sleepEnd",
-        toLocalDateTimeInput(new Date(log.sleepEnd))
+      endInput.value = toLocalDateTimeInput(
+        new Date(log.sleepEnd)
       );
+
+      endInput.required = true;
+
+    } else {
+
+      endInput.value = "";
+      endInput.required = false;
+
+      sleepMode = "start";
+
     }
+
+    setupSleepForm();
+
   }
 
   if (log.type === "weight") {
 
     setInputValue("babyWeight", log.weight);
+
   }
+
 }
 
 
@@ -309,10 +710,12 @@ function setInputValue(id, value) {
   const element = document.getElementById(id);
 
   if (element) {
-    element.value = value ?? "";
-  }
-}
 
+    element.value = value ?? "";
+
+  }
+
+}
 
 function setSelectValue(id, value) {
 
@@ -331,29 +734,36 @@ function setSelectValue(id, value) {
     const option = document.createElement("option");
 
     option.value = selected;
-    option.textContent = selected || "Not recorded";
+
+    option.textContent =
+      selected || "Not recorded";
 
     element.appendChild(option);
+
   }
 
   element.value = selected;
-}
 
+}
 
 function showExistingPhoto(photo) {
 
-  if (!photo) return;
+  if (!safeImportPhoto(photo)) return;
 
-  const preview = document.getElementById("photoPreview");
+  const preview =
+    document.getElementById("photoPreview");
 
-  const wrap = document.getElementById("photoPreviewWrap");
+  const wrap =
+    document.getElementById("photoPreviewWrap");
 
   if (preview && wrap) {
 
     preview.src = photo;
 
     wrap.classList.remove("hidden");
+
   }
+
 }
 
 
@@ -368,10 +778,14 @@ function closeModal() {
   currentType = null;
   selectedPhoto = null;
   editingLogId = null;
+  sleepMode = "manual";
 
   dynamicFields.innerHTML = "";
 
   remarks.value = "";
+
+  setDateTimeLabel(null);
+
 }
 
 
@@ -423,6 +837,7 @@ function buildFields(type) {
               step="1"
               placeholder="90"
             />
+
           </label>
 
           <label>
@@ -435,6 +850,7 @@ function buildFields(type) {
               step="1"
               placeholder="90"
             />
+
           </label>
 
         </div>
@@ -458,6 +874,7 @@ function buildFields(type) {
 
       </div>
     `;
+
   }
 
 
@@ -492,6 +909,7 @@ function buildFields(type) {
       ${volumeField()}
       ${photoField()}
     `;
+
   }
 
 
@@ -528,6 +946,7 @@ function buildFields(type) {
       ${volumeField()}
       ${photoField()}
     `;
+
   }
 
 
@@ -577,12 +996,28 @@ function buildFields(type) {
             <option>Bed</option>
             <option>Stroller</option>
             <option>Carried</option>
+            <option>Car Seat</option>
+            <option>Others</option>
           </select>
 
         </label>
 
       </div>
+
+      <div
+        id="sleepDurationPreview"
+        style="
+          padding:14px;
+          margin:10px 0;
+          border:1px solid #b8a9d0;
+          border-radius:12px;
+          text-align:center;
+        "
+      >
+        Sleep duration: —
+      </div>
     `;
+
   }
 
 
@@ -609,9 +1044,97 @@ function buildFields(type) {
 
       </div>
     `;
+
   }
 
   return "";
+
+}
+
+
+// ======================================================
+// SLEEP FORM
+// ======================================================
+
+function setupSleepForm() {
+
+  const endInput =
+    document.getElementById("sleepEnd");
+
+  if (!endInput) return;
+
+  endInput.addEventListener(
+    "input",
+    updateSleepForm
+  );
+
+  updateSleepForm();
+
+}
+
+logDateTime.addEventListener("input", () => {
+
+  if (currentType === "sleep") {
+
+    updateSleepForm();
+
+  }
+
+});
+
+function updateSleepForm() {
+
+  const preview =
+    document.getElementById("sleepDurationPreview");
+
+  const endInput =
+    document.getElementById("sleepEnd");
+
+  if (!preview || !endInput) return;
+
+  const start = new Date(logDateTime.value);
+
+  if (Number.isNaN(start.getTime())) {
+
+    preview.textContent =
+      "Please enter a valid sleep start time.";
+
+    return;
+
+  }
+
+  if (!endInput.value) {
+
+    preview.textContent =
+      sleepMode === "start"
+        ? "Sleep start will be saved. Record Wake Up later."
+        : "Sleep duration: —";
+
+    return;
+
+  }
+
+  const end = new Date(endInput.value);
+
+  if (
+    Number.isNaN(end.getTime()) ||
+    end <= start
+  ) {
+
+    preview.textContent =
+      "Wake-up time must be after sleep start.";
+
+    return;
+
+  }
+
+  const minutes = Math.round(
+    (end - start) / 60000
+  );
+
+  preview.textContent =
+    "Sleep duration: " + durationText(minutes);
+
 }
 
 
@@ -638,6 +1161,7 @@ function volumeField() {
 
     </div>
   `;
+
 }
 
 
@@ -715,6 +1239,7 @@ function photoField() {
 
     </div>
   `;
+
 }
 
 
@@ -753,19 +1278,27 @@ function setupPhotoControls() {
   ) return;
 
   takeButton.addEventListener("click", () => {
+
     cameraInput.click();
+
   });
 
   chooseButton.addEventListener("click", () => {
+
     libraryInput.click();
+
   });
 
   cameraInput.addEventListener("change", event => {
+
     handlePhoto(event.target.files?.[0]);
+
   });
 
   libraryInput.addEventListener("change", event => {
+
     handlePhoto(event.target.files?.[0]);
+
   });
 
   removeButton.addEventListener("click", () => {
@@ -784,7 +1317,9 @@ function setupPhotoControls() {
 
     cameraInput.value = "";
     libraryInput.value = "";
+
   });
+
 }
 
 
@@ -801,6 +1336,7 @@ async function handlePhoto(file) {
     alert("Please select an image.");
 
     return;
+
   }
 
   const originalPreview =
@@ -835,7 +1371,9 @@ async function handlePhoto(file) {
     alert(
       "Unable to load this photo. Please try another one."
     );
+
   }
+
 }
 
 
@@ -864,6 +1402,7 @@ function compressImage(file) {
           const maxDimension = 1200;
 
           let width = image.width;
+
           let height = image.height;
 
           if (
@@ -877,19 +1416,24 @@ function compressImage(file) {
             );
 
             width = Math.round(width * scale);
+
             height = Math.round(height * scale);
+
           }
 
           const canvas =
             document.createElement("canvas");
 
           canvas.width = width;
+
           canvas.height = height;
 
           const context = canvas.getContext("2d");
 
           if (!context) {
+
             throw new Error("Canvas unavailable.");
+
           }
 
           context.drawImage(
@@ -907,14 +1451,19 @@ function compressImage(file) {
         } catch (error) {
 
           reject(error);
+
         }
+
       };
 
       image.src = reader.result;
+
     };
 
     reader.readAsDataURL(file);
+
   });
+
 }
 
 
@@ -933,6 +1482,7 @@ function saveCurrentLog() {
     alert("Please enter a valid date and time.");
 
     return;
+
   }
 
   const log = {
@@ -944,6 +1494,7 @@ function saveCurrentLog() {
     date: chosenDate.toISOString(),
 
     remarks: remarks.value.trim()
+
   };
 
 
@@ -970,6 +1521,7 @@ function saveCurrentLog() {
       );
 
       return;
+
     }
 
     if (
@@ -984,6 +1536,7 @@ function saveCurrentLog() {
         );
 
         return;
+
       }
 
       log.leftover =
@@ -992,7 +1545,9 @@ function saveCurrentLog() {
     } else {
 
       log.leftover = null;
+
     }
+
   }
 
 
@@ -1007,6 +1562,7 @@ function saveCurrentLog() {
       document.getElementById("diaperVolume").value;
 
     log.photo = selectedPhoto;
+
   }
 
 
@@ -1021,6 +1577,7 @@ function saveCurrentLog() {
       document.getElementById("diaperVolume").value;
 
     log.photo = selectedPhoto;
+
   }
 
 
@@ -1031,38 +1588,95 @@ function saveCurrentLog() {
     const sleepEndElement =
       document.getElementById("sleepEnd");
 
-    if (!sleepEndElement.value) {
-
-      alert("Please enter wake-up time.");
-
-      return;
-    }
-
-    const endDate = new Date(sleepEndElement.value);
-
-    if (
-      Number.isNaN(endDate.getTime()) ||
-      endDate <= chosenDate
-    ) {
-
-      alert(
-        "Wake-up time must be after sleep start."
-      );
-
-      return;
-    }
-
     log.sleepType =
       document.getElementById("sleepType").value;
-
-    log.sleepEnd = endDate.toISOString();
 
     log.sleepLocation =
       document.getElementById("sleepLocation").value;
 
-    log.sleepMinutes = Math.round(
-      (endDate - chosenDate) / 60000
-    );
+    if (chosenDate.getTime() > Date.now()) {
+
+      alert("Sleep start cannot be in the future.");
+
+      return;
+
+    }
+
+    if (!sleepEndElement.value) {
+
+      if (sleepMode !== "start") {
+
+        alert("Please enter wake-up time.");
+
+        return;
+
+      }
+
+      const active = logs.find(item =>
+        item.type === "sleep" &&
+        !item.sleepEnd &&
+        item.id !== editingLogId
+      );
+
+      if (active) {
+
+        alert(
+          "An unfinished sleep session already exists."
+        );
+
+        return;
+
+      }
+
+      log.sleepEnd = null;
+
+      log.sleepMinutes = null;
+
+    } else {
+
+      const endDate =
+        new Date(sleepEndElement.value);
+
+      if (
+        Number.isNaN(endDate.getTime()) ||
+        endDate <= chosenDate
+      ) {
+
+        alert(
+          "Wake-up time must be after sleep start."
+        );
+
+        return;
+
+      }
+
+      if (endDate.getTime() > Date.now()) {
+
+        alert("Wake-up time cannot be in the future.");
+
+        return;
+
+      }
+
+      log.sleepEnd = endDate.toISOString();
+
+      log.sleepMinutes = Math.round(
+        (endDate - chosenDate) / 60000
+      );
+
+    }
+
+    if (hasSleepOverlap(log, editingLogId)) {
+
+      alert(
+        "This sleep period overlaps another sleep record. " +
+        "Please check the existing records."
+      );
+
+      return;
+
+    }
+
   }
 
 
@@ -1080,7 +1694,9 @@ function saveCurrentLog() {
       alert("Please enter a valid weight.");
 
       return;
+
     }
+
   }
 
 
@@ -1103,17 +1719,60 @@ function saveCurrentLog() {
       alert("This record no longer exists.");
 
       return;
+
     }
 
   } else {
 
     nextLogs.push(log);
+
   }
 
   if (commitLogs(nextLogs)) {
 
     closeModal();
+
   }
+
+}
+
+
+// ======================================================
+// SLEEP OVERLAP VALIDATION
+// ======================================================
+
+function hasSleepOverlap(
+  candidate,
+  excludedId = null,
+  source = logs
+) {
+
+  const start =
+    new Date(candidate.date).getTime();
+
+  const end = candidate.sleepEnd
+    ? new Date(candidate.sleepEnd).getTime()
+    : Infinity;
+
+  return source.some(log => {
+
+    if (
+      log.type !== "sleep" ||
+      log.id === excludedId
+    ) return false;
+
+    const otherStart =
+      new Date(log.date).getTime();
+
+    const otherEnd = log.sleepEnd
+      ? new Date(log.sleepEnd).getTime()
+      : Infinity;
+
+    return start < otherEnd &&
+      end > otherStart;
+
+  });
+
 }
 
 
@@ -1126,6 +1785,7 @@ function sortLogsNewestFirst() {
   logs.sort(
     (a, b) => new Date(b.date) - new Date(a.date)
   );
+
 }
 
 
@@ -1140,6 +1800,7 @@ function numberValue(id) {
   if (!element || element.value === "") {
 
     return null;
+
   }
 
   const value = Number(element.value);
@@ -1147,9 +1808,11 @@ function numberValue(id) {
   if (!Number.isFinite(value) || value < 0) {
 
     return null;
+
   }
 
   return value;
+
 }
 
 
@@ -1164,6 +1827,57 @@ function renderAll() {
   renderHistory();
 
   renderSummary();
+
+  renderSleepTracker();
+
+}
+
+
+// ======================================================
+// BUILD HISTORY EVENTS
+// ======================================================
+
+function buildHistoryEvents() {
+
+  const events = [];
+
+  for (const log of logs) {
+
+    events.push({
+
+      log,
+
+      eventType: log.type,
+
+      eventDate: log.date
+
+    });
+
+    if (
+      log.type === "sleep" &&
+      log.sleepEnd
+    ) {
+
+      events.push({
+
+        log,
+
+        eventType: "wake",
+
+        eventDate: log.sleepEnd
+
+      });
+
+    }
+
+  }
+
+  return events.sort(
+    (a, b) =>
+      new Date(b.eventDate) -
+      new Date(a.eventDate)
+  );
+
 }
 
 
@@ -1178,11 +1892,9 @@ function renderHistory() {
 
   container.innerHTML = "";
 
-  const sortedLogs = [...logs].sort(
-    (a, b) => new Date(b.date) - new Date(a.date)
-  );
+  const events = buildHistoryEvents();
 
-  if (!sortedLogs.length) {
+  if (!events.length) {
 
     container.innerHTML = `
       <div class="empty-state">
@@ -1196,8 +1908,8 @@ function renderHistory() {
         </p>
 
         <p>
-          Your milk, pee, poo,
-          sleep and weight logs
+          Your milk, pee, poo, sleep,
+          wake-up and weight logs
           will appear here.
         </p>
 
@@ -1205,9 +1917,14 @@ function renderHistory() {
     `;
 
     return;
+
   }
 
-  sortedLogs.forEach(log => {
+  events.forEach(event => {
+
+    const log = event.log;
+
+    const isWake = event.eventType === "wake";
 
     const row = document.createElement("div");
 
@@ -1215,9 +1932,26 @@ function renderHistory() {
 
     const photo = safeImportPhoto(log.photo);
 
+    const title = isWake
+      ? "Wake Up"
+      : capitalize(log.type);
+
+    const detail = isWake
+      ? `
+        Slept ${durationText(log.sleepMinutes)}
+        ·
+        ${escapeHTML(log.sleepType || "Sleep")}
+
+        <div style="margin-top:4px;">
+          Fell asleep:
+          ${escapeHTML(formatDateTime(log.date))}
+        </div>
+      `
+      : historyDetail(log);
+
     row.innerHTML = `
       <div class="history-icon">
-        ${iconForType(log.type)}
+        ${iconForType(event.eventType)}
       </div>
 
       <div>
@@ -1225,33 +1959,34 @@ function renderHistory() {
         <div class="history-title-row">
 
           <span class="history-title">
-            ${escapeHTML(capitalize(log.type))}
+            ${escapeHTML(title)}
           </span>
 
           <span class="history-time">
-            ${escapeHTML(formatDateTime(log.date))}
+            ${escapeHTML(formatDateTime(event.eventDate))}
           </span>
 
         </div>
 
         <div class="history-detail">
-          ${historyDetail(log)}
+          ${detail}
         </div>
 
         ${
-          photo
+          photo && !isWake
             ? `
               <img
                 src="${escapeHTML(photo)}"
                 class="history-photo"
                 alt="${escapeHTML(log.type)} photo"
+                loading="lazy"
               />
             `
             : ""
         }
 
         ${
-          log.remarks
+          log.remarks && !isWake
             ? `
               <div class="history-remark">
                 ${escapeHTML(log.remarks)}
@@ -1285,16 +2020,22 @@ function renderHistory() {
 
     row.querySelector(".edit-log")
       .addEventListener("click", () => {
+
         editLog(log.id);
+
       });
 
     row.querySelector(".delete-log")
       .addEventListener("click", () => {
+
         deleteLog(log.id);
+
       });
 
     container.appendChild(row);
+
   });
+
 }
 
 
@@ -1315,6 +2056,7 @@ function historyDetail(log) {
 
       · Left ${displayNumber(log.leftover)} ml
     `;
+
   }
 
   if (
@@ -1327,6 +2069,7 @@ function historyDetail(log) {
 
       · Volume: ${escapeHTML(log.volume || "—")}
     `;
+
   }
 
   if (log.type === "sleep") {
@@ -1334,10 +2077,29 @@ function historyDetail(log) {
     return `
       ${escapeHTML(log.sleepType || "Sleep")}
 
-      · ${durationText(log.sleepMinutes)}
-
       · ${escapeHTML(log.sleepLocation || "—")}
+
+      <div style="margin-top:4px;">
+        ${
+          log.sleepEnd
+            ? "Wake up: " +
+              escapeHTML(formatDateTime(log.sleepEnd))
+            : "🌙 Sleep in progress"
+        }
+      </div>
+
+      ${
+        log.sleepEnd
+          ? `
+            <div style="margin-top:4px;">
+              Duration:
+              ${durationText(log.sleepMinutes)}
+            </div>
+          `
+          : ""
+      }
     `;
+
   }
 
   if (log.type === "weight") {
@@ -1345,9 +2107,106 @@ function historyDetail(log) {
     return `
       ${displayNumber(log.weight)} kg
     `;
+
   }
 
   return "";
+
+}
+
+
+// ======================================================
+// DAILY SLEEP CALCULATION
+// Supports overnight sleep and ongoing sleep
+// ======================================================
+
+function getDailySleepMinutes(day = new Date()) {
+
+  const dayStart = new Date(day);
+
+  dayStart.setHours(0, 0, 0, 0);
+
+  const dayEnd = new Date(dayStart);
+
+  dayEnd.setDate(dayEnd.getDate() + 1);
+
+  const now = Date.now();
+
+  const intervals = [];
+
+  for (const log of logs) {
+
+    if (log.type !== "sleep") continue;
+
+    const start = new Date(log.date).getTime();
+
+    const end = log.sleepEnd
+      ? new Date(log.sleepEnd).getTime()
+      : now;
+
+    if (
+      !Number.isFinite(start) ||
+      !Number.isFinite(end) ||
+      end <= start
+    ) continue;
+
+    const overlapStart = Math.max(
+      start,
+      dayStart.getTime()
+    );
+
+    const overlapEnd = Math.min(
+      end,
+      dayEnd.getTime(),
+      now
+    );
+
+    if (overlapEnd > overlapStart) {
+
+      intervals.push([
+        overlapStart,
+        overlapEnd
+      ]);
+
+    }
+
+  }
+
+  // Merge overlapping intervals to avoid double counting.
+
+  intervals.sort((a, b) => a[0] - b[0]);
+
+  const merged = [];
+
+  for (const interval of intervals) {
+
+    const last = merged[merged.length - 1];
+
+    if (last && interval[0] <= last[1]) {
+
+      last[1] = Math.max(
+        last[1],
+        interval[1]
+      );
+
+    } else {
+
+      merged.push([...interval]);
+
+    }
+
+  }
+
+  const totalMilliseconds = merged.reduce(
+    (sum, interval) =>
+      sum + interval[1] - interval[0],
+    0
+  );
+
+  return Math.floor(
+    totalMilliseconds / 60000
+  );
+
 }
 
 
@@ -1373,10 +2232,6 @@ function renderSummary() {
     log => log.type === "poo"
   );
 
-  const sleepLogs = todayLogs.filter(
-    log => log.type === "sleep"
-  );
-
   const totalMilk = milkLogs.reduce(
     (sum, log) =>
       sum + (safeImportNumber(log.babyDrank) ?? 0),
@@ -1387,15 +2242,12 @@ function renderSummary() {
     log => safeImportNumber(log.babyDrank) === null
   );
 
-  const totalSleep = sleepLogs.reduce(
-    (sum, log) =>
-      sum + (safeImportNumber(log.sleepMinutes) ?? 0),
-    0
-  );
+  const totalSleep = getDailySleepMinutes();
 
   const latestWeight = [...logs]
     .sort(
-      (a, b) => new Date(b.date) - new Date(a.date)
+      (a, b) =>
+        new Date(b.date) - new Date(a.date)
     )
     .find(log => log.type === "weight");
 
@@ -1419,6 +2271,7 @@ function renderSummary() {
     .textContent = latestWeight
       ? `${displayNumber(latestWeight.weight)} kg`
       : "—";
+
 }
 
 
@@ -1432,22 +2285,25 @@ function deleteLog(id) {
 
   if (!log) return;
 
-  const confirmed = confirm(
-    `Delete this ${capitalize(log.type)} log?`
-  );
+  const message = log.type === "sleep"
+    ? "Delete this entire sleep session?\n\n" +
+      "Both sleep and wake-up history entries will be removed."
+    : `Delete this ${capitalize(log.type)} log?`;
 
-  if (!confirmed) return;
+  if (!confirm(message)) return;
 
   const nextLogs = logs.filter(
     item => item.id !== id
   );
 
   commitLogs(nextLogs);
+
 }
 
 
 // ======================================================
 // JSON BACKUP
+// Includes ongoing sleep sessions and photos
 // ======================================================
 
 async function exportBackup() {
@@ -1457,6 +2313,7 @@ async function exportBackup() {
     alert("No logs to export.");
 
     return;
+
   }
 
   const backup = {
@@ -1466,6 +2323,7 @@ async function exportBackup() {
     exportedAt: new Date().toISOString(),
 
     logs
+
   };
 
   const jsonText = JSON.stringify(
@@ -1486,7 +2344,9 @@ async function exportBackup() {
     "application/json",
 
     "AbigaleLog JSON Backup"
+
   );
+
 }
 
 
@@ -1501,6 +2361,7 @@ async function exportCSV() {
     alert("No logs to export.");
 
     return;
+
   }
 
   const sortedLogs = [...logs].sort(
@@ -1527,7 +2388,9 @@ async function exportCSV() {
     "Sleep Location",
     "Weight kg",
     "Remarks",
-    "Has Photo"
+    "Has Photo",
+    "Sleep Status"
+
   ];
 
   const rows = sortedLogs.map(log => {
@@ -1558,8 +2421,16 @@ async function exportCSV() {
       log.sleepLocation || "",
       log.weight ?? "",
       log.remarks || "",
-      log.photo ? "Yes" : "No"
+      log.photo ? "Yes" : "No",
+
+      log.type === "sleep"
+        ? log.sleepEnd
+          ? "Completed"
+          : "In Progress"
+        : ""
+
     ];
+
   });
 
   const csvContent = [headers, ...rows]
@@ -1582,7 +2453,9 @@ async function exportCSV() {
     "text/csv;charset=utf-8",
 
     "AbigaleLog CSV"
+
   );
+
 }
 
 
@@ -1618,9 +2491,11 @@ async function shareOrDownloadTextFile(
         title: shareTitle,
 
         files: [file]
+
       });
 
       return;
+
     }
 
   } catch (error) {
@@ -1628,6 +2503,7 @@ async function shareOrDownloadTextFile(
     if (error.name === "AbortError") return;
 
     console.error("File share failed:", error);
+
   }
 
   const blob = new Blob(
@@ -1640,6 +2516,7 @@ async function shareOrDownloadTextFile(
   const link = document.createElement("a");
 
   link.href = url;
+
   link.download = fileName;
 
   document.body.appendChild(link);
@@ -1653,6 +2530,7 @@ async function shareOrDownloadTextFile(
     URL.revokeObjectURL(url);
 
   }, 60000);
+
 }
 
 
@@ -1664,14 +2542,13 @@ function csvEscape(value) {
 
   let text = String(value ?? "");
 
-  // Prevent spreadsheet formula injection.
-
   if (
     typeof value === "string" &&
     /^[\s]*[=+\-@]/.test(text)
   ) {
 
     text = "'" + text;
+
   }
 
   if (
@@ -1682,15 +2559,18 @@ function csvEscape(value) {
   ) {
 
     return `"${text.replaceAll('"', '""')}"`;
+
   }
 
   return text;
+
 }
 
 
 // ======================================================
 // SAFE JSON IMPORT
-// NEW: MERGE INSTEAD OF REPLACE
+// Merge existing records
+// Supports unfinished sleep sessions
 // ======================================================
 
 async function importBackup(event) {
@@ -1712,6 +2592,7 @@ async function importBackup(event) {
     if (!Array.isArray(importedLogs)) {
 
       throw new Error("Invalid JSON backup format.");
+
     }
 
     const existingCount = logs.length;
@@ -1727,8 +2608,10 @@ async function importBackup(event) {
     );
 
     let added = 0;
+    let updated = 0;
     let duplicates = 0;
     let invalid = 0;
+    let conflicts = 0;
 
     for (const rawLog of importedLogs) {
 
@@ -1739,9 +2622,70 @@ async function importBackup(event) {
         invalid++;
 
         continue;
+
       }
 
       const key = duplicateKey(log);
+
+      const existingIndex = mergedLogs.findIndex(
+        item =>
+          item.id === log.id ||
+          duplicateKey(item) === key
+      );
+
+      if (existingIndex !== -1) {
+
+        const existing = mergedLogs[existingIndex];
+
+        // Complete an unfinished sleep session
+        // using a matching completed backup.
+
+        if (
+          existing.type === "sleep" &&
+          log.type === "sleep" &&
+          existing.id === log.id &&
+          existing.date === log.date &&
+          !existing.sleepEnd &&
+          log.sleepEnd
+        ) {
+
+          const completed = {
+
+            ...existing,
+
+            sleepEnd: log.sleepEnd,
+
+            sleepMinutes: log.sleepMinutes
+
+          };
+
+          if (
+            hasSleepOverlap(
+              completed,
+              existing.id,
+              mergedLogs
+            )
+          ) {
+
+            conflicts++;
+
+            continue;
+
+          }
+
+          mergedLogs[existingIndex] = completed;
+
+          updated++;
+
+          continue;
+
+        }
+
+        duplicates++;
+
+        continue;
+
+      }
 
       if (
         existingIds.has(log.id) ||
@@ -1751,17 +2695,32 @@ async function importBackup(event) {
         duplicates++;
 
         continue;
+
+      }
+
+      if (log.type === "sleep") {
+
+        if (hasSleepOverlap(log, null, mergedLogs)) {
+
+          conflicts++;
+
+          continue;
+
+        }
+
       }
 
       mergedLogs.push(log);
 
       existingIds.add(log.id);
+
       existingKeys.add(key);
 
       added++;
+
     }
 
-    if (added === 0) {
+    if (added === 0 && updated === 0) {
 
       alert(
 
@@ -1771,12 +2730,16 @@ async function importBackup(event) {
 
         `Duplicates skipped: ${duplicates}\n` +
 
-        `Invalid records: ${invalid}\n\n` +
+        `Invalid records: ${invalid}\n` +
+
+        `Sleep conflicts: ${conflicts}\n\n` +
 
         "Your existing records are unchanged."
+
       );
 
       return;
+
     }
 
     const confirmed = confirm(
@@ -1787,15 +2750,20 @@ async function importBackup(event) {
 
       `New records: ${added}\n` +
 
+      `Sleep sessions completed: ${updated}\n` +
+
       `Duplicates skipped: ${duplicates}\n` +
 
       `Invalid records: ${invalid}\n` +
+
+      `Sleep conflicts: ${conflicts}\n` +
 
       `Total after import: ${mergedLogs.length}\n\n` +
 
       "Existing records will NOT be deleted.\n\n" +
 
       "Proceed with import?"
+
     );
 
     if (!confirmed) return;
@@ -1808,11 +2776,16 @@ async function importBackup(event) {
 
       `New records added: ${added}\n` +
 
+      `Sleep sessions completed: ${updated}\n` +
+
       `Duplicates skipped: ${duplicates}\n` +
 
       `Invalid records skipped: ${invalid}\n` +
 
+      `Sleep conflicts skipped: ${conflicts}\n` +
+
       `Total records: ${logs.length}`
+
     );
 
   } catch (error) {
@@ -1824,18 +2797,20 @@ async function importBackup(event) {
       "Unable to import this file.\n\n" +
 
       "Please check the JSON backup format."
+
     );
 
   } finally {
 
     input.value = "";
+
   }
+
 }
 
 
 // ======================================================
 // DUPLICATE DETECTION
-// NEW: ACTIVITY TYPE + DATE/TIME MINUTE
 // ======================================================
 
 function duplicateKey(log) {
@@ -1847,6 +2822,7 @@ function duplicateKey(log) {
   );
 
   return `${log.type}|${minute}`;
+
 }
 
 
@@ -1869,11 +2845,13 @@ function validateImportedLog(raw) {
     "poo",
     "sleep",
     "weight"
+
   ];
 
   if (!allowedTypes.includes(raw.type)) {
 
     return null;
+
   }
 
   const date = parseImportDate(raw.date);
@@ -1893,6 +2871,7 @@ function validateImportedLog(raw) {
     date: date.toISOString(),
 
     remarks: safeImportText(raw.remarks)
+
   };
 
 
@@ -1901,10 +2880,12 @@ function validateImportedLog(raw) {
   if (raw.type === "milk") {
 
     const numericFields = [
+
       "water",
       "totalMade",
       "babyDrank",
       "leftover"
+
     ];
 
     for (const field of numericFields) {
@@ -1917,7 +2898,9 @@ function validateImportedLog(raw) {
       ) {
 
         return null;
+
       }
+
     }
 
     log.formulaBrand =
@@ -1940,6 +2923,7 @@ function validateImportedLog(raw) {
       if (log.babyDrank > log.totalMade) {
 
         return null;
+
       }
 
       log.leftover =
@@ -1949,7 +2933,9 @@ function validateImportedLog(raw) {
 
       log.leftover =
         safeImportNumber(raw.leftover);
+
     }
+
   }
 
 
@@ -1972,7 +2958,9 @@ function validateImportedLog(raw) {
     if (raw.photo && !log.photo) {
 
       return null;
+
     }
+
   }
 
 
@@ -1980,11 +2968,10 @@ function validateImportedLog(raw) {
 
   if (raw.type === "sleep") {
 
-    const sleepEnd = parseImportDate(raw.sleepEnd);
-
-    if (!sleepEnd || sleepEnd <= date) {
+    if (date.getTime() > Date.now()) {
 
       return null;
+
     }
 
     log.sleepType =
@@ -1993,11 +2980,44 @@ function validateImportedLog(raw) {
     log.sleepLocation =
       safeImportText(raw.sleepLocation);
 
-    log.sleepEnd = sleepEnd.toISOString();
+    if (raw.sleepEnd === null) {
 
-    log.sleepMinutes = Math.round(
-      (sleepEnd - date) / 60000
-    );
+      if (
+        raw.sleepMinutes !== null &&
+        raw.sleepMinutes !== undefined
+      ) {
+
+        return null;
+
+      }
+
+      log.sleepEnd = null;
+
+      log.sleepMinutes = null;
+
+    } else {
+
+      const sleepEnd =
+        parseImportDate(raw.sleepEnd);
+
+      if (
+        !sleepEnd ||
+        sleepEnd <= date ||
+        sleepEnd.getTime() > Date.now()
+      ) {
+
+        return null;
+
+      }
+
+      log.sleepEnd = sleepEnd.toISOString();
+
+      log.sleepMinutes = Math.round(
+        (sleepEnd - date) / 60000
+      );
+
+    }
+
   }
 
 
@@ -2013,16 +3033,18 @@ function validateImportedLog(raw) {
     ) {
 
       return null;
+
     }
+
   }
 
   return log;
+
 }
 
 
 // ======================================================
 // IMPORT DATE VALIDATION
-// REQUIRE EXPLICIT TIMEZONE
 // ======================================================
 
 function parseImportDate(value) {
@@ -2036,10 +3058,15 @@ function parseImportDate(value) {
   if (!match) return null;
 
   const year = Number(match[1]);
+
   const month = Number(match[2]);
+
   const day = Number(match[3]);
+
   const hour = Number(match[4]);
+
   const minute = Number(match[5]);
+
   const second = Number(match[6] || 0);
 
   if (
@@ -2057,6 +3084,7 @@ function parseImportDate(value) {
   if (day < 1 || day > daysInMonth) {
 
     return null;
+
   }
 
   const date = new Date(value);
@@ -2064,9 +3092,11 @@ function parseImportDate(value) {
   if (Number.isNaN(date.getTime())) {
 
     return null;
+
   }
 
   return date;
+
 }
 
 
@@ -2079,6 +3109,7 @@ function safeImportText(value) {
   return typeof value === "string"
     ? value.trim()
     : "";
+
 }
 
 
@@ -2111,6 +3142,7 @@ function safeImportNumber(value) {
   ) return null;
 
   return number;
+
 }
 
 
@@ -2126,9 +3158,11 @@ function safeImportPhoto(value) {
   ) {
 
     return value;
+
   }
 
   return null;
+
 }
 
 
@@ -2149,7 +3183,9 @@ function isToday(dateString) {
     date.getMonth() === today.getMonth() &&
 
     date.getDate() === today.getDate()
+
   );
+
 }
 
 
@@ -2170,12 +3206,12 @@ function durationText(minutes) {
   const remainder = safeMinutes % 60;
 
   return `${hours}h ${remainder}m`;
+
 }
 
 
 // ======================================================
 // DISPLAY NUMBER
-// NEW: UNKNOWN VALUES ARE NOT ZERO
 // ======================================================
 
 function displayNumber(value) {
@@ -2188,6 +3224,7 @@ function displayNumber(value) {
   ) {
 
     return "—";
+
   }
 
   return Number(value).toLocaleString(
@@ -2197,7 +3234,9 @@ function displayNumber(value) {
     {
       maximumFractionDigits: 2
     }
+
   );
+
 }
 
 
@@ -2217,7 +3256,10 @@ function iconForType(type) {
 
     sleep: "🌙",
 
+    wake: "☀️",
+
     weight: "⚖️"
+
   };
 
   return Object.prototype.hasOwnProperty.call(
@@ -2226,6 +3268,7 @@ function iconForType(type) {
   )
     ? icons[type]
     : "•";
+
 }
 
 
@@ -2245,7 +3288,9 @@ function capitalize(value) {
     value.charAt(0).toUpperCase() +
 
     value.slice(1)
+
   );
+
 }
 
 
@@ -2260,6 +3305,7 @@ function formatDateTime(value) {
   if (Number.isNaN(date.getTime())) {
 
     return "Invalid date";
+
   }
 
   return date.toLocaleString(
@@ -2279,8 +3325,11 @@ function formatDateTime(value) {
       minute: "2-digit",
 
       hour12: false
+
     }
+
   );
+
 }
 
 
@@ -2293,6 +3342,7 @@ function toLocalDateTimeInput(date) {
   if (Number.isNaN(date.getTime())) {
 
     return "";
+
   }
 
   const offset = date.getTimezoneOffset();
@@ -2302,9 +3352,11 @@ function toLocalDateTimeInput(date) {
     date.getTime() -
 
     offset * 60 * 1000
+
   );
 
   return local.toISOString().slice(0, 16);
+
 }
 
 
@@ -2317,6 +3369,7 @@ function dateFileName() {
   return toLocalDateTimeInput(
     new Date()
   ).slice(0, 10);
+
 }
 
 
@@ -2329,9 +3382,11 @@ function generateID() {
   if (globalThis.crypto?.randomUUID) {
 
     return globalThis.crypto.randomUUID();
+
   }
 
   return `${Date.now()}-${Math.random()}`;
+
 }
 
 
@@ -2352,11 +3407,75 @@ function escapeHTML(value) {
     .replaceAll('"', "&quot;")
 
     .replaceAll("'", "&#039;");
+
 }
+
+
+// ======================================================
+// REFRESH SLEEP TRACKER
+// ======================================================
+
+setInterval(() => {
+
+  if (!document.hidden && getActiveSleep()) {
+
+    renderSleepTracker();
+
+  }
+
+}, 1000);
+
+setInterval(() => {
+
+  if (!document.hidden) {
+
+    renderSummary();
+
+  }
+
+}, 60000);
+
+document.addEventListener(
+  "visibilitychange",
+  () => {
+
+    if (!document.hidden) {
+
+      renderSleepTracker();
+
+      renderSummary();
+
+    }
+
+  }
+);
+
+window.addEventListener("storage", event => {
+
+  if (
+    event.key === STORAGE_KEY ||
+    event.key === null
+  ) {
+
+    if (!modalBackdrop.classList.contains("hidden")) {
+
+      return;
+
+    }
+
+    logs = loadLogs();
+
+    renderAll();
+
+  }
+
+});
 
 
 // ======================================================
 // START APP
 // ======================================================
+
+installSleepTracker();
 
 renderAll();
