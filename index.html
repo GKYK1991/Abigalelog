@@ -1,32 +1,103 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+  />
+
+  <meta
+    name="theme-color"
+    content="#f7f3eb"
+  />
+
+  <meta
+    name="apple-mobile-web-app-capable"
+    content="yes"
+  />
+
+  <meta
+    name="apple-mobile-web-app-status-bar-style"
+    content="default"
+  />
+
+  <meta
+    name="apple-mobile-web-app-title"
+    content="Little Days"
+  />
+
+  <meta
+    name="description"
+    content="Abigale's daily milk, diaper, sleep and growth tracker."
+  />
 
   <title>Little Days</title>
 
-  <link rel="stylesheet" href="Style.css" />
+  <link
+    rel="stylesheet"
+    href="Style.css"
+  />
+
 </head>
 
+
 <body>
+
   <div class="app-shell">
 
+
+    <!-- ==========================================
+         TOP BAR
+         ========================================== -->
+
     <header class="top-bar">
+
       <div>
-        <p class="eyebrow">BABY LOG</p>
-        <h1>little days ✦</h1>
+
+        <p class="eyebrow">
+          BABY LOG
+        </p>
+
+        <h1>
+          little days ✦
+        </h1>
+
       </div>
 
-      <button class="icon-button" id="backupButton" title="Export JSON Backup">
+      <button
+        type="button"
+        class="icon-button"
+        id="backupButton"
+        title="Export JSON Backup"
+        aria-label="Export JSON Backup"
+      >
         💾
       </button>
+
     </header>
+
+
+    <!-- ==========================================
+         MAIN CONTENT
+         ========================================== -->
 
     <main class="main-content">
 
+
+      <!-- ========================================
+           HERO CARD
+           ======================================== -->
+
       <section class="hero-card">
-        <p class="hero-label">Today</p>
+
+        <p class="hero-label">
+          Abigale · Today
+        </p>
 
         <h2>
           Every little moment,<br />
@@ -34,132 +105,382 @@
         </h2>
 
         <p class="hero-text">
-          Milk, pee, poo, sleep and weight — quickly recorded.
+          Milk, pee, poo, sleep and weight —
+          quickly recorded.
         </p>
+
       </section>
+
+
+      <!-- ========================================
+           QUICK LOG
+           ======================================== -->
 
       <section>
+
         <div class="section-heading">
+
           <div>
-            <p class="section-kicker">QUICK LOG</p>
-            <h2>What would you like to log?</h2>
+
+            <p class="section-kicker">
+              QUICK LOG
+            </p>
+
+            <h2>
+              What would you like to log?
+            </h2>
+
           </div>
+
         </div>
+
 
         <div class="log-grid">
-          <button class="log-card poo-card" data-type="poo">
-            <span class="log-icon">💩</span>
-            <span class="log-title">Poo</span>
-            <span class="log-subtitle">Colour, volume & photo</span>
+
+
+          <!-- POO -->
+
+          <button
+            type="button"
+            class="log-card poo-card"
+            data-type="poo"
+          >
+
+            <span class="log-icon">
+              💩
+            </span>
+
+            <span class="log-title">
+              Poo
+            </span>
+
+            <span class="log-subtitle">
+              Colour, volume &amp; photo
+            </span>
+
           </button>
 
-          <button class="log-card pee-card" data-type="pee">
-            <span class="log-icon">💧</span>
-            <span class="log-title">Pee</span>
-            <span class="log-subtitle">Colour, volume & photo</span>
+
+          <!-- PEE -->
+
+          <button
+            type="button"
+            class="log-card pee-card"
+            data-type="pee"
+          >
+
+            <span class="log-icon">
+              💧
+            </span>
+
+            <span class="log-title">
+              Pee
+            </span>
+
+            <span class="log-subtitle">
+              Colour, volume &amp; photo
+            </span>
+
           </button>
 
-          <button class="log-card milk-card" data-type="milk">
-            <span class="log-icon">🍼</span>
-            <span class="log-title">Milk</span>
-            <span class="log-subtitle">Feed details</span>
+
+          <!-- MILK -->
+
+          <button
+            type="button"
+            class="log-card milk-card"
+            data-type="milk"
+          >
+
+            <span class="log-icon">
+              🍼
+            </span>
+
+            <span class="log-title">
+              Milk
+            </span>
+
+            <span class="log-subtitle">
+              Feed details
+            </span>
+
           </button>
 
-          <button class="log-card sleep-card" data-type="sleep">
-            <span class="log-icon">🌙</span>
-            <span class="log-title">Sleep</span>
-            <span class="log-subtitle">Rest & waking</span>
+
+          <!-- SLEEP -->
+
+          <button
+            type="button"
+            class="log-card sleep-card"
+            data-type="sleep"
+          >
+
+            <span class="log-icon">
+              🌙
+            </span>
+
+            <span class="log-title">
+              Sleep
+            </span>
+
+            <span class="log-subtitle">
+              Rest &amp; waking
+            </span>
+
           </button>
 
-          <button class="log-card weight-card" data-type="weight">
-            <span class="log-icon">⚖️</span>
-            <span class="log-title">Weight</span>
-            <span class="log-subtitle">Growth</span>
+
+          <!-- WEIGHT -->
+
+          <button
+            type="button"
+            class="log-card weight-card"
+            data-type="weight"
+          >
+
+            <span class="log-icon">
+              ⚖️
+            </span>
+
+            <span class="log-title">
+              Weight
+            </span>
+
+            <span class="log-subtitle">
+              Growth
+            </span>
+
           </button>
+
+
+          <!-- AI PAPER SCAN -->
+
+          <button
+            type="button"
+            class="log-card scan-card"
+            id="scanPaperButton"
+            aria-controls="scanBackdrop"
+            aria-haspopup="dialog"
+          >
+
+            <span class="log-icon">
+              📷
+            </span>
+
+            <span class="log-title">
+              Scan Paper
+            </span>
+
+            <span class="log-subtitle">
+              AI handwriting recognition
+            </span>
+
+          </button>
+
         </div>
+
       </section>
 
+
+      <!-- ========================================
+           TODAY SUMMARY
+           ======================================== -->
+
       <section class="summary-card">
+
         <div class="section-heading compact">
+
           <div>
-            <p class="section-kicker">TODAY</p>
-            <h2>Summary</h2>
+
+            <p class="section-kicker">
+              TODAY
+            </p>
+
+            <h2>
+              Summary
+            </h2>
+
           </div>
+
         </div>
+
 
         <div class="summary-grid">
 
-          <div class="summary-item">
-            <span class="summary-label">Milk feeds</span>
-            <strong id="summaryMilkFeeds">0</strong>
-          </div>
 
           <div class="summary-item">
-            <span class="summary-label">Milk drank</span>
-            <strong id="summaryMilkAmount">0 ml</strong>
+
+            <span class="summary-label">
+              Milk feeds
+            </span>
+
+            <strong id="summaryMilkFeeds">
+              0
+            </strong>
+
           </div>
 
-          <div class="summary-item">
-            <span class="summary-label">Pee</span>
-            <strong id="summaryPee">0</strong>
-          </div>
 
           <div class="summary-item">
-            <span class="summary-label">Poo</span>
-            <strong id="summaryPoo">0</strong>
+
+            <span class="summary-label">
+              Milk drank
+            </span>
+
+            <strong id="summaryMilkAmount">
+              0 ml
+            </strong>
+
           </div>
 
-          <div class="summary-item">
-            <span class="summary-label">Sleep</span>
-            <strong id="summarySleep">0h 0m</strong>
-          </div>
 
           <div class="summary-item">
-            <span class="summary-label">Latest weight</span>
-            <strong id="summaryWeight">—</strong>
+
+            <span class="summary-label">
+              Pee
+            </span>
+
+            <strong id="summaryPee">
+              0
+            </strong>
+
+          </div>
+
+
+          <div class="summary-item">
+
+            <span class="summary-label">
+              Poo
+            </span>
+
+            <strong id="summaryPoo">
+              0
+            </strong>
+
+          </div>
+
+
+          <div class="summary-item">
+
+            <span class="summary-label">
+              Sleep
+            </span>
+
+            <strong id="summarySleep">
+              0h 0m
+            </strong>
+
+          </div>
+
+
+          <div class="summary-item">
+
+            <span class="summary-label">
+              Latest weight
+            </span>
+
+            <strong id="summaryWeight">
+              —
+            </strong>
+
           </div>
 
         </div>
+
       </section>
 
+
+      <!-- ========================================
+           HISTORY
+           ======================================== -->
+
       <section class="history-section">
+
         <div class="section-heading">
 
           <div>
-            <p class="section-kicker">HISTORY</p>
-            <h2>Recent logs</h2>
+
+            <p class="section-kicker">
+              HISTORY
+            </p>
+
+            <h2>
+              Recent logs
+            </h2>
+
           </div>
 
-          <button class="text-button danger-text" id="clearAllButton">
+          <button
+            type="button"
+            class="text-button danger-text"
+            id="clearAllButton"
+          >
             Clear all
           </button>
 
         </div>
 
-        <div id="historyList" class="history-list"></div>
+        <div
+          id="historyList"
+          class="history-list"
+        ></div>
+
       </section>
+
+
+      <!-- ========================================
+           BACKUP AND EXPORT
+           ======================================== -->
 
       <section class="settings-card">
 
         <div class="section-heading compact">
+
           <div>
-            <p class="section-kicker">BACKUP & EXPORT</p>
-            <h2>Keep your records safe</h2>
+
+            <p class="section-kicker">
+              BACKUP &amp; EXPORT
+            </p>
+
+            <h2>
+              Keep your records safe
+            </h2>
+
           </div>
+
         </div>
+
 
         <div class="settings-actions">
 
-          <button class="secondary-button" id="exportButton">
-            Export JSON
+
+          <!-- EXPORT JSON -->
+
+          <button
+            type="button"
+            class="secondary-button"
+            id="exportButton"
+          >
+            💾 Export JSON
           </button>
 
-          <button class="secondary-button" id="exportCsvButton">
-            Export CSV
+
+          <!-- EXPORT CSV -->
+
+          <button
+            type="button"
+            class="secondary-button"
+            id="exportCsvButton"
+          >
+            📊 Export CSV
           </button>
+
+
+          <!-- IMPORT JSON -->
 
           <label class="secondary-button file-button">
-            Import JSON
+
+            📥 Import JSON
 
             <input
               id="importInput"
@@ -167,52 +488,139 @@
               accept=".json,application/json"
               hidden
             />
+
           </label>
 
         </div>
 
+
         <p class="settings-note">
-          JSON is best for restoring your app data. CSV is useful for Excel,
+
+          JSON backups preserve your app records,
+          including supported diaper photos.
+
+          CSV files can be opened using Excel,
           Numbers or Google Sheets.
+
         </p>
+
+
+        <p class="settings-note">
+
+          <strong>
+            Safe Import:
+          </strong>
+
+          Imported records are merged with existing
+          records. Matching records are skipped.
+
+          Existing records will not be deleted
+          during import.
+
+        </p>
+
+
+        <p class="settings-note">
+
+          <strong>
+            Storage:
+          </strong>
+
+          Records are currently stored locally
+          on this device and browser.
+
+          Export regular backups to avoid losing
+          your records.
+
+        </p>
+
       </section>
 
     </main>
+
   </div>
 
-  <div class="modal-backdrop hidden" id="modalBackdrop">
 
-    <div class="modal-card">
+  <!-- ============================================
+       STANDARD LOG MODAL
+       ============================================ -->
+
+  <div
+    class="modal-backdrop hidden"
+    id="modalBackdrop"
+  >
+
+    <div
+      class="modal-card"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+
+
+      <!-- MODAL HEADER -->
 
       <div class="modal-header">
+
         <div>
-          <p class="section-kicker">NEW LOG</p>
-          <h2 id="modalTitle">Add Log</h2>
+
+          <p class="section-kicker">
+            BABY LOG
+          </p>
+
+          <h2 id="modalTitle">
+            Add Log
+          </h2>
+
         </div>
 
-        <button class="close-button" id="closeModalButton">
+        <button
+          type="button"
+          class="close-button"
+          id="closeModalButton"
+          aria-label="Close log form"
+        >
           ✕
         </button>
+
       </div>
+
+
+      <!-- LOG FORM -->
 
       <form id="logForm">
 
+
+        <!-- DATE AND TIME -->
+
         <div class="form-section">
+
           <label>
-            Date & time
+
+            Date &amp; time
 
             <input
               type="datetime-local"
               id="logDateTime"
               required
             />
+
           </label>
+
         </div>
+
+
+        <!-- DYNAMIC FIELDS -->
 
         <div id="dynamicFields"></div>
 
+
+        <!-- REMARKS -->
+
         <div class="form-section">
+
           <label>
+
             Remarks
 
             <textarea
@@ -220,8 +628,13 @@
               rows="3"
               placeholder="Anything to remember?"
             ></textarea>
+
           </label>
+
         </div>
+
+
+        <!-- FORM ACTIONS -->
 
         <div class="modal-actions">
 
@@ -245,8 +658,808 @@
       </form>
 
     </div>
+
   </div>
 
+
+  <!-- ============================================
+       AI PAPER SCAN MODAL
+       ============================================ -->
+
+  <div
+    class="modal-backdrop hidden"
+    id="scanBackdrop"
+  >
+
+    <div
+      class="modal-card"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="scanModalTitle"
+    >
+
+
+      <!-- SCAN HEADER -->
+
+      <div class="modal-header">
+
+        <div>
+
+          <p class="section-kicker">
+            SMART IMPORT
+          </p>
+
+          <h2 id="scanModalTitle">
+            Scan Paper Log
+          </h2>
+
+        </div>
+
+        <button
+          type="button"
+          class="close-button"
+          id="closeScanButton"
+          aria-label="Close paper scan"
+        >
+          ✕
+        </button>
+
+      </div>
+
+
+      <!-- SCAN INTRODUCTION -->
+
+      <div class="scan-header">
+
+        <div class="scan-header-icon">
+          ✨
+        </div>
+
+        <div>
+
+          <h2>
+            From paper to digital
+          </h2>
+
+          <p>
+            Turn handwritten baby records
+            into digital activity logs.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- DEFAULT RECORD DATE -->
+
+      <div class="form-section">
+
+        <label>
+
+          Paper log date
+
+          <input
+            type="date"
+            id="scanLogDate"
+          />
+
+        </label>
+
+        <p class="photo-note">
+
+          Select the date written on the paper.
+          This can help identify records when
+          the handwritten date is unclear.
+
+        </p>
+
+      </div>
+
+
+      <!-- ========================================
+           UPLOAD AREA
+           ======================================== -->
+
+      <div
+        class="scan-upload-area"
+        id="scanUploadArea"
+      >
+
+        <div class="scan-upload-icon">
+          📄
+        </div>
+
+        <strong>
+          Upload your paper log
+        </strong>
+
+        <p>
+
+          Take a clear photo of the entire page.
+
+          Make sure the date, time, feeding amounts
+          and diaper records are readable.
+
+        </p>
+
+      </div>
+
+
+      <!-- CAMERA AND PHOTO LIBRARY -->
+
+      <div class="scan-upload-actions">
+
+        <button
+          type="button"
+          class="scan-upload-button"
+          id="scanCameraButton"
+        >
+          📷 Take Photo
+        </button>
+
+        <button
+          type="button"
+          class="scan-upload-button"
+          id="scanLibraryButton"
+        >
+          🖼 Choose Photo
+        </button>
+
+      </div>
+
+
+      <!-- CAMERA INPUT -->
+
+      <input
+        type="file"
+        id="scanCameraInput"
+        accept="image/*"
+        capture="environment"
+        hidden
+      />
+
+
+      <!-- PHOTO LIBRARY INPUT -->
+
+      <input
+        type="file"
+        id="scanLibraryInput"
+        accept="image/*"
+        hidden
+      />
+
+
+      <!-- ========================================
+           SCANNED PHOTO PREVIEW
+           ======================================== -->
+
+      <div
+        class="scan-preview-wrap hidden"
+        id="scanPreviewWrap"
+      >
+
+        <img
+          class="scan-preview"
+          id="scanPreview"
+          alt="Handwritten paper log preview"
+        />
+
+        <button
+          type="button"
+          class="scan-remove-button"
+          id="removeScanPhotoButton"
+        >
+          Remove Photo
+        </button>
+
+      </div>
+
+
+      <!-- ========================================
+           AI ANALYSE BUTTON
+           ======================================== -->
+
+      <button
+        type="button"
+        class="scan-analyse-button"
+        id="analysePaperButton"
+        disabled
+      >
+        ✨ Analyse Paper Log
+      </button>
+
+
+      <!-- ========================================
+           AI PRIVACY NOTICE
+           ======================================== -->
+
+      <p class="scan-privacy-note">
+
+        When AI scanning is enabled, your selected
+        photo will be sent to an external AI service
+        for handwriting recognition.
+
+        Review all detected records before importing.
+        Handwriting recognition may contain errors.
+
+      </p>
+
+
+      <!-- ========================================
+           AI PROCESSING
+           ======================================== -->
+
+      <div
+        class="scan-loading hidden"
+        id="scanLoading"
+        role="status"
+        aria-live="polite"
+      >
+
+        <div
+          class="scan-spinner"
+          aria-hidden="true"
+        ></div>
+
+        <strong>
+          Reading your paper log...
+        </strong>
+
+        <p>
+
+          Identifying dates, feeding amounts,
+          diaper records and other activities.
+
+        </p>
+
+      </div>
+
+
+      <!-- ========================================
+           ERROR MESSAGE
+           ======================================== -->
+
+      <div
+        class="scan-error hidden"
+        id="scanError"
+        role="alert"
+      ></div>
+
+
+      <!-- ========================================
+           WARNING MESSAGE
+           ======================================== -->
+
+      <div
+        class="scan-warning hidden"
+        id="scanWarning"
+        role="status"
+      ></div>
+
+
+      <!-- ========================================
+           SUCCESS MESSAGE
+           ======================================== -->
+
+      <div
+        class="scan-success hidden"
+        id="scanSuccess"
+        role="status"
+      ></div>
+
+
+      <!-- ========================================
+           EXTRACTED RECORDS
+           ======================================== -->
+
+      <section
+        class="scan-results hidden"
+        id="scanResults"
+      >
+
+        <div class="scan-results-header">
+
+          <h3>
+            Detected Records
+          </h3>
+
+          <span
+            class="scan-record-count"
+            id="scanRecordCount"
+          >
+            0 records
+          </span>
+
+        </div>
+
+
+        <p class="photo-note">
+
+          Check the date, time, activity type
+          and amounts before importing.
+
+          Correct any uncertain records.
+
+        </p>
+
+
+        <!-- SELECTION CONTROLS -->
+
+        <div class="scan-upload-actions">
+
+          <button
+            type="button"
+            class="secondary-button"
+            id="selectAllScanButton"
+          >
+            Select All
+          </button>
+
+          <button
+            type="button"
+            class="secondary-button"
+            id="deselectAllScanButton"
+          >
+            Deselect All
+          </button>
+
+        </div>
+
+
+        <!-- DETECTED RECORD LIST -->
+
+        <div
+          class="scan-record-list"
+          id="scanRecordList"
+        ></div>
+
+
+        <!-- ======================================
+             IMPORT SUMMARY
+             ====================================== -->
+
+        <div class="import-summary">
+
+          <h3>
+            Import Summary
+          </h3>
+
+
+          <div class="import-summary-row">
+
+            <span>
+              Existing records
+            </span>
+
+            <strong id="scanExistingCount">
+              0
+            </strong>
+
+          </div>
+
+
+          <div class="import-summary-row">
+
+            <span>
+              Records detected
+            </span>
+
+            <strong id="scanDetectedCount">
+              0
+            </strong>
+
+          </div>
+
+
+          <div class="import-summary-row">
+
+            <span>
+              New records selected
+            </span>
+
+            <strong id="scanNewCount">
+              0
+            </strong>
+
+          </div>
+
+
+          <div class="import-summary-row">
+
+            <span>
+              Duplicates skipped
+            </span>
+
+            <strong id="scanDuplicateCount">
+              0
+            </strong>
+
+          </div>
+
+
+          <div class="import-summary-row">
+
+            <span>
+              Needs review
+            </span>
+
+            <strong id="scanReviewCount">
+              0
+            </strong>
+
+          </div>
+
+
+          <div class="import-summary-row import-summary-total">
+
+            <span>
+              Total after import
+            </span>
+
+            <strong id="scanTotalCount">
+              0
+            </strong>
+
+          </div>
+
+
+          <p class="import-summary-note">
+
+            Existing records will be preserved.
+
+            Only selected, valid new records
+            will be added to your baby log.
+
+          </p>
+
+        </div>
+
+
+        <!-- IMPORT ACTIONS -->
+
+        <div class="import-actions">
+
+          <button
+            type="button"
+            class="secondary-button"
+            id="cancelScanButton"
+          >
+            Cancel
+          </button>
+
+          <button
+            type="button"
+            class="primary-button"
+            id="importScannedButton"
+            disabled
+          >
+            Import Records
+          </button>
+
+        </div>
+
+      </section>
+
+
+      <!-- BACKEND STATUS -->
+
+      <div
+        class="scan-warning"
+        id="scanSetupNotice"
+      >
+
+        AI recognition is not connected yet.
+
+        You can preview a paper photo,
+        but automatic handwriting recognition
+        will be available after the secure
+        AI backend is configured.
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ============================================
+       MAIN APPLICATION
+       ============================================ -->
+
   <script src="Main.js"></script>
+
+
+  <!-- ============================================
+       PHASE 2 - PAPER SCAN INTERFACE
+       Local photo preview only
+       ============================================ -->
+
+  <script>
+
+    (() => {
+
+      const scanButton =
+        document.getElementById("scanPaperButton");
+
+      const scanBackdrop =
+        document.getElementById("scanBackdrop");
+
+      const closeScanButton =
+        document.getElementById("closeScanButton");
+
+      const cancelScanButton =
+        document.getElementById("cancelScanButton");
+
+      const scanCameraButton =
+        document.getElementById("scanCameraButton");
+
+      const scanLibraryButton =
+        document.getElementById("scanLibraryButton");
+
+      const scanCameraInput =
+        document.getElementById("scanCameraInput");
+
+      const scanLibraryInput =
+        document.getElementById("scanLibraryInput");
+
+      const scanPreview =
+        document.getElementById("scanPreview");
+
+      const scanPreviewWrap =
+        document.getElementById("scanPreviewWrap");
+
+      const scanUploadArea =
+        document.getElementById("scanUploadArea");
+
+      const removeScanPhotoButton =
+        document.getElementById("removeScanPhotoButton");
+
+      const analysePaperButton =
+        document.getElementById("analysePaperButton");
+
+      const scanLogDate =
+        document.getElementById("scanLogDate");
+
+      const scanError =
+        document.getElementById("scanError");
+
+
+      let previewURL = null;
+
+
+      // ==========================================
+      // OPEN SCAN MODAL
+      // ==========================================
+
+      function openScanModal() {
+
+        const now = new Date();
+
+        const localDate = new Date(
+          now.getTime() -
+          now.getTimezoneOffset() * 60000
+        );
+
+        scanLogDate.value =
+          localDate.toISOString().slice(0, 10);
+
+        scanBackdrop.classList.remove("hidden");
+
+        closeScanButton.focus();
+
+      }
+
+
+      // ==========================================
+      // CLOSE SCAN MODAL
+      // ==========================================
+
+      function closeScanModal() {
+
+        clearScanPhoto();
+
+        scanBackdrop.classList.add("hidden");
+
+        scanButton.focus();
+
+      }
+
+
+      // ==========================================
+      // CLEAR SCANNED PHOTO
+      // ==========================================
+
+      function clearScanPhoto() {
+
+        if (previewURL) {
+
+          URL.revokeObjectURL(previewURL);
+
+          previewURL = null;
+
+        }
+
+        scanPreview.removeAttribute("src");
+
+        scanPreviewWrap.classList.add("hidden");
+
+        scanUploadArea.classList.remove("hidden");
+
+        scanCameraInput.value = "";
+
+        scanLibraryInput.value = "";
+
+        scanError.textContent = "";
+
+        scanError.classList.add("hidden");
+
+        analysePaperButton.disabled = true;
+
+      }
+
+
+      // ==========================================
+      // PREVIEW PAPER PHOTO
+      // ==========================================
+
+      function previewPaperPhoto(file) {
+
+        if (!file) return;
+
+        if (!file.type.startsWith("image/")) {
+
+          scanError.textContent =
+            "Please select a valid image file.";
+
+          scanError.classList.remove("hidden");
+
+          return;
+
+        }
+
+        const maxFileSize = 20 * 1024 * 1024;
+
+        if (file.size > maxFileSize) {
+
+          scanError.textContent =
+            "The image is too large. Please select a photo below 20 MB.";
+
+          scanError.classList.remove("hidden");
+
+          return;
+
+        }
+
+        if (previewURL) {
+
+          URL.revokeObjectURL(previewURL);
+
+        }
+
+        previewURL = URL.createObjectURL(file);
+
+        scanError.textContent = "";
+
+        scanError.classList.add("hidden");
+
+        scanPreview.onload = () => {
+
+          scanPreviewWrap.classList.remove("hidden");
+
+          scanUploadArea.classList.add("hidden");
+
+        };
+
+        scanPreview.onerror = () => {
+
+          clearScanPhoto();
+
+          scanError.textContent =
+            "Unable to display this image. Try a JPEG or PNG photo.";
+
+          scanError.classList.remove("hidden");
+
+        };
+
+        scanPreview.src = previewURL;
+
+        // Keep AI analysis disabled until
+        // the secure backend is connected.
+
+        analysePaperButton.disabled = true;
+
+      }
+
+
+      // ==========================================
+      // SCAN EVENT LISTENERS
+      // ==========================================
+
+      scanButton.addEventListener(
+        "click",
+        openScanModal
+      );
+
+      closeScanButton.addEventListener(
+        "click",
+        closeScanModal
+      );
+
+      cancelScanButton.addEventListener(
+        "click",
+        closeScanModal
+      );
+
+      scanCameraButton.addEventListener(
+        "click",
+        () => {
+
+          scanCameraInput.click();
+
+        }
+      );
+
+      scanLibraryButton.addEventListener(
+        "click",
+        () => {
+
+          scanLibraryInput.click();
+
+        }
+      );
+
+      scanCameraInput.addEventListener(
+        "change",
+        event => {
+
+          previewPaperPhoto(
+            event.target.files?.[0]
+          );
+
+          event.target.value = "";
+
+        }
+      );
+
+      scanLibraryInput.addEventListener(
+        "change",
+        event => {
+
+          previewPaperPhoto(
+            event.target.files?.[0]
+          );
+
+          event.target.value = "";
+
+        }
+      );
+
+      removeScanPhotoButton.addEventListener(
+        "click",
+        clearScanPhoto
+      );
+
+      document.addEventListener(
+        "keydown",
+        event => {
+
+          if (
+            event.key === "Escape" &&
+            !scanBackdrop.classList.contains("hidden")
+          ) {
+
+            closeScanModal();
+
+          }
+
+        }
+      );
+
+    })();
+
+  </script>
+
 </body>
+
 </html>
