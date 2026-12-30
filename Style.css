@@ -1,7 +1,6 @@
 
 /* ======================================================
-   ABIGALE LOG - LITTLE DAYS
-   GLOBAL THEME
+   LITTLE DAYS - ABIGALE LOG V6
    ====================================================== */
 
 :root {
@@ -19,6 +18,7 @@
   --pee: #fff0ad;
   --milk: #f7dfc5;
   --sleep: #dce9f6;
+  --wake: #ffebcd;
   --weight: #eedcf1;
   --scan: #dce8e3;
 
@@ -31,25 +31,30 @@
   --radius-large: 28px;
   --radius-medium: 20px;
   --radius-small: 14px;
+
 }
 
 
-/* ======================================================
-   GLOBAL RESET
-   ====================================================== */
+/* GLOBAL RESET */
 
 * {
+
   box-sizing: border-box;
+
 }
 
 html {
+
   background: var(--background);
+
   -webkit-text-size-adjust: 100%;
+
 }
 
 body {
 
   margin: 0;
+
   min-height: 100vh;
 
   background:
@@ -69,24 +74,34 @@ body {
     "SF Pro Text",
     Arial,
     sans-serif;
+
 }
 
 button,
 input,
 select,
 textarea {
+
   font: inherit;
+
 }
 
 button {
+
   cursor: pointer;
+
   -webkit-tap-highlight-color: transparent;
+
   touch-action: manipulation;
+
 }
 
 button:disabled {
+
   opacity: 0.5;
+
   cursor: not-allowed;
+
 }
 
 button:focus-visible,
@@ -95,38 +110,46 @@ select:focus-visible,
 textarea:focus-visible {
 
   outline: 2px solid var(--accent);
+
   outline-offset: 3px;
+
 }
 
-.hidden {
+.hidden,
+[hidden] {
+
   display: none !important;
+
 }
 
 
-/* ======================================================
-   APP SHELL
-   ====================================================== */
+/* APP SHELL */
 
 .app-shell {
 
   width: 100%;
+
   max-width: 760px;
+
   margin: 0 auto;
+
 }
 
 
-/* ======================================================
-   TOP BAR
-   ====================================================== */
+/* TOP BAR */
 
 .top-bar {
 
   position: sticky;
+
   top: 0;
+
   z-index: 20;
 
   display: flex;
+
   align-items: center;
+
   justify-content: space-between;
 
   padding:
@@ -142,30 +165,38 @@ textarea:focus-visible {
     );
 
   -webkit-backdrop-filter: blur(18px);
+
   backdrop-filter: blur(18px);
+
 }
 
 .top-bar h1 {
 
   margin: 2px 0 0;
+
   font-size: 28px;
+
   letter-spacing: -0.8px;
+
 }
 
 .eyebrow,
 .section-kicker {
 
   margin: 0;
+
   font-size: 11px;
+
   font-weight: 800;
+
   letter-spacing: 1.7px;
+
   color: var(--secondary);
+
 }
 
 
-/* ======================================================
-   MAIN CONTENT
-   ====================================================== */
+/* MAIN CONTENT */
 
 .main-content {
 
@@ -173,16 +204,16 @@ textarea:focus-visible {
     8px
     18px
     calc(40px + env(safe-area-inset-bottom));
+
 }
 
 
-/* ======================================================
-   HERO CARD
-   ====================================================== */
+/* HERO */
 
 .hero-card {
 
   padding: 28px;
+
   margin-bottom: 26px;
 
   background:
@@ -193,62 +224,138 @@ textarea:focus-visible {
     );
 
   border-radius: var(--radius-large);
+
   box-shadow: var(--shadow);
+
 }
 
 .hero-label {
 
   margin: 0 0 8px;
+
   color: var(--accent);
+
   font-weight: 700;
+
 }
 
 .hero-card h2 {
 
   margin: 0;
+
   font-size: 31px;
+
   line-height: 1.06;
+
   letter-spacing: -1.2px;
+
 }
 
 .hero-text {
 
   margin: 14px 0 0;
+
   color: #6c7470;
+
   line-height: 1.5;
+
 }
 
 
-/* ======================================================
-   SECTION HEADINGS
-   ====================================================== */
+/* SECTION HEADINGS */
 
 .section-heading {
 
   display: flex;
+
   align-items: flex-end;
+
   justify-content: space-between;
 
   gap: 12px;
+
   margin-bottom: 14px;
+
 }
 
 .section-heading.compact {
 
   margin-bottom: 16px;
+
 }
 
 .section-heading h2 {
 
   margin: 3px 0 0;
+
   font-size: 24px;
+
   letter-spacing: -0.6px;
+
 }
 
 
-/* ======================================================
-   ACTIVITY GRID
-   ====================================================== */
+/* SLEEP STATUS */
+
+.sleep-status-card {
+
+  padding: 24px;
+
+  margin-bottom: 26px;
+
+  text-align: center;
+
+  background:
+    linear-gradient(
+      135deg,
+      #e4eaf6,
+      #f5f5fa
+    );
+
+  border-radius: var(--radius-large);
+
+  box-shadow: var(--shadow);
+
+}
+
+.sleep-status-card h3 {
+
+  margin: 12px 0 8px;
+
+  font-size: 19px;
+
+}
+
+.sleep-timer {
+
+  margin: 10px 0;
+
+  font-size: 38px;
+
+  font-weight: 750;
+
+  letter-spacing: -1px;
+
+  font-variant-numeric: tabular-nums;
+
+  color: #425675;
+
+}
+
+#sleepStatusDetail {
+
+  margin: 8px 0 0;
+
+  font-size: 13px;
+
+  color: #66758a;
+
+  line-height: 1.5;
+
+}
+
+
+/* ACTIVITY GRID */
 
 .log-grid {
 
@@ -258,43 +365,55 @@ textarea:focus-visible {
     repeat(2, minmax(0, 1fr));
 
   gap: 12px;
+
   margin-bottom: 26px;
+
 }
 
 .log-card {
 
   min-width: 0;
+
   min-height: 142px;
 
   display: flex;
+
   flex-direction: column;
+
   align-items: flex-start;
+
   justify-content: flex-end;
 
   padding: 18px;
 
   border: 0;
+
   border-radius: 24px;
 
   color: var(--text);
+
   text-align: left;
 
   transition:
     transform 0.16s ease,
     box-shadow 0.16s ease;
+
 }
 
 .log-card:active {
 
   transform: scale(0.97);
+
 }
 
 .log-icon {
 
   width: 46px;
+
   height: 46px;
 
   display: grid;
+
   place-items: center;
 
   margin-bottom: auto;
@@ -304,6 +423,7 @@ textarea:focus-visible {
   background: rgba(255, 255, 255, 0.72);
 
   font-size: 22px;
+
 }
 
 .log-title {
@@ -311,7 +431,9 @@ textarea:focus-visible {
   margin-top: 16px;
 
   font-size: 21px;
+
   font-weight: 750;
+
 }
 
 .log-subtitle {
@@ -319,35 +441,55 @@ textarea:focus-visible {
   margin-top: 3px;
 
   font-size: 13px;
+
   color: rgba(35, 42, 39, 0.62);
+
 }
 
 
-/* ======================================================
-   ACTIVITY COLOURS
-   ====================================================== */
+/* ACTIVITY COLOURS */
 
 .poo-card {
+
   background: var(--poo);
+
 }
 
 .pee-card {
+
   background: var(--pee);
+
 }
 
 .milk-card {
+
   background: var(--milk);
+
 }
 
 .sleep-card {
+
   background: var(--sleep);
+
+}
+
+.wake-card {
+
+  background: var(--wake);
+
 }
 
 .weight-card {
+
   background: var(--weight);
+
 }
 
 .scan-card {
+
+  grid-column: 1 / -1;
+
+  min-height: 120px;
 
   background:
     linear-gradient(
@@ -357,18 +499,18 @@ textarea:focus-visible {
     );
 
   border: 1px dashed rgba(88, 127, 112, 0.45);
+
 }
 
 
-/* ======================================================
-   SUMMARY / SETTINGS / HISTORY
-   ====================================================== */
+/* SUMMARY / SETTINGS / HISTORY */
 
 .summary-card,
 .settings-card,
 .history-section {
 
   padding: 20px;
+
   margin-bottom: 24px;
 
   background: var(--card);
@@ -376,12 +518,11 @@ textarea:focus-visible {
   border-radius: var(--radius-large);
 
   box-shadow: var(--shadow);
+
 }
 
 
-/* ======================================================
-   SUMMARY GRID
-   ====================================================== */
+/* SUMMARY GRID */
 
 .summary-grid {
 
@@ -391,15 +532,19 @@ textarea:focus-visible {
     repeat(2, minmax(0, 1fr));
 
   gap: 10px;
+
 }
 
 .summary-item {
 
   min-width: 0;
+
   min-height: 86px;
 
   display: flex;
+
   flex-direction: column;
+
   justify-content: center;
 
   padding: 14px;
@@ -407,12 +552,21 @@ textarea:focus-visible {
   background: #f5f4f2;
 
   border-radius: 17px;
+
+}
+
+.summary-item.full-width {
+
+  grid-column: 1 / -1;
+
 }
 
 .summary-label {
 
   font-size: 13px;
+
   color: var(--secondary);
+
 }
 
 .summary-item strong {
@@ -420,20 +574,22 @@ textarea:focus-visible {
   margin-top: 4px;
 
   font-size: 20px;
+
   letter-spacing: -0.3px;
 
   overflow-wrap: anywhere;
+
 }
 
 
-/* ======================================================
-   HISTORY LIST
-   ====================================================== */
+/* HISTORY */
 
 .history-list {
 
   display: flex;
+
   flex-direction: column;
+
 }
 
 .empty-state {
@@ -441,7 +597,9 @@ textarea:focus-visible {
   padding: 40px 10px;
 
   text-align: center;
+
   color: var(--secondary);
+
 }
 
 .history-row {
@@ -457,45 +615,57 @@ textarea:focus-visible {
 
   border-bottom:
     1px solid rgba(20, 30, 25, 0.08);
+
 }
 
 .history-row:last-child {
 
   border-bottom: none;
+
 }
 
 .history-icon {
 
   width: 42px;
+
   height: 42px;
 
   display: grid;
+
   place-items: center;
 
   border-radius: 50%;
 
   background: #f3f3f1;
+
 }
 
 .history-title-row {
 
   display: flex;
+
   align-items: baseline;
 
   gap: 8px;
+
   flex-wrap: wrap;
+
 }
 
 .history-title {
 
   font-size: 17px;
+
   font-weight: 700;
+
 }
 
 .history-time {
 
   color: var(--secondary);
+
   font-size: 12px;
+
 }
 
 .history-detail {
@@ -505,9 +675,19 @@ textarea:focus-visible {
   color: var(--secondary);
 
   font-size: 13px;
+
   line-height: 1.5;
 
   overflow-wrap: anywhere;
+
+}
+
+.sleep-duration {
+
+  color: var(--success);
+
+  font-weight: 750;
+
 }
 
 .history-remark {
@@ -515,16 +695,21 @@ textarea:focus-visible {
   margin-top: 5px;
 
   font-size: 12px;
+
   font-style: italic;
 
   white-space: pre-wrap;
+
   overflow-wrap: anywhere;
+
 }
 
 .history-photo {
 
   width: 120px;
+
   max-width: 100%;
+
   height: 120px;
 
   object-fit: cover;
@@ -534,34 +719,39 @@ textarea:focus-visible {
   border-radius: 16px;
 
   display: block;
+
 }
 
 
-/* ======================================================
-   HISTORY EDIT / DELETE BUTTONS
-   ====================================================== */
+/* HISTORY BUTTONS */
 
 .history-actions {
 
   display: flex;
+
   flex-direction: column;
 
   gap: 10px;
 
   align-items: center;
+
   justify-content: center;
+
 }
 
 .edit-log,
 .delete-log {
 
   width: 44px;
+
   height: 44px;
 
   display: grid;
+
   place-items: center;
 
   border: none;
+
   border-radius: 12px;
 
   font-size: 18px;
@@ -569,11 +759,13 @@ textarea:focus-visible {
   cursor: pointer;
 
   transition: transform 0.15s ease;
+
 }
 
 .edit-log {
 
   background: #eef3f0;
+
 }
 
 .delete-log {
@@ -581,18 +773,18 @@ textarea:focus-visible {
   background: #fff0f0;
 
   color: var(--danger);
+
 }
 
 .edit-log:active,
 .delete-log:active {
 
   transform: scale(0.94);
+
 }
 
 
-/* ======================================================
-   GENERAL BUTTONS
-   ====================================================== */
+/* GENERAL BUTTONS */
 
 .primary-button,
 .secondary-button,
@@ -601,6 +793,7 @@ textarea:focus-visible {
 .close-button {
 
   border: none;
+
 }
 
 .primary-button {
@@ -616,11 +809,13 @@ textarea:focus-visible {
   border-radius: 14px;
 
   font-weight: 700;
+
 }
 
 .primary-button:active {
 
   background: var(--accent-dark);
+
 }
 
 .secondary-button {
@@ -638,28 +833,35 @@ textarea:focus-visible {
   font-weight: 650;
 
   text-align: center;
+
 }
 
 .text-button {
+
+  padding: 12px 0;
 
   background: transparent;
 
   color: var(--accent);
 
   font-weight: 700;
+
 }
 
 .danger-text {
 
   color: var(--danger);
+
 }
 
 .icon-button {
 
   width: 46px;
+
   height: 46px;
 
   display: grid;
+
   place-items: center;
 
   border-radius: 50%;
@@ -669,12 +871,19 @@ textarea:focus-visible {
   box-shadow: var(--shadow);
 
   font-size: 19px;
+
+}
+
+.wide-button {
+
+  width: 100%;
+
+  margin-top: 12px;
+
 }
 
 
-/* ======================================================
-   SETTINGS
-   ====================================================== */
+/* SETTINGS */
 
 .settings-actions {
 
@@ -684,6 +893,7 @@ textarea:focus-visible {
     repeat(2, minmax(0, 1fr));
 
   gap: 10px;
+
 }
 
 .settings-note {
@@ -691,55 +901,75 @@ textarea:focus-visible {
   margin: 14px 0 0;
 
   font-size: 12px;
+
   color: var(--secondary);
 
-  line-height: 1.4;
+  line-height: 1.5;
+
 }
 
 .file-button {
 
   cursor: pointer;
+
+}
+
+.backup-details {
+
+  margin-top: 12px;
+
+}
+
+.backup-details summary {
+
+  cursor: pointer;
+
+  font-size: 13px;
+
 }
 
 
-/* ======================================================
-   MODAL BACKDROP
-   ====================================================== */
+/* MODAL BACKDROP */
 
 .modal-backdrop {
 
   position: fixed;
+
   inset: 0;
 
   z-index: 100;
 
   display: flex;
+
   align-items: flex-end;
 
   background: rgba(20, 25, 22, 0.32);
 
   -webkit-backdrop-filter: blur(5px);
+
   backdrop-filter: blur(5px);
+
 }
 
 .modal-backdrop.hidden {
 
   display: none;
+
 }
 
 
-/* ======================================================
-   MODAL CARD
-   ====================================================== */
+/* MODAL CARD */
 
 .modal-card {
 
   width: 100%;
+
   max-width: 760px;
 
   margin: 0 auto;
 
   max-height: 91vh;
+
   max-height: 91dvh;
 
   overflow-y: auto;
@@ -755,10 +985,10 @@ textarea:focus-visible {
 
   background: #fbfaf7;
 
-  border-radius:
-    30px 30px 0 0;
+  border-radius: 30px 30px 0 0;
 
   animation: slideUp 0.22s ease-out;
+
 }
 
 @keyframes slideUp {
@@ -766,25 +996,33 @@ textarea:focus-visible {
   from {
 
     transform: translateY(26px);
+
     opacity: 0;
+
   }
 
   to {
 
     transform: translateY(0);
+
     opacity: 1;
+
   }
+
 }
 
 .modal-header {
 
   display: flex;
+
   align-items: flex-start;
+
   justify-content: space-between;
 
   gap: 12px;
 
   margin-bottom: 20px;
+
 }
 
 .modal-header h2 {
@@ -792,6 +1030,7 @@ textarea:focus-visible {
   margin: 4px 0 0;
 
   font-size: 27px;
+
 }
 
 .close-button {
@@ -799,6 +1038,7 @@ textarea:focus-visible {
   flex-shrink: 0;
 
   width: 44px;
+
   height: 44px;
 
   border-radius: 50%;
@@ -806,12 +1046,11 @@ textarea:focus-visible {
   background: #ececea;
 
   color: #666;
+
 }
 
 
-/* ======================================================
-   FORM SECTIONS
-   ====================================================== */
+/* FORM SECTIONS */
 
 .form-section {
 
@@ -822,11 +1061,21 @@ textarea:focus-visible {
   background: white;
 
   border-radius: 18px;
+
+}
+
+.form-section h3 {
+
+  margin: 0 0 10px;
+
+  font-size: 17px;
+
 }
 
 .form-section label {
 
   display: flex;
+
   flex-direction: column;
 
   min-width: 0;
@@ -836,6 +1085,7 @@ textarea:focus-visible {
   font-size: 14px;
 
   font-weight: 650;
+
 }
 
 .form-section input,
@@ -843,10 +1093,10 @@ textarea:focus-visible {
 .form-section textarea {
 
   width: 100%;
+
   min-width: 0;
 
-  border:
-    1px solid #deded9;
+  border: 1px solid #deded9;
 
   background: #fbfbf9;
 
@@ -857,6 +1107,7 @@ textarea:focus-visible {
   padding: 12px;
 
   font-size: 16px;
+
 }
 
 .form-section textarea {
@@ -864,6 +1115,7 @@ textarea:focus-visible {
   resize: vertical;
 
   min-height: 80px;
+
 }
 
 .input-row {
@@ -874,12 +1126,53 @@ textarea:focus-visible {
     repeat(2, minmax(0, 1fr));
 
   gap: 10px;
+
 }
 
 
-/* ======================================================
-   PHOTO CONTROLS
-   ====================================================== */
+/* SLEEP AND WAKE FORM NOTES */
+
+.sleep-form-note,
+.wake-form-note {
+
+  padding: 16px;
+
+  margin-bottom: 12px;
+
+  border-radius: 16px;
+
+  font-size: 14px;
+
+  line-height: 1.6;
+
+}
+
+.sleep-form-note {
+
+  background: #e8eef8;
+
+  color: #425675;
+
+}
+
+.wake-form-note {
+
+  background: #fff0d9;
+
+  color: #82602c;
+
+}
+
+.wake-form-note p {
+
+  margin: 8px 0 0;
+
+  font-size: 13px;
+
+}
+
+
+/* PHOTO CONTROLS */
 
 .photo-actions {
 
@@ -891,6 +1184,7 @@ textarea:focus-visible {
   gap: 10px;
 
   margin-top: 10px;
+
 }
 
 .photo-action-button {
@@ -908,21 +1202,19 @@ textarea:focus-visible {
   color: var(--text);
 
   font-weight: 700;
+
 }
 
 .photo-preview-wrap {
 
   margin-top: 14px;
-}
 
-.photo-preview-wrap.hidden {
-
-  display: none;
 }
 
 .photo-preview {
 
   width: 100%;
+
   max-height: 300px;
 
   object-fit: contain;
@@ -930,6 +1222,7 @@ textarea:focus-visible {
   background: #f1f1ef;
 
   border-radius: 16px;
+
 }
 
 .remove-photo-button {
@@ -949,6 +1242,7 @@ textarea:focus-visible {
   background: #fff1f1;
 
   font-weight: 700;
+
 }
 
 .photo-note {
@@ -960,62 +1254,49 @@ textarea:focus-visible {
   line-height: 1.4;
 
   color: var(--secondary);
+
 }
 
 
-/* ======================================================
-   MODAL ACTIONS
-   ====================================================== */
+/* MODAL ACTIONS */
 
 .modal-actions {
 
   display: grid;
 
-  grid-template-columns:
-    1fr 1fr;
+  grid-template-columns: 1fr 1fr;
 
   gap: 10px;
 
   margin-top: 18px;
+
 }
 
 
-/* ======================================================
-   PHASE 2 - AI PAPER SCANNING
-   PREPARED STYLES
-   ====================================================== */
-
-.scan-section {
-
-  padding: 20px;
-
-  margin-bottom: 24px;
-
-  background: var(--card);
-
-  border-radius: var(--radius-large);
-
-  box-shadow: var(--shadow);
-}
+/* AI IMPORT */
 
 .scan-header {
 
   display: flex;
+
   align-items: center;
 
   gap: 12px;
 
   margin-bottom: 18px;
+
 }
 
 .scan-header-icon {
 
   width: 48px;
+
   height: 48px;
 
   flex-shrink: 0;
 
   display: grid;
+
   place-items: center;
 
   border-radius: 16px;
@@ -1023,6 +1304,7 @@ textarea:focus-visible {
   background: var(--scan);
 
   font-size: 24px;
+
 }
 
 .scan-header h2 {
@@ -1032,6 +1314,7 @@ textarea:focus-visible {
   font-size: 22px;
 
   letter-spacing: -0.5px;
+
 }
 
 .scan-header p {
@@ -1041,533 +1324,9 @@ textarea:focus-visible {
   font-size: 13px;
 
   color: var(--secondary);
-}
-
-
-/* ======================================================
-   AI PHOTO UPLOAD
-   ====================================================== */
-
-.scan-upload-area {
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-
-  min-height: 180px;
-
-  padding: 24px;
-
-  border: 2px dashed #b9cdc1;
-
-  border-radius: 20px;
-
-  background: #f5f8f5;
-
-  text-align: center;
-}
-
-.scan-upload-icon {
-
-  font-size: 38px;
-
-  margin-bottom: 10px;
-}
-
-.scan-upload-area strong {
-
-  font-size: 17px;
-
-  color: var(--accent-dark);
-}
-
-.scan-upload-area p {
-
-  margin: 8px 0 0;
-
-  font-size: 13px;
-
-  color: var(--secondary);
 
   line-height: 1.5;
-}
 
-.scan-upload-actions {
-
-  display: grid;
-
-  grid-template-columns:
-    repeat(2, minmax(0, 1fr));
-
-  gap: 10px;
-
-  margin-top: 14px;
-}
-
-.scan-upload-button {
-
-  min-height: 46px;
-
-  padding: 13px;
-
-  border: none;
-
-  border-radius: 14px;
-
-  background: #e7efe9;
-
-  color: var(--accent-dark);
-
-  font-weight: 700;
-}
-
-
-/* ======================================================
-   PAPER IMAGE PREVIEW
-   ====================================================== */
-
-.scan-preview-wrap {
-
-  margin-top: 16px;
-
-  padding: 12px;
-
-  border-radius: 18px;
-
-  background: #f3f4f1;
-}
-
-.scan-preview {
-
-  display: block;
-
-  width: 100%;
-  max-height: 420px;
-
-  object-fit: contain;
-
-  border-radius: 14px;
-}
-
-.scan-remove-button {
-
-  width: 100%;
-
-  margin-top: 10px;
-
-  padding: 12px;
-
-  border: none;
-
-  border-radius: 12px;
-
-  background: #fff0f0;
-
-  color: var(--danger);
-
-  font-weight: 700;
-}
-
-
-/* ======================================================
-   AI ANALYSE BUTTON
-   ====================================================== */
-
-.scan-analyse-button {
-
-  width: 100%;
-
-  min-height: 50px;
-
-  margin-top: 16px;
-
-  padding: 15px;
-
-  border: none;
-
-  border-radius: 16px;
-
-  background: var(--accent);
-
-  color: white;
-
-  font-size: 16px;
-
-  font-weight: 750;
-
-  transition:
-    background 0.15s ease,
-    transform 0.15s ease;
-}
-
-.scan-analyse-button:active {
-
-  background: var(--accent-dark);
-
-  transform: scale(0.98);
-}
-
-.scan-analyse-button:disabled {
-
-  opacity: 0.5;
-}
-
-
-/* ======================================================
-   AI PROCESSING ANIMATION
-   ====================================================== */
-
-.scan-loading {
-
-  padding: 30px 15px;
-
-  text-align: center;
-
-  background: #f5f8f5;
-
-  border-radius: 20px;
-
-  margin-top: 16px;
-}
-
-.scan-spinner {
-
-  width: 42px;
-  height: 42px;
-
-  margin: 0 auto 16px;
-
-  border: 4px solid #dce8df;
-
-  border-top-color: var(--accent);
-
-  border-radius: 50%;
-
-  animation: scanSpin 0.85s linear infinite;
-}
-
-@keyframes scanSpin {
-
-  to {
-
-    transform: rotate(360deg);
-  }
-}
-
-.scan-loading strong {
-
-  display: block;
-
-  color: var(--accent-dark);
-
-  font-size: 16px;
-}
-
-.scan-loading p {
-
-  margin: 8px 0 0;
-
-  font-size: 13px;
-
-  color: var(--secondary);
-
-  line-height: 1.5;
-}
-
-
-/* ======================================================
-   AI EXTRACTED RECORDS
-   ====================================================== */
-
-.scan-results {
-
-  margin-top: 20px;
-}
-
-.scan-results-header {
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  gap: 10px;
-
-  margin-bottom: 14px;
-}
-
-.scan-results-header h3 {
-
-  margin: 0;
-
-  font-size: 19px;
-}
-
-.scan-record-count {
-
-  padding: 6px 10px;
-
-  border-radius: 20px;
-
-  background: #eef2ef;
-
-  color: var(--accent-dark);
-
-  font-size: 12px;
-
-  font-weight: 700;
-}
-
-.scan-record-list {
-
-  display: flex;
-  flex-direction: column;
-
-  gap: 10px;
-}
-
-.scan-record {
-
-  display: grid;
-
-  grid-template-columns:
-    24px 42px minmax(0, 1fr) auto;
-
-  align-items: center;
-
-  gap: 10px;
-
-  padding: 14px;
-
-  border: 1px solid #e5e8e3;
-
-  border-radius: 16px;
-
-  background: white;
-}
-
-.scan-record input[type="checkbox"] {
-
-  width: 20px;
-  height: 20px;
-
-  margin: 0;
-
-  accent-color: var(--accent);
-}
-
-.scan-record-icon {
-
-  width: 40px;
-  height: 40px;
-
-  display: grid;
-  place-items: center;
-
-  border-radius: 12px;
-
-  background: #f2f4f0;
-
-  font-size: 20px;
-}
-
-.scan-record-title {
-
-  font-size: 15px;
-
-  font-weight: 700;
-}
-
-.scan-record-time {
-
-  margin-top: 3px;
-
-  font-size: 12px;
-
-  color: var(--secondary);
-}
-
-.scan-record-detail {
-
-  margin-top: 4px;
-
-  font-size: 13px;
-
-  line-height: 1.4;
-
-  overflow-wrap: anywhere;
-}
-
-.scan-record-edit {
-
-  width: 44px;
-  height: 44px;
-
-  border: none;
-
-  border-radius: 12px;
-
-  background: #eef3f0;
-
-  font-size: 17px;
-}
-
-
-/* ======================================================
-   DUPLICATE / REVIEW STATES
-   ====================================================== */
-
-.scan-record.duplicate {
-
-  background: #f4f4f2;
-
-  border-color: #e2e3df;
-}
-
-.scan-record.needs-review {
-
-  border-color: #e4cb8a;
-
-  background: #fffaf0;
-}
-
-.duplicate-label,
-.review-label,
-.imported-label {
-
-  display: inline-block;
-
-  width: fit-content;
-
-  margin-top: 6px;
-
-  padding: 4px 8px;
-
-  border-radius: 8px;
-
-  font-size: 11px;
-
-  font-weight: 700;
-}
-
-.duplicate-label {
-
-  background: #e9eae7;
-
-  color: #737873;
-}
-
-.review-label {
-
-  background: #fff0cb;
-
-  color: var(--warning);
-}
-
-.imported-label {
-
-  background: #e6f2e8;
-
-  color: var(--success);
-}
-
-
-/* ======================================================
-   IMPORT SUMMARY
-   ====================================================== */
-
-.import-summary {
-
-  margin-top: 18px;
-
-  padding: 18px;
-
-  border-radius: 20px;
-
-  background: #f4f7f3;
-}
-
-.import-summary h3 {
-
-  margin: 0 0 14px;
-
-  font-size: 18px;
-}
-
-.import-summary-row {
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  gap: 12px;
-
-  padding: 9px 0;
-
-  font-size: 14px;
-}
-
-.import-summary-row strong {
-
-  font-size: 17px;
-
-  font-variant-numeric: tabular-nums;
-}
-
-.import-summary-total {
-
-  margin-top: 8px;
-
-  padding-top: 14px;
-
-  border-top: 1px solid #dce4db;
-
-  font-weight: 750;
-}
-
-.import-summary-note {
-
-  margin: 12px 0 0;
-
-  font-size: 12px;
-
-  line-height: 1.5;
-
-  color: var(--secondary);
-}
-
-.import-actions {
-
-  display: grid;
-
-  grid-template-columns:
-    1fr 1fr;
-
-  gap: 10px;
-
-  margin-top: 16px;
-}
-
-
-/* ======================================================
-   AI ERROR / WARNING MESSAGES
-   ====================================================== */
-
-.scan-error {
-
-  margin-top: 14px;
-
-  padding: 14px;
-
-  border-radius: 14px;
-
-  background: #fff0f0;
-
-  color: #a63b3b;
-
-  font-size: 13px;
-
-  line-height: 1.5;
 }
 
 .scan-warning {
@@ -1585,45 +1344,32 @@ textarea:focus-visible {
   font-size: 13px;
 
   line-height: 1.5;
+
 }
 
-.scan-success {
+.scan-warning p {
 
-  margin-top: 14px;
+  margin-bottom: 0;
 
-  padding: 14px;
-
-  border-radius: 14px;
-
-  background: #e9f4eb;
-
-  color: var(--success);
-
-  font-size: 13px;
-
-  line-height: 1.5;
 }
 
 
-/* ======================================================
-   AI PRIVACY NOTE
-   ====================================================== */
+/* FOOTER */
 
-.scan-privacy-note {
+.app-footer {
 
-  margin: 14px 0 0;
+  padding: 12px 0;
 
-  font-size: 11px;
-
-  line-height: 1.5;
+  text-align: center;
 
   color: var(--secondary);
+
+  font-size: 12px;
+
 }
 
 
-/* ======================================================
-   DESKTOP RESPONSIVE
-   ====================================================== */
+/* DESKTOP RESPONSIVE */
 
 @media (min-width: 761px) {
 
@@ -1632,6 +1378,7 @@ textarea:focus-visible {
     align-items: center;
 
     padding: 24px;
+
   }
 
   .modal-card {
@@ -1639,38 +1386,44 @@ textarea:focus-visible {
     max-width: 620px;
 
     max-height: 88vh;
+
     max-height: 88dvh;
 
     border-radius: 28px;
+
   }
+
 }
 
 
-/* ======================================================
-   SMALL MOBILE DEVICES
-   ====================================================== */
+/* SMALL MOBILE DEVICES */
 
 @media (max-width: 380px) {
 
   .main-content {
 
     padding-left: 12px;
+
     padding-right: 12px;
+
   }
 
   .hero-card {
 
     padding: 22px;
+
   }
 
   .hero-card h2 {
 
     font-size: 27px;
+
   }
 
   .log-grid {
 
     gap: 9px;
+
   }
 
   .log-card {
@@ -1678,24 +1431,27 @@ textarea:focus-visible {
     min-height: 132px;
 
     padding: 15px;
+
   }
 
   .log-title {
 
     font-size: 19px;
+
   }
 
   .settings-actions {
 
     grid-template-columns: 1fr;
+
   }
 
   .summary-card,
   .settings-card,
-  .history-section,
-  .scan-section {
+  .history-section {
 
     padding: 15px;
+
   }
 
   .history-row {
@@ -1704,12 +1460,15 @@ textarea:focus-visible {
       36px minmax(0, 1fr) auto;
 
     gap: 8px;
+
   }
 
   .history-icon {
 
     width: 36px;
+
     height: 36px;
+
   }
 
   .modal-card {
@@ -1718,31 +1477,19 @@ textarea:focus-visible {
       16px
       14px
       calc(16px + env(safe-area-inset-bottom));
+
   }
 
-  .scan-record {
+  .sleep-timer {
 
-    grid-template-columns:
-      20px 32px minmax(0, 1fr) auto;
+    font-size: 32px;
 
-    gap: 7px;
-
-    padding: 10px;
   }
 
-  .scan-record-icon {
-
-    width: 32px;
-    height: 32px;
-
-    font-size: 17px;
-  }
 }
 
 
-/* ======================================================
-   ACCESSIBILITY - REDUCED MOTION
-   ====================================================== */
+/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -1753,15 +1500,10 @@ textarea:focus-visible {
     animation-duration: 0.01ms !important;
 
     transition-duration: 0.01ms !important;
+
   }
 
-  .scan-spinner {
-
-    animation: none;
-  }
 }
 
 
-/* ======================================================
-   END OF STYLE.CSS
-   ====================================================== */
+/* END OF STYLE.CSS */
